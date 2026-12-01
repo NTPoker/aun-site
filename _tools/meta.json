@@ -9,7 +9,7 @@
     "ogDesc": "約10分の日本語スピーキングテスト。日本人が聞いて、伝わりにくい所を教えます。いまは無料。"
   },
   "en": {
-    "path": "/",
+    "path": "/test/",
     "hreflang": "en",
     "locale": "en_US",
     "title": "AUN | Can a Japanese listener understand you? A 10-minute Japanese speaking test",
@@ -36,7 +36,7 @@
     "ogDesc": "Bài kiểm tra nói 10 phút, do người Nhật nghe. Hiện miễn phí."
   },
   "zh": {
-    "path": "/zh/",
+    "path": "/zh/test/",
     "hreflang": "zh-Hans",
     "locale": "zh_CN",
     "title": "阿吽 AUN｜知道哪里没说清楚：由日本人来听的日语口语测试",
@@ -45,7 +45,7 @@
     "ogDesc": "由日本人来听的10分钟口语测试。目前免费。"
   },
   "zh-TW": {
-    "path": "/zh-tw/",
+    "path": "/zh-tw/test/",
     "hreflang": "zh-Hant",
     "locale": "zh_TW",
     "title": "阿吽 AUN｜知道哪裡沒說清楚：由日本人來聽的日文口說測驗",

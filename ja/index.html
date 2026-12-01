@@ -1,7 +1,6 @@
 <!doctype html>
-<!-- 日本語のトップ（物語。英語を学ぶ人向け）。手で直すファイル（_tools/build_lang_pages.py は作らない）。
-     阿吽のテスト（日本語スピーキングテスト）の日本語のページは /ja/test/（メニューから）。2026-11-21 -->
-<html lang="ja" data-fixed-lang="ja" data-kind="story">
+<!-- 生成ファイル（_tools/build_life_pages.py）。直すのはそちら。アプリの東京の暮らしのトップ（kaiwa decisions 12/02） -->
+<html lang="ja" data-fixed-lang="ja" data-kind="life">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,21 +13,29 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49S0CQFE1"></script>
 <script src="/consent.js" defer></script>
-<title>阿吽 AUN｜入り込むから、英語が身につく。物語の中で、AI と英語で話す</title>
-<meta name="description" content="物語の主人公になって、AI が演じる相手と英語で話す。入国審査、映画の撮影、魔法の島。答え方で、相手の返事も結末も変わります。話し終えたら、あなたの英語の直し方が届きます。無料、ブラウザですぐ遊べます。">
+<title>阿吽 AUN｜東京で暮らして、日本語を話せるようになる。</title>
+<meta name="description" content="アプリの中の東京のシェアハウスで、住人と毎日日本語で話す。声でも文字でも。言えない時は母語で言ってもいい。話し終わったら、言えなかった所の言い方が分かる。日本語を学ぶ人のためのアプリです。">
 <link rel="canonical" href="https://aunjapanese.com/ja/">
+<link rel="alternate" hreflang="en" href="https://aunjapanese.com/" data-lang="en">
+<link rel="alternate" hreflang="zh-Hans" href="https://aunjapanese.com/zh/" data-lang="zh">
+<link rel="alternate" hreflang="zh-Hant" href="https://aunjapanese.com/zh-tw/" data-lang="zh-TW">
+<link rel="alternate" hreflang="ja" href="https://aunjapanese.com/ja/" data-lang="ja">
+<link rel="alternate" href="https://aunjapanese.com/ko/" data-lang="ko">
+<link rel="alternate" href="https://aunjapanese.com/vi/" data-lang="vi">
+<link rel="alternate" href="https://aunjapanese.com/id/" data-lang="id">
+<link rel="alternate" hreflang="x-default" href="https://aunjapanese.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="阿吽 AUN">
-<meta property="og:title" content="入り込むから、英語が身につく。｜阿吽 AUN">
-<meta property="og:description" content="物語の主人公になって、AI と英語で話す。無料。">
+<meta property="og:title" content="東京で暮らして、日本語を話せるようになる。｜阿吽 AUN">
+<meta property="og:description" content="アプリの中のシェアハウスで、住人と毎日日本語で話す。">
 <meta property="og:url" content="https://aunjapanese.com/ja/">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://aunjapanese.com/og/story-ja.png">
+<meta property="og:image" content="https://aunjapanese.com/og/life-ja.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F0F0F">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"1900 Co., Ltd.","alternateName":"株式会社1900","url":"https://aunjapanese.com/","email":"hello@aunjapanese.com","sameAs":["https://x.com/aun_japanese"],"address":{"@type":"PostalAddress","streetAddress":"N&E Bldg. 6F, 1-12-4 Ginza","addressLocality":"Chuo-ku, Tokyo","postalCode":"104-0061","addressCountry":"JP"},"brand":{"@type":"Brand","name":"AUN (阿吽)"}}</script>
+<meta name="theme-color" content="#121212">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"AUN (阿吽)","operatingSystem":"iOS, Android","applicationCategory":"EducationalApplication","inLanguage":"ja","url":"https://aunjapanese.com/ja/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"1900 Co., Ltd.","url":"https://aunjapanese.com/"}}</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,174 +43,69 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("mo")</script>
 <link rel="stylesheet" href="/lp.css?v=20261122a">
 <link rel="stylesheet" href="/site.css?v=20261121a">
-<style>
-/* この版だけの部品：話の画面の見本、物語の並び */
-/* 冒頭（NT 11/22「情報量を8割削る」「押したくなる」「選択肢が押せると見せる」）：絵の中の一言 → 光る答え3つ → ボタン。押すと返事と本音 */
-.hp{background:#121212;color:#fff}
-.hp-in{max-width:1120px;margin:0 auto;padding:18px 16px 24px;display:flex;flex-direction:column;gap:16px}
-.hp-h{margin:0;font-family:var(--serif);font-weight:900;font-size:31px;line-height:1.22;font-feature-settings:"palt"}
-.hp-h em{font-style:normal;color:#FF8E77}
-.hp-play{position:relative;display:flex;flex-direction:column;gap:12px}
-.hp-scene{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:3/2;background:#222}
-.hp-scene img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
-.hp-scene figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:flex-end}
-.hp-scene figcaption b{flex:none;width:34px;height:34px;border-radius:50%;background:url(/img/learn/officer_park.jpg) 50% 20%/cover;border:2px solid #fff}
-.hp-scene figcaption p{margin:0;background:#fff;color:#141414;border-radius:4px 16px 16px 16px;padding:9px 14px;font-family:'Archivo',var(--sans);font-size:18px;font-weight:600;line-height:1.3}
-.hp-q{margin:4px 0 0;font-size:15px;font-weight:800;color:#FF8E77;letter-spacing:.04em}
-.hp-area{min-height:172px;display:flex;flex-direction:column;gap:10px}
-.hp-ch{position:relative;min-height:50px;border:0;border-radius:16px;background:#fff;color:#141414;padding:10px 16px 10px 46px;text-align:left;font-family:'Archivo',var(--sans);font-size:17px;font-weight:700;cursor:pointer;animation:hpGlow 2.4s ease-in-out infinite;transition:transform .15s}
-.hp-ch:nth-child(2){animation-delay:.4s}.hp-ch:nth-child(3){animation-delay:.8s}
-.hp-ch::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:2px solid var(--red)}
-.hp-ch:hover{transform:translateY(-2px)}.hp-ch:active{transform:scale(.98)}
-@keyframes hpGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,110,80,0),0 0 18px rgba(255,110,80,.25)}50%{box-shadow:0 0 0 4px rgba(255,110,80,.35),0 0 30px rgba(255,110,80,.55)}}
-.hp-m{display:flex;gap:8px;align-items:flex-start;animation:hpIn .35s cubic-bezier(.2,.7,.2,1) both}
-.hp-m.me{justify-content:flex-end}
-.hp-m p{margin:0;max-width:86%;border-radius:4px 16px 16px 16px;padding:9px 14px;background:#fff;color:#141414;font-family:'Archivo',var(--sans);font-size:17px;font-weight:600;line-height:1.35}
-.hp-m.me p{background:var(--red);color:#fff;border-radius:16px 4px 16px 16px}
-.hp-m b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--who,url(/img/learn/officer_park.jpg)) 50% 20%/cover}
-/* 学ぶ言葉の切り替え（NT 11/22「勉強できるのは英語と日本語」「母国語は実装を見て」）：英語＝入国審査・本音は日本語、日本語＝寿司屋・本音は英語 */
-.hp-lang{align-self:flex-start;display:flex;gap:4px;margin:-4px 0 -4px -10px}
-.hp-lang button{position:relative;min-height:44px;border:0;background:none;color:rgba(255,255,255,.55);padding:0 10px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
-.hp-lang button[aria-pressed=true]{color:#fff;font-weight:900}
-.hp-lang button[aria-pressed=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:3px;border-radius:2px;background:#FF8E77}
-.hp-lang button:focus-visible{outline:3px solid #FF8E77;outline-offset:2px}
-.hp-t{margin:-4px 0 0 42px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.6);animation:hpIn .4s both}
-.hp-redo{align-self:flex-end;flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.hp-redo[hidden]{display:none}.hp-redo svg{width:20px;height:20px}
-.hp-cta.go{animation:hpGlow 2.4s ease-in-out infinite}
-.hp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hp-area:focus{outline:none}.hp-ch:focus-visible,.hp-redo:focus-visible{outline:3px solid #FF8E77;outline-offset:3px}
-@keyframes hpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (max-width:360px){.hp-h{font-size:27px}.hp-ch,.hp-m p{font-size:15px}.hp-scene figcaption p{font-size:16px}}
-@media (max-width:899px) and (max-height:700px){.hp-scene{aspect-ratio:2/1}}
-@media (prefers-reduced-motion:reduce){.hp-ch,.hp-cta.go{animation:none;box-shadow:0 0 0 3px rgba(255,110,80,.5)}.hp-m,.hp-t{animation:none}}
-@media (min-width:900px){
- .hp-in{padding:64px clamp(32px,4vw,56px) 72px;display:grid;grid-template-columns:minmax(0,1fr) 480px;grid-template-areas:"txt play" "txt cta";grid-template-rows:auto auto;column-gap:72px;row-gap:24px;align-items:center}
- .hp-h{grid-area:txt;font-size:clamp(40px,3.9vw,56px)}.hp-play{grid-area:play}.hp-cta{grid-area:cta;align-self:start;max-width:none;width:100%}
- .hp-ch{min-height:58px;font-size:19px;animation-name:hpGlowL}
- .hp-q{font-size:16px}
- @keyframes hpGlowL{0%,100%{box-shadow:0 0 0 0 rgba(255,110,80,0),0 0 24px rgba(255,110,80,.3)}50%{box-shadow:0 0 0 6px rgba(255,110,80,.35),0 0 48px rgba(255,110,80,.7)}}
-}
-
-.mlead{margin:0 auto;max-width:560px;text-align:left;font-size:16px;line-height:1.85;color:var(--ink)}
-.eq{margin:0;display:flex;align-items:center;gap:12px;align-self:flex-start;background:#fff;color:var(--ink);border-radius:18px;padding:10px 16px 10px 10px}
-.eq img{width:44px;height:44px;border-radius:50%;object-fit:cover}
-.eq small{display:block;font-size:12px;font-weight:700;color:var(--ink2)}
-.eq b{display:block;font-family:'Archivo',var(--sans);font-size:17px;font-weight:700}
-.sp{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.sp li{background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-@media (min-width:900px){.mlead{text-align:center}.eq{align-self:center}.eq b{font-size:19px}.mlead{font-size:18px}.sp li{font-size:15px;padding:10px 18px}}
-.st-top{display:flex;align-items:center;gap:8px;margin-top:34px!important;font-weight:700;font-size:14px}
-.st-top i{flex:none;width:28px;height:28px;border-radius:50%;background:#E9EAEE}
-.st-nar{margin-top:12px!important;padding-left:10px;border-left:3px solid #D5D7DD;font-size:13px;line-height:1.6;color:#3d3f45}
-.st-who{display:flex;align-items:center;gap:8px;margin-top:14px!important;font-size:12px;font-weight:700;color:#5d6068}
-.st-who img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 20%}
-.st-b{margin-top:6px!important;background:#fff;border-radius:16px;padding:10px 12px;font-family:'Archivo',var(--sans);font-size:14px;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.st-me{margin:12px 0 0 34px!important;background:#E7E9EE;border-radius:16px;padding:10px 12px;font-family:'Archivo',var(--sans);font-size:14px;line-height:1.45}
-.st-th{margin-top:8px!important;font-size:13px;line-height:1.6;color:#5d6068}
-.st-th b{display:block;font-size:11px;color:var(--red);letter-spacing:.04em}
-.st-in{margin-top:auto!important;margin-bottom:16px!important;display:flex;align-items:center;gap:8px}
-.st-in span{flex:1;height:38px;border-radius:19px;background:#fff;box-shadow:0 0 0 1px #E1E2E7 inset;display:flex;align-items:center;padding:0 14px;font-size:12px;color:#8b8e97}
-.st-in i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--red)}
-.st-h{margin-top:30px!important;font-size:15px;font-weight:700}
-.st-card{margin-top:12px!important;background:#fff;border-radius:16px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.st-card p{font-family:'Archivo',var(--sans);font-size:14px;line-height:1.45}
-.st-card .was{color:#5d6068}
-.st-card .k{display:block;margin-top:10px;font-family:var(--sans);font-size:11px;font-weight:700;color:var(--red)}
-.st-card .now{font-weight:700}
-.st-card .pt{margin-top:8px!important;padding-top:8px;border-top:1px solid #ECEDF0;font-family:var(--sans);font-size:12px;line-height:1.5;color:#5d6068}
-.sr{background:var(--paper)}
-.sr-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.sr-list li{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:10px;box-shadow:0 6px 18px rgba(40,25,10,.06)}
-.sr-list img{width:92px;height:92px;border-radius:14px;object-fit:cover;display:block}
-.sr-list small{display:block;font-family:'Archivo',var(--sans);font-weight:800;font-size:12px;color:var(--red)}
-.sr-list b{display:block;font-family:var(--serif);font-weight:900;font-size:21px;line-height:1.3}
-.sr-list div>span{display:block;margin-top:2px;font-size:14px;line-height:1.5;color:var(--ink2)}
-.sr-list img{height:138px;object-position:50% 25%}
-@media (min-width:900px){.sr .lp-in{display:block}.sr .lp-cap{margin-bottom:40px}.sr-list{grid-template-columns:1fr 1fr;gap:24px}.sr-list b{font-size:26px}.sr-list div>span{font-size:16px}.sr-list li{grid-template-columns:150px 1fr;padding:14px}.sr-list img{width:150px;height:225px}}
-.sr-h{margin:36px 0 14px;font-family:var(--serif);font-weight:900;font-size:21px;line-height:1.3}
-.sr-one{list-style:none;margin:0 -24px;padding:0 24px 6px;display:grid;grid-auto-flow:column;grid-auto-columns:148px;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.sr-one::-webkit-scrollbar{display:none}
-.sr-one:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:14px}
-.sr-cta{margin-top:36px}
-.sr-one li{scroll-snap-align:start}
-.sr-one img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:14px;display:block;box-shadow:0 6px 18px rgba(40,25,10,.08)}
-.sr-one b{display:block;margin-top:8px;font-size:15px;font-weight:700;line-height:1.45}
-@media (min-width:900px){.sr-cta{display:flex;max-width:420px;margin:56px auto 0}.sr-h{margin-top:56px;font-size:26px}.sr-one{margin:0;padding:0;grid-auto-flow:row;grid-template-columns:repeat(5,1fr);gap:20px;overflow:visible}.sr-one b{font-size:16px}}
-.lp-faq a{color:inherit;text-underline-offset:3px}
-</style>
+<link rel="stylesheet" href="/life.css?v=20261202a">
 </head>
 <body class="lp">
-<script>if(/^#(signup|app)$/.test(location.hash))location.replace("/ja/test/"+location.search+location.hash)</script>
-<header id="site-top" class="s-top"></header><script src="/site.js?v=20261122b"></script>
+<header id="site-top" class="s-top"></header><script src="/site.js?v=20261202a"></script>
 
 <main>
-<section class="hp" aria-label="物語の見本">
+<section class="hp" aria-label="居酒屋のカウンター。アヤがビールのジョッキを持って笑っている">
 <div class="hp-in">
-<h1 class="hp-h"><span class="nw">入り込むから、</span><br><span class="nw"><em id="hp-goal">英語が身につく。</em></span></h1>
-<div class="hp-play" id="hp-play">
-<div class="hp-lang" role="group" aria-label="学ぶ言葉"><button type="button" aria-pressed="true" data-l="en">英語</button><button type="button" aria-pressed="false" data-l="ja">日本語</button></div>
-<figure class="hp-scene"><img id="hp-img" src="/img/learn/scene_border.jpg" alt="入国審査のブース。審査官が手を出している"><figcaption><p id="hp-line" lang="en">Passport, please.</p></figcaption></figure>
-<button type="button" class="hp-redo" id="hp-redo" aria-label="もう一度" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/></svg></button>
-<p class="hp-q" id="hp-q">あなたの英語で、返事が変わる。</p>
-<div class="hp-area" id="hp-area" tabindex="-1"></div><p class="hp-sr" id="hp-sr" aria-live="polite"></p>
+<div class="hp-txt">
+<p class="hp-pain">勉強してきたのに、話そうとすると言葉が出てこない。</p>
+<h1 class="hp-h"><span class="nw">東京で暮らして、</span><br><span class="nw"><em>日本語を話せるようになる。</em></span></h1>
+<p class="hp-sub">アプリの中のシェアハウスで、住人と毎日日本語で話す。声でも、文字でも。</p>
+<div class="badges" data-pos="hero"><a class="st-ios" href="https://apps.apple.com/app/id6831656467" target="_blank" rel="noopener"><img class="apple" src="/badges/appstore-ja.svg" alt="App Store からダウンロード"></a><a class="st-android" href="https://play.google.com/store/apps/details?id=com.aunjapanese.app&amp;referrer=utm_source%3Daun_site%26utm_medium%3Dlp%26utm_campaign%3Dhero_ja" target="_blank" rel="noopener"><img class="play" src="/badges/play-ja.png" alt="Google Play で手に入れよう"></a></div>
 </div>
-<a href="https://app.aunjapanese.com/story/#/play/border/0" class="lp-cta hp-cta" id="hp-cta" data-pos="hero" data-story="border">英語で第1話を始める</a>
+<div class="hp-play" id="hp-play">
+<figure class="hp-scene"><img src="/img/life/bg_izakaya.jpg" alt="" class="hp-bg" width="1000" height="1778"><img src="/img/life/bar_aya.webp" alt="居酒屋のカウンター。アヤがビールのジョッキを持って笑っている" class="hp-who" width="491" height="900"><figcaption><p lang="ja">どこから来たの？</p></figcaption></figure>
+<button type="button" class="hp-redo" id="hp-redo" aria-label="もう一度" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/></svg></button>
+<p class="hp-q" id="hp-q">選ぶと、アヤの返事が変わる。</p>
+<div class="hp-area" id="hp-area" tabindex="-1"></div><p class="hp-sr" id="hp-sr" aria-live="polite"></p>
+<div class="hp-after" id="hp-after" hidden><p class="hp-ah">アプリでは、<em>自分の言葉で話す。</em></p><div class="badges" data-pos="tried"><a class="st-ios" href="https://apps.apple.com/app/id6831656467" target="_blank" rel="noopener"><img class="apple" src="/badges/appstore-ja.svg" alt="App Store からダウンロード"></a><a class="st-android" href="https://play.google.com/store/apps/details?id=com.aunjapanese.app&amp;referrer=utm_source%3Daun_site%26utm_medium%3Dlp%26utm_campaign%3Dtried_ja" target="_blank" rel="noopener"><img class="play" src="/badges/play-ja.png" alt="Google Play で手に入れよう"></a></div></div>
+</div>
 </div>
 </section>
 
 <section class="lp-sec lp-method">
 <div class="lp-in">
-<p class="lp-kick lp-mk">なぜ、身につくのか</p>
-<h2 class="lp-cap lp-mh" data-a><span class="nw">主人公だから、</span><br><span class="nw"><em>身につく。</em></span></h2>
-<p class="mlead">教科書の会話は、だれかの会話です。物語の中では、あなたが主人公。伝えたいことを自分で英語にして、相手の反応を見て、終わったら自分の文を直す。だから、使った英語が自分のものになります。</p>
+<p class="lp-kick lp-mk">なぜ、話せるようになるのか</p>
+<h2 class="lp-cap lp-mh" data-a><span class="nw">暮らしの中で、</span><br><span class="nw"><em>毎日話すから。</em></span></h2>
+<p class="mlead">教科書の会話は、だれかの会話です。ここでは、住人に自分のことを、自分の日本語で話します。終わったら、言えなかった所の言い方が分かります。</p>
 <div class="lp-steps">
 <article class="lp-step">
-<div class="lp-st"><p class="lp-sl"><b>1</b><span>話す</span></p><h3><span class="nw">自分で考えて、</span><br><em>英語で伝える。</em></h3><p class="lp-sd">台本はありません。あなたの答え方で、相手の返事も、結末も変わります。相手は AI が演じます。</p></div>
-<div class="lp-sv pz" data-a><div class="ph" aria-hidden="true"><div class="scr"><p class="st-top"><i></i>撮影の日</p><p class="st-who"><img src="/img/learn/nina.jpg" alt="">Nina</p><p class="st-b" lang="en">You just got here from Tokyo. Say hi, your way.</p><p class="st-me" lang="en">Hi! I'm your new roommate. Sorry I'm late.</p><p class="st-nar">監督のニーナが、親指を立てる。</p><p class="st-who"><img src="/img/learn/nina.jpg" alt="">Nina</p><p class="st-b" lang="en">Love it. Keep the "sorry."</p><p class="st-in"><span>英語か日本語で話す</span><i></i></p></div></div></div>
+<div class="lp-st"><p class="lp-sl"><b>1</b><span>話す</span></p><h3><span class="nw">自分で考えて、</span><br><em>声で返す。</em></h3><p class="lp-sd">台本はありません。あなたの答え方で、相手の返事が変わります。住人は AI が演じます。</p></div>
+<div class="lp-sv pz" data-a><div class="ph" aria-hidden="true"><div class="scr"><p class="st-who"><img src="/img/life/home_kenta.webp" alt="">ケンタ</p><p class="st-b" lang="ja">仕事、何してるの？</p><p class="st-me" lang="ja">ホテルで<s>働きます</s>。</p><p class="st-who"><img src="/img/life/home_kenta.webp" alt="">ケンタ</p><p class="st-b" lang="ja">へえ、ホテルか！ どこの？</p><p class="st-mic"><i></i>話す</p></div></div></div>
 </article>
 <article class="lp-step">
-<div class="lp-st"><p class="lp-sl"><b>2</b><span>その場で</span></p><h3>相手の<em>本音</em>が、<br>母語で見える。</h3><p class="lp-sd">相手が口に出さない心の声が、あなたの母語で出ます。返事だけではわからない相手の気持ちが、その場でわかります。</p></div>
-<div class="lp-sv pz" data-a><div class="ph" aria-hidden="true"><div class="scr"><p class="st-top"><i></i>撮影の日</p><p class="st-who"><img src="/img/learn/owen.jpg" alt="">Owen</p><p class="st-b" lang="en">So, where are you from?</p><p class="st-me" lang="en">Tokyo. Tokyo is big city.</p><p class="st-who"><img src="/img/learn/owen.jpg" alt="">Owen</p><p class="st-b" lang="en">Cool. First time in New York?</p><p class="st-th"><b>本音</b>緊張してるのかな。もっと話してほしい。</p></div></div></div>
+<div class="lp-st"><p class="lp-sl"><b>2</b><span>次の日も</span></p><h3><span class="nw">住人は、</span><br><em>あなたを覚えている。</em></h3><p class="lp-sd">話したことは、次の会話につながります。同じ家に住む人として、また声をかけてきます。</p></div>
+<div class="lp-sv pz" data-a><div class="ph" aria-hidden="true"><div class="scr"><p class="st-who"><img src="/img/life/home_kenta.webp" alt="">ケンタ</p><p class="st-b" lang="ja">おかえり！ 今日もホテル、忙しかった？</p><p class="st-me" lang="ja">はい、すごく忙しかったです。</p></div></div></div>
 </article>
 <article class="lp-step me">
-<div class="lp-st"><p class="lp-sl"><b>3</b><span>終わったら</span></p><h3><span class="nw">言えなかった英語が、</span><br><em>次の一言になる。</em></h3><p class="lp-sd">あなたが話した文から、直すと伝わりやすくなる文を選びます。直した文はノートに残り、声に出して練習できます。</p></div>
-<div class="lp-sv pz" data-a><div class="ph" aria-hidden="true"><div class="scr"><p class="st-h">振り返り</p><div class="st-card"><p class="was" lang="en">Tokyo is big city.</p><span class="k">次はこう言う</span><p class="now" lang="en">Tokyo is a big city.</p><p class="pt">「大きな都市」は a big city。</p></div><div class="st-card"><p class="was" lang="en">I am live in Tokyo.</p><span class="k">次はこう言う</span><p class="now" lang="en">I live in Tokyo.</p><p class="pt">live の前に am は要りません。</p></div></div></div></div>
+<div class="lp-st"><p class="lp-sl"><b>3</b><span>終わったら</span></p><h3><span class="nw">言えなかった日本語が、</span><br><em>次の一言になる。</em></h3><p class="lp-sd">言えた所には ✓。言いにくかった所には、その場で自然な言い方と、短い理由が出ます。</p></div>
+<div class="lp-sv pz" data-a><div class="ph" aria-hidden="true"><div class="scr"><p class="st-h">ふりかえり</p><div class="st-card ok"><p lang="ja">✓ 台湾から来ました。</p></div><div class="st-card"><p class="q" lang="ja">ケンタ「仕事、何してるの？」</p><p class="was" lang="ja">ホテルで<s>働きます</s>。</p><span class="k">次はこう言う</span><p class="now" lang="ja">ホテルで働いています。</p><p class="pt">今の仕事を言う時は「働いています」</p></div></div></div></div>
 </article>
 </div>
-<ul class="sp"><li>むずかしさは3段階</li><li>場面の説明は母語で</li><li>迷ったら言い方のヒント</li></ul>
+<ul class="sp"><li>言えない時は母語で</li><li>日本語にはふりがな</li><li>迷ったらヒント</li></ul>
 </div>
 </section>
 
 <section class="lp-sec sr">
 <div class="lp-in">
-<p class="lp-kick">いま遊べる英語の物語、20話</p>
-<h2 class="lp-cap" data-a><span class="nw">入国審査から、</span><br><span class="nw"><em>映画の撮影</em>まで。</span></h2>
-<ul class="sr-list">
-<li><img src="/img/learn/cover_trip.jpg" alt="" width="480" height="720" loading="lazy"><div><small>全5話</small><b><span class="nw">ロサンゼルス、</span><span class="nw">ひとり旅</span></b><span>入国審査で、いきなり別室へ。荷物は出てこない。夜中に部屋から締め出される。あなたなら、英語でどう切り抜ける？</span></div></li>
-<li><img src="/img/learn/cover_film.jpg" alt="" width="480" height="720" loading="lazy"><div><small>全4話</small><b><span class="nw">ニューヨークで</span><span class="nw">映画に出る</span></b><span>小さな映画に、ルームメイト役で出る。セリフは覚えない。監督が聞くのは「あなたなら、どう言う？」だけ。</span></div></li>
-<li><img src="/img/learn/cover_magic.jpg" alt="" width="480" height="720" loading="lazy"><div><small>全4話</small><b><span class="nw">魔法の道具、</span><span class="nw">貸します</span></b><span>港町の島では、道具が英語で言ったとおりに動く。空を飛ぶ靴、猫と話す指輪、小さくなる上着、1分だけ戻る時計。</span></div></li>
-<li><img src="/img/learn/cover_house.jpg" alt="" width="480" height="720" loading="lazy"><div><small>全2話</small><b>シェアハウス</b><span>ボストンのシェアハウスで、プリンが消えた。同居人は3人、全員なにか隠している。英語で聞き出して、犯人を言い当てる。</span></div></li>
+<p class="lp-kick">アプリの中で行ける場所</p>
+<h2 class="lp-cap" data-a><span class="nw">シェアハウスと居酒屋で、</span><br><span class="nw"><em>日本語を話す。</em></span></h2>
+<ul class="pl">
+<li><img src="/img/life/home_tokyo.jpg" alt="" width="506" height="900" loading="lazy"><b>シェアハウス</b></li>
+<li><img src="/img/life/izakaya_cover.jpg" alt="" width="600" height="900" loading="lazy"><b>居酒屋</b></li>
 </ul>
-<h3 class="sr-h" id="sr-one-h">1話で終わる話</h3>
-<ul class="sr-one" tabindex="0" aria-labelledby="sr-one-h">
-<li><img src="/img/learn/cover_wh.jpg" alt="" width="480" height="720" loading="lazy"><b><span class="nw">ワーホリ、</span><span class="nw">残り800ドル</span></b></li>
-<li><img src="/img/learn/cover_tattoo.jpg" alt="" width="480" height="720" loading="lazy"><b><span class="nw">初めての</span><span class="nw">タトゥー</span></b></li>
-<li><img src="/img/learn/cover_surf.jpg" alt="" width="480" height="720" loading="lazy"><b><span class="nw">ハワイで</span><span class="nw">初めての</span><span class="nw">サーフィン</span></b></li>
-<li><img src="/img/learn/cover_barber.jpg" alt="" width="480" height="720" loading="lazy"><b><span class="nw">ブルックリンで</span><span class="nw">髪を切る</span></b></li>
-<li><img src="/img/learn/cover_gym.jpg" alt="" width="480" height="720" loading="lazy"><b><span class="nw">ブルックリン、</span><span class="nw">朝7時のジム</span></b></li>
-</ul>
-<a href="https://app.aunjapanese.com/" class="lp-cta sr-cta" data-pos="list">英語で第1話を始める</a>
 </div>
 </section>
 
-
-
 <section class="lp-sec lp-end" id="start">
 <div class="lp-in">
-<p class="eq"><img src="/img/learn/officer_park.jpg" alt="" width="160" height="160"><span><small>入国審査官</small><b lang="en">What brings you to the US?</b></span></p>
-<h2 class="lp-cap" data-a><span class="nw">あなたなら、</span><br><span class="nw">英語で<em>どう返す？</em></span></h2>
-<a href="https://app.aunjapanese.com/" class="lp-cta" data-pos="end">英語で第1話を始める</a>
+<p class="eq"><img src="/img/life/home_kenta.webp" alt="" width="160" height="160"><span><small>ケンタ</small><b lang="ja">週末、どこか行くの？</b></span></p>
+<h2 class="lp-cap" data-a><span class="nw">あなたなら、</span><br><span class="nw">日本語で<em>どう返す？</em></span></h2>
+<div class="badges" data-pos="end"><a class="st-ios" href="https://apps.apple.com/app/id6831656467" target="_blank" rel="noopener"><img class="apple" src="/badges/appstore-ja.svg" alt="App Store からダウンロード"></a><a class="st-android" href="https://play.google.com/store/apps/details?id=com.aunjapanese.app&amp;referrer=utm_source%3Daun_site%26utm_medium%3Dlp%26utm_campaign%3Dend_ja" target="_blank" rel="noopener"><img class="play" src="/badges/play-ja.png" alt="Google Play で手に入れよう"></a></div>
 </div>
 </section>
 
@@ -211,14 +113,13 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <div class="lp-in">
 <div class="lp-faq" id="faq">
 <h2>よくある質問</h2>
-<details><summary>英語が苦手でも、できる？</summary><p>できます。むずかしさは3つから選べます。場面の説明は母語で読めて、言い方に迷った時はヒントを出せます。</p></details>
-<details><summary>声で話すの？</summary><p>声でも、文字でも話せます。</p></details>
-<details><summary>料金は？</summary><p>無料です。</p></details>
-<details><summary>登録は要る？</summary><p>登録なしで始められます。話の途中から先へ進む時に、Apple か Google でログインします。</p></details>
-<details><summary>スマホで遊べる？</summary><p>スマホでも PC でも、ブラウザで遊べます。インストールは要りません。</p></details>
-<details><summary>学べる言葉は？</summary><p>英語と日本語です。日本語を学ぶ人には「東京ひとり旅」「日本の大学に留学」などの物語があり、「魔法の道具、貸します」はどちらの言葉でも遊べます。学ぶ言葉は、設定の「学ぶ言語」で選べます。</p></details>
-<details><summary>話した内容は、どうなる？</summary><p>会話は話ごとに残り、あとで読み返せます。返事を作るために、あなたの文と声を AI の会社（OpenAI）に送ります。くわしくは<a href="/privacy.html">プライバシーポリシー</a>へ。</p></details>
+<details><summary>無料で使える？</summary><p>いまは無料です。登録なしで始められて、記録を残す時に Apple か Google でログインします。</p></details>
+<details><summary>どのレベルから使える？</summary><p>初めての人から使えます。日本語の文にはふりがなが付き、日本語で言えない時は母語で言っても話が進みます。迷った時はヒントも出せます。</p></details>
+<details><summary>声で話す？ 文字でもいい？</summary><p>どちらでも話せます。</p></details>
+<details><summary>住人は AI？</summary><p>はい。住人は AI が演じます。人の話し相手につながるサービスではありません。</p></details>
+<details><summary>話した内容は、どうなる？</summary><p>会話は残り、あとで読み返せます。返事を作るために、あなたの文と声を AI の会社（OpenAI、米国）に送ります。くわしくは<a href="/privacy.html">プライバシーポリシー</a>へ。</p></details>
 </div>
+<p class="lp-test"><b>日本語スピーキングテスト</b><br>今の話す力を、日本人に聞いてもらう約10分のテストは<a href="/ja/test/">こちら</a>。</p>
 </div>
 </section>
 </main>
@@ -232,45 +133,29 @@ if(h.classList.contains("s-intro-on")){var mo=new MutationObserver(function(){if
 })();
 </script>
 <script>
-// 冒頭の物語の見本：学ぶ言葉（英語・日本語）を切り替え、絵の一言に3つの答えから返す。英語は入国審査（本音は日本語）、日本語は秋葉原（本音は英語。いま開いている母語は日本語と英語）。答えで、審査官の返事と本音が変わる（NT 11/22「8割削る」「押したくなる」）。
-// 英語のボタンは border の第1話へ直接。日本語は ?hl=en で英語の画面の入口へ（初めての人は日本語の最初の話のチャットに直接入る。最初の話が変わってもリンクが切れない）。ゲストもログインなしで遊べる。
+// 冒頭：アヤの「どこから来たの？」に、3つの答えから返す。答えでアヤの返事が変わる。返事の後に「アプリでは、自分の言葉で話す。」とストアのバッジ
 (function(){
-var L={en:{goal:"英語が身につく。",q:"あなたの英語で、返事が変わる。",cta:"英語で第1話を始める",story:"border",href:"https://app.aunjapanese.com/story/#/play/border/0",
-  img:"/img/learn/scene_border.jpg",alt:"入国審査のブース。審査官が手を出している",line:"Passport, please.",who:"審査官",face:"/img/learn/officer_park.jpg",say:"en",think:"ja",
-  ch:[{say:"Here you go.",re:"Thanks. What brings you to the US?",th:"落ち着いてる。目的を聞こう。"},
-   {say:"Hi! How are you?",re:"Fine. Passport, please.",th:"あいさつはいい。パスポートを。"},
-   {say:"Uh... one second.",re:"Take your time.",th:"緊張してるな。急がせないでおこう。"}]},
- ja:{goal:"日本語が身につく。",q:"あなたの日本語で、返事が変わる。",cta:"日本語で第1話を始める",story:"akiba",href:"https://app.aunjapanese.com/story/?hl=en",
-  img:"/img/learn/scene_akiba.jpg",alt:"秋葉原の駅前。友だちがスマホの写真を見せている",line:"ひさしぶり！ 何を見たい？",who:"森",face:"/img/learn/mori.jpg",say:"ja",think:"en",
-  ch:[{say:"ゲームを見たいです。",re:"いいね。じゃあ、先にゲームの店に行こう。",th:"Games first. The figure can wait."},
-   {say:"今日は見るだけにします。",re:"うん、それがいいよ。私は、いつも買っちゃうけど。",th:"Sensible. Unlike some people."},
-   {say:"すみません、もう一度。",re:"あ、ごめん。何を、見たい？",th:"Too fast. I always talk too fast here."}]}};
-var cur=L.en,CH=cur.ch;
+var H={"face": "/img/life/bar_aya.webp", "who": "アヤ", "tl": "ja", "ch": [{"say": "台湾から来ました。", "re": "へえ、台湾！ 去年、台北に行ったよ。", "tsay": "", "tre": ""}, {"say": "えっと…台湾です。", "re": "台湾なんだ！ ゆっくりでいいよ。", "tsay": "", "tre": ""}, {"say": "当ててみて！", "re": "えー、どこだろう…韓国？", "tsay": "", "tre": ""}]};
 var area=document.getElementById("hp-area");if(!area)return;
-var sr=document.getElementById("hp-sr"),play=document.getElementById("hp-play"),img=document.getElementById("hp-img"),line=document.getElementById("hp-line"),goal=document.getElementById("hp-goal"),q=document.getElementById("hp-q"),redo=document.getElementById("hp-redo"),cta=document.getElementById("hp-cta");
+var sr=document.getElementById("hp-sr"),q=document.getElementById("hp-q"),redo=document.getElementById("hp-redo"),after=document.getElementById("hp-after"),play=document.getElementById("hp-play");
 var still=matchMedia("(prefers-reduced-motion: reduce)").matches,run=0,timers=[];
 function wait(ms){return new Promise(function(ok){timers.push(setTimeout(ok,still?0:ms))})}
-function esc(t){return t.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function tr(t){return t?'<span class="tr" lang="'+H.tl+'">'+t.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})+'</span>':""}
 function el(cls,html){var d=document.createElement("div");d.className=cls;d.innerHTML=html;area.appendChild(d);return d}
-function start(){run++;timers.forEach(clearTimeout);timers=[];area.innerHTML="";sr.textContent="";q.hidden=false;redo.hidden=true;document.querySelector(".hp-play").appendChild(redo);cta.classList.remove("go");
- CH.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.className="hp-ch";b.lang=cur.say;b.textContent=c.say;b.addEventListener("click",function(e){pick(i,e.detail===0)});area.appendChild(b)})}
-function pick(i,kb){var id=run,c=CH[i];if(window.gtag)gtag("event","hero_play",{story:cur.story,choice:i});
- area.innerHTML="";q.hidden=true;if(kb)area.focus({preventScroll:true});el("hp-m me",'<p lang="'+cur.say+'">'+esc(c.say)+'</p>');
+function start(){run++;timers.forEach(clearTimeout);timers=[];area.innerHTML="";sr.textContent="";q.hidden=false;redo.hidden=true;after.hidden=true;play.appendChild(redo);
+ H.ch.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.className="hp-ch";b.lang="ja";b.innerHTML=c.say+tr(c.tsay);b.addEventListener("click",function(e){pick(i,e.detail===0)});area.appendChild(b)})}
+function pick(i,kb){var id=run,c=H.ch[i];if(window.gtag)gtag("event","hero_play",{page:"life",choice:i});
+ area.innerHTML="";q.hidden=true;if(kb)area.focus({preventScroll:true});el("hp-m me",'<p lang="ja">'+c.say+tr(c.tsay)+'</p>');
  var d=el("hp-m",'<b aria-hidden="true"></b><p>・・・</p>');
- wait(800).then(function(){if(id!==run)return;var p=d.querySelector("p");p.textContent=c.re;p.lang=cur.say;return wait(700)})
-  .then(function(){if(id!==run)return;var t=el("hp-t",cur.think==="ja"?"（"+esc(c.th)+"）":"("+esc(c.th)+")");t.lang=cur.think;sr.innerHTML=cur.who+'「<span lang="'+cur.say+'">'+esc(c.re)+'</span>」　本音：<span lang="'+cur.think+'">'+esc(c.th)+'</span>';area.appendChild(redo);redo.hidden=false;cta.classList.add("go")})}
-function lang(k){cur=L[k];CH=cur.ch;goal.textContent=cur.goal;q.textContent=cur.q;img.src=cur.img;img.alt=cur.alt;line.textContent=cur.line;line.lang=cur.say;
- play.style.setProperty("--who","url("+cur.face+")");cta.textContent=cur.cta;cta.href=cur.href;cta.setAttribute("data-story",cur.story);
- play.querySelectorAll(".hp-lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===k?"true":"false")});start()}
-play.querySelectorAll(".hp-lang button").forEach(function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-l");if(L[k]===cur)return;if(window.gtag)gtag("event","hero_lang",{lang:k});lang(k)})});
-new Image().src=L.ja.img;
+ wait(800).then(function(){if(id!==run)return;var p=d.querySelector("p");p.lang="ja";p.innerHTML=c.re+tr(c.tre);var x=p.cloneNode(true);x.querySelectorAll("rt,.tr").forEach(function(n){n.remove()});sr.innerHTML=H.who+': <span lang="ja">'+x.textContent+'</span>'+(c.tre?' <span lang="'+H.tl+'">'+c.tre.replace(/[&<>"]/g,"")+'</span>':"");return wait(500)})
+  .then(function(){if(id!==run)return;area.appendChild(redo);redo.hidden=false;after.hidden=false})}
 redo.addEventListener("click",function(){start();var b=area.querySelector("button");if(b)b.focus({preventScroll:true})});
 start();
 })();
 </script>
 <script>
-// the buttons to the stories: count where they were pressed (GA4 only)
-document.addEventListener("click", function (e) { var a = e.target.closest('a[href^="https://app.aunjapanese.com/"]'); if (a && window.gtag) gtag("event", "story_cta", { pos: a.getAttribute("data-pos") || "menu", story: a.getAttribute("data-story") || "" }); });
+// ストアのバッジ：どこで押されたか（GA4）
+document.addEventListener("click",function(e){var a=e.target.closest(".badges a");if(!a||!window.gtag)return;var b=a.closest(".badges");gtag("event","store_click",{page:"life",lang:"ja",dest:a.classList.contains("st-ios")?"ios":"android",pos:b?b.getAttribute("data-pos"):"other"})});
 </script>
 </body>
 </html>

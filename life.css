@@ -1,0 +1,87 @@
+/* The life tops (/, /zh/, /zh-tw/, /ja/: _tools/build_life_pages.py). Built on lp.css; the hero keeps the form of the old story page. */
+/* 冒頭：悩みの1行・一言・何をするか・バッジ（左） / 居酒屋のアヤ・一言・光る答え・押した後（右） */
+.hp{background:#121212;color:#fff}
+.hp-in{max-width:1120px;margin:0 auto;padding:18px 16px 26px;display:flex;flex-direction:column;gap:16px}
+.hp-txt{display:flex;flex-direction:column;gap:12px}
+.hp-pain{margin:0;font-size:14px;font-weight:700;color:#F2A897;line-height:1.5}
+.hp-h{margin:0;font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.25;font-feature-settings:"palt"}
+.hp-h em{font-style:normal;color:#FF8E77}
+.hp-sub{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.82)}
+.hp .badges img.apple{height:42px}.hp .badges img.play{height:54.7px;margin:-6.4px 0 -6.3px}
+.hp-play{position:relative;display:flex;flex-direction:column;gap:12px}
+.hp-scene{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#2a1d14}
+.hp-scene .hp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hp-scene .hp-who{position:absolute;bottom:0;left:56%;transform:translateX(-50%);height:96%;width:auto;max-width:none}
+.hp-scene figcaption{position:absolute;left:12px;bottom:12px;right:40%}
+.hp-scene figcaption p{margin:0;display:inline-block;background:#fff;color:#141414;border-radius:4px 16px 16px 16px;padding:8px 14px;font-size:18px;font-weight:700;line-height:1.5}
+.hp-q{margin:2px 0 0;font-size:15px;font-weight:800;color:#FF8E77;letter-spacing:.04em}
+.hp-area{min-height:170px;display:flex;flex-direction:column;gap:10px}
+.hp-ch{position:relative;min-height:52px;border:0;border-radius:16px;background:#fff;color:#141414;padding:9px 16px 9px 46px;text-align:left;font:inherit;font-size:17px;font-weight:700;line-height:1.5;cursor:pointer;animation:hpGlow 2.4s ease-in-out infinite;transition:transform .15s}
+.hp-ch:nth-child(2){animation-delay:.4s}.hp-ch:nth-child(3){animation-delay:.8s}
+.hp-ch::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:2px solid var(--red)}
+.hp-ch:hover{transform:translateY(-2px)}.hp-ch:active{transform:scale(.98)}
+@keyframes hpGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,110,80,0),0 0 18px rgba(255,110,80,.25)}50%{box-shadow:0 0 0 4px rgba(255,110,80,.35),0 0 30px rgba(255,110,80,.55)}}
+.hp-m{display:flex;gap:8px;align-items:flex-start;animation:hpIn .35s cubic-bezier(.2,.7,.2,1) both}
+.hp-m.me{justify-content:flex-end}
+.hp-m p{margin:0;max-width:86%;border-radius:4px 16px 16px 16px;padding:8px 14px;background:#fff;color:#141414;font-size:17px;font-weight:600;line-height:1.5}
+.hp-m.me p{background:var(--red);color:#fff;border-radius:16px 4px 16px 16px}
+.hp-m b{flex:none;width:34px;height:34px;border-radius:50%;background:#C9A27E url(/img/life/bar_aya.webp) 50% 6%/220% auto no-repeat}
+.hp-redo{align-self:flex-end;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hp-redo[hidden]{display:none}.hp-redo svg{width:20px;height:20px}
+.hp-after{display:flex;flex-direction:column;gap:12px;animation:hpIn .4s both}
+.hp-after[hidden]{display:none}
+.hp-ah{margin:0;font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.35}
+.hp-ah em{font-style:normal;color:#FF8E77}
+.hp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hp-area:focus{outline:none}.hp-ch:focus-visible,.hp-redo:focus-visible,.hp .badges a:focus-visible{outline:3px solid #FF8E77;outline-offset:3px}
+@keyframes hpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* 訳（学習者のページだけ）とふりがな */
+.tr{display:block;margin-top:2px;font-size:.78em;font-weight:500;line-height:1.4;opacity:.62}
+.hp-m.me .tr{opacity:.92}
+.st-me s{text-decoration:none;border-bottom:2px dotted var(--red)}
+ruby rt{font-size:.5em;font-weight:500;opacity:.8}
+@media (max-width:360px){.hp-h{font-size:26px}.hp-ch,.hp-m p{font-size:15px}.hp-scene figcaption p{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.hp-ch{animation:none;box-shadow:0 0 0 3px rgba(255,110,80,.5)}.hp-m,.hp-after{animation:none}}
+@media (min-width:900px){
+ .hp-in{padding:64px clamp(32px,4vw,56px) 72px;display:grid;grid-template-columns:minmax(0,1fr) 480px;column-gap:72px;align-items:center}
+ .hp-h{font-size:clamp(40px,3.9vw,54px)}
+ .hp-sub{font-size:17px}.hp-pain{font-size:16px}
+ .hp-ch{min-height:58px;font-size:19px}
+ .hp .badges img.apple{height:52px}.hp .badges img.play{height:67.7px;margin:-7.9px 0 -7.8px}
+}
+/* 2段目：3枚の画面の見本（今の物語の LP の形） */
+.mlead{margin:0 auto;max-width:560px;text-align:left;font-size:16px;line-height:1.85;color:var(--ink)}
+.st-who{display:flex;align-items:center;gap:8px;margin-top:18px!important;font-size:12px;font-weight:700;color:#5d6068}
+.st-who img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 4%;background:#D8C2A8}
+.st-b{margin-top:6px!important;align-self:flex-start;max-width:88%;background:#fff;border-radius:4px 16px 16px 16px;padding:9px 12px;font-size:14px;line-height:1.55;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.st-me{margin:12px 0 0 auto!important;max-width:84%;background:#E7E9EE;border-radius:16px 4px 16px 16px;padding:9px 12px;font-size:14px;line-height:1.55}
+.st-mic{margin:auto auto 22px!important;display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;border-radius:999px;padding:10px 22px;font-size:13px;font-weight:700}
+.st-mic i{width:9px;height:14px;border-radius:5px;background:#fff;display:block}
+.st-h{margin-top:30px!important;font-size:15px;font-weight:700}
+.st-card{margin-top:12px!important;background:#fff;border-radius:16px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.st-card p{font-size:14px;line-height:1.55}
+.st-card.ok p{color:#2E7D4F;font-weight:700}
+.st-card .q{font-size:12px;color:#5d6068}
+.st-card .was{margin-top:4px!important}
+.st-card .was s{text-decoration:none;border-bottom:2px solid var(--red)}
+.st-card .k{display:block;margin-top:10px;font-size:11px;font-weight:700;color:var(--red)}
+.st-card .now{font-weight:700}
+.st-card .pt{margin-top:8px!important;padding-top:8px;border-top:1px solid #ECEDF0;font-size:12px;line-height:1.5;color:#5d6068}
+.sp{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.sp li{background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+@media (min-width:900px){.mlead{text-align:center;font-size:18px}.sp li{font-size:15px;padding:10px 18px}}
+/* 3段目：行ける場所 */
+.sr{background:var(--paper)}
+.pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pl img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:14px;display:block;box-shadow:0 6px 18px rgba(40,25,10,.08)}
+.pl b{display:block;margin-top:8px;font-size:15px;font-weight:700}
+@media (min-width:900px){.sr .lp-in{display:block}.sr .lp-cap{margin-bottom:40px}.pl{grid-template-columns:repeat(2,240px);gap:24px}.pl b{font-size:16px}}
+/* 閉じ */
+.eq{margin:0;display:flex;align-items:center;gap:12px;align-self:flex-start;background:#fff;color:var(--ink);border-radius:18px;padding:10px 16px 10px 10px}
+.eq img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 4%;background:#D8C2A8}
+.eq small{display:block;font-size:12px;font-weight:700;color:var(--ink2)}
+.eq b{display:block;font-size:17px;font-weight:700}
+.lp-end .tr{font-size:13px}
+@media (min-width:900px){.eq{align-self:center}.eq b{font-size:19px}}
+.lp-faq a,.lp-test a{color:inherit;text-underline-offset:3px}
+.lp-test{margin:28px 0 0;font-size:14px;line-height:1.7;color:var(--ink2)}

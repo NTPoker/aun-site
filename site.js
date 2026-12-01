@@ -30,10 +30,13 @@
   const keep = () => { const q = new URLSearchParams(location.search), o = new URLSearchParams(); ["src", "ref"].forEach(k => { if (q.get(k)) o.set(k, q.get(k)); }); const t = o.toString(); return t ? "?" + t : ""; };
   const homeOf = l => ({ en: "/", "zh-TW": "/zh-tw/" })[l] || "/" + l + "/";
   const home = () => homeOf(lang);
-  // The Japanese top is the story page (NT 11/19・11/21); the speaking test's page moved to /ja/test/. Other languages: the test is still the top.
-  const testOf = l => (l === "ja" ? "/ja/test/" : homeOf(l));
+  // The tops of ja, en, zh, zh-TW are the app (life) pages (12/02); their speaking test pages are in TESTS. Other languages: the test is still the top.
+  const TESTS = { ja: "/ja/test/", en: "/test/", zh: "/zh/test/", "zh-TW": "/zh-tw/test/" };   // 12/02: the tops of these are the app (life) pages; their test moved here
+  const testOf = l => TESTS[l] || homeOf(l);
   const STORY_APP = "https://app.aunjapanese.com/";
   const kind = document.documentElement.getAttribute("data-kind");   // "story" on the story page
+  // the old anchors of the test top (/#signup, /zh/#app …) now live on the test pages: go there first, and nothing else runs
+  if (kind === "life" && /^#(signup|app)$/.test(location.hash) && TESTS[fixed]) { location.replace(TESTS[fixed] + location.search + location.hash); return; }
   // / is the English page. A visitor who chose another language before, or whose browser is in another of ours, goes there.
   if (document.documentElement.hasAttribute("data-lang-home")) {
     let pref = new URLSearchParams(location.search).get("lang");
@@ -56,14 +59,14 @@
 
   const MENU_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   function menuItems(d) {
-    const items = lang === "ja" ? [[STORY_APP, d.story], [testOf(lang) + keep(), d.test], ["/ja/how-it-works.html", d.how], ["/ja/articles.html", d.arts]]
+    const items = lang === "ja" ? [[testOf(lang) + keep(), d.test], ["/ja/how-it-works.html", d.how], ["/ja/articles.html", d.arts]]
                                 : [[testOf(lang) + keep(), d.test], ["/how-it-works.html", d.how], ["/articles.html", d.arts]];
     return items.map(([h, t]) => '<li><a href="' + h + '"' + (h.split("?")[0] === location.pathname ? ' aria-current="page"' : "") + ">" + t + "</a></li>").join("");
   }
   function drawTop(el) {
     const d = T[lang];
     // the story page has no button up here: its own first screen starts the story (NT 11/22「上部ゴチャっている」「無料で〜って必要？」)
-    const cta = kind === "story" || page === "test.html" ? "" : '<a class="s-cta" href="/test.html">' + d.cta + "</a>";
+    const cta = kind === "story" || kind === "life" || page === "test.html" ? "" : '<a class="s-cta" href="/test.html">' + d.cta + "</a>";
     el.innerHTML = '<div class="s-top-in"><a href="' + home() + '" class="s-brand" aria-label="AUN 阿吽">' + MARK + '<span>AUN</span><em class="s-kanji" aria-hidden="true">阿吽</em></a>' +
       '<div class="s-right">' + cta +
       '<div class="s-lang"><button type="button" class="s-lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language">' + GLOBE + '<span>' + NAMES[lang] + '</span></button>' +
@@ -89,9 +92,9 @@
   function drawFoot(el) {
     const d = T[lang], a = (href, k) => '<a href="' + href + '">' + d[k] + "</a>";
     el.innerHTML = '<div class="s-foot-in">' +
-      '<div class="s-foot-brand"><a href="' + home() + '" class="s-brand" aria-label="AUN 阿吽">' + MARK + '<span>AUN</span></a><p>' + d.op + '</p><p class="s-free">' + (kind === "story" && d.storyFree ? d.storyFree : d.free) + '</p><p><a href="mailto:hello@aunjapanese.com">hello@aunjapanese.com</a></p><p class="s-social"><a href="https://x.com/aun_japanese" target="_blank" rel="noopener" aria-label="X @aun_japanese"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.3 3.9H6.5L17.8 20z"/></svg><span>@aun_japanese</span></a></p></div>' +
+      '<div class="s-foot-brand"><a href="' + home() + '" class="s-brand" aria-label="AUN 阿吽">' + MARK + '<span>AUN</span></a><p>' + d.op + '</p>' + (kind === "life" ? "" : '<p class="s-free">' + (kind === "story" && d.storyFree ? d.storyFree : d.free) + '</p>') + '<p><a href="mailto:hello@aunjapanese.com">hello@aunjapanese.com</a></p><p class="s-social"><a href="https://x.com/aun_japanese" target="_blank" rel="noopener" aria-label="X @aun_japanese"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.3 3.9H6.5L17.8 20z"/></svg><span>@aun_japanese</span></a></p></div>' +
       '<nav class="s-foot-cols" aria-label="Footer">' +
-      '<div><h2>' + d.svc + '</h2>' + (lang === "ja" ? a(STORY_APP, "story") + a(testOf(lang) + keep(), "test") : a("/test.html", "cta")) + a((lang === "ja" ? "/ja" : "") + "/how-it-works.html", "how") + a((lang === "ja" ? "/ja" : "") + "/articles.html", "arts") + a((kind === "story" ? home() : testOf(lang)) + "#faq", "faq") + "</div>" +
+      '<div><h2>' + d.svc + '</h2>' + (TESTS[lang] ? a(testOf(lang) + keep(), "test") : a("/test.html", "cta")) + a((lang === "ja" ? "/ja" : "") + "/how-it-works.html", "how") + a((lang === "ja" ? "/ja" : "") + "/articles.html", "arts") + a((kind === "story" || kind === "life" ? home() : testOf(lang)) + "#faq", "faq") + "</div>" +
       '<div><h2>' + d.co + '</h2>' + a("/about.html", "about") + a("/contact.html", "contact") + "</div>" +
       '<div><h2>' + d.rules + '</h2>' + a("/privacy.html", "privacy") + a("/terms.html", "terms") + a("/tokushoho.html", "legal") + "</div></nav>" +
       '<p class="s-copy">© 2026 1900 Co., Ltd.</p></div>';
@@ -119,7 +122,7 @@
   // Opening: the red circle is brushed in, 阿 then 吽 appear (breath in, breath out), then the page opens.
   // Once per visit (sessionStorage), skipped for reduced motion; a tap skips it.
   function intro() {
-    if (kind === "story") return;   // (the story page opens on the story itself: NT 2026-11-22 「アイコンのやつ外していいな」)
+    if (kind === "story" || kind === "life") return;   // (the story page opens on the story itself: NT 2026-11-22 「アイコンのやつ外していいな」)
     try { if (sessionStorage.getItem("aun-intro")) return; sessionStorage.setItem("aun-intro", "1"); } catch (e) { return; }
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = document.createElement("div");

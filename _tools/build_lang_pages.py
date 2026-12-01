@@ -36,7 +36,7 @@ def head_block(lang: str) -> str:
 <meta name="description" content="{e(m["desc"])}">
 <link rel="canonical" href="{url}">
 {alts}
-<link rel="alternate" hreflang="x-default" href="{SITE}/">
+<link rel="alternate" hreflang="x-default" href="{SITE}{META["en"]["path"]}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="阿吽 AUN">
 <meta property="og:title" content="{e(m["ogTitle"])}">
@@ -92,12 +92,12 @@ for lang, m in META.items():
 # sitemap: the landing page in every language (with alternates) + the legal pages
 sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 # the story pages (hand-edited, not generated: ja/index.html) stand alone: they are not translations of the test page
-STORY_PAGES = ["/ja/"]
+STORY_PAGES = []   # 12/02: the tops of en/zh/zh-TW/ja are the life pages (build_life_pages.py adds them with their alternates)
 langs = {SITE + v["path"] for v in META.values()} | {SITE + "/en/"} | {SITE + p for p in STORY_PAGES}
 # every other entry is kept whole (the articles carry their own alternates and dates: build_articles.py)
 others = [u for u in re.findall(r"<url>.*?</url>", sm, flags=re.S) if re.search(r"<loc>(.*?)</loc>", u).group(1) not in langs and re.search(r"<loc>(.*?)</loc>", u).group(1).rstrip("/") != SITE]
 alts = "".join(f'<xhtml:link rel="alternate" hreflang="{v["hreflang"]}" href="{SITE}{v["path"]}"/>' for v in META.values())
-alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>'
+alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{META["en"]["path"]}"/>'
 urls = "".join(f"<url><loc>{SITE}{v['path']}</loc>{alts}</url>\n" for v in META.values())
 urls += "".join(f"<url><loc>{SITE}{p}</loc></url>\n" for p in STORY_PAGES)
 urls += "".join(u + "\n" for u in others)
