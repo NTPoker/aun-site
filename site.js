@@ -4,14 +4,14 @@
 (function () {
   const NAMES = { ja: "日本語", en: "English", id: "Bahasa Indonesia", vi: "Tiếng Việt", zh: "简体中文", "zh-TW": "繁體中文", ko: "한국어", th: "ไทย" };
   const T = {
-    ja: { menu: "メニュー", story: "物語で話す", storyFree: "無料で遊べます", test: "阿吽のテスト", arts: "記事", app: "アプリ", how: "テストの中身", cta: "無料で受ける", svc: "サービス", co: "会社", rules: "ご利用にあたって", signup: "先行登録", faq: "よくある質問", about: "運営会社", contact: "お問い合わせ", privacy: "プライバシーポリシー", terms: "利用規約", legal: "特定商取引法に基づく表記", op: "運営：株式会社1900（東京・銀座）", free: "いまは無料で受けられます" },
-    en: { menu: "Menu", test: "AUN test", arts: "Articles", app: "App", how: "How the test works", cta: "Take it free", svc: "Service", co: "Company", rules: "Policies", signup: "Early sign-up", faq: "FAQ", about: "About", contact: "Contact", privacy: "Privacy Policy", terms: "Terms", legal: "Legal notice", op: "Operated by 1900 Co., Ltd. (Ginza, Tokyo)", free: "Free to take for now" },
-    id: { menu: "Menu", test: "Tes AUN", arts: "Artikel", app: "Aplikasi", how: "Cara kerja tes", cta: "Ikut gratis", svc: "Layanan", co: "Perusahaan", rules: "Kebijakan", signup: "Daftar awal", faq: "Pertanyaan umum", about: "Tentang kami", contact: "Kontak", privacy: "Kebijakan privasi", terms: "Ketentuan", legal: "Pemberitahuan hukum", op: "Dikelola oleh 1900 Co., Ltd. (Ginza, Tokyo)", free: "Saat ini gratis" },
-    vi: { menu: "Menu", test: "Bài kiểm tra AUN", arts: "Bài viết", app: "Ứng dụng", how: "Cách bài kiểm tra hoạt động", cta: "Làm bài miễn phí", svc: "Dịch vụ", co: "Công ty", rules: "Chính sách", signup: "Đăng ký trước", faq: "Câu hỏi thường gặp", about: "Về chúng tôi", contact: "Liên hệ", privacy: "Chính sách quyền riêng tư", terms: "Điều khoản", legal: "Thông báo pháp lý", op: "Vận hành bởi 1900 Co., Ltd. (Ginza, Tokyo)", free: "Hiện đang miễn phí" },
-    zh: { menu: "菜单", test: "AUN 测试", arts: "文章", app: "应用", how: "测试内容", cta: "免费参加", svc: "服务", co: "公司", rules: "使用须知", signup: "提前登记", faq: "常见问题", about: "运营公司", contact: "联系我们", privacy: "隐私政策", terms: "使用条款", legal: "法律声明", op: "运营：株式会社1900（东京・银座）", free: "目前可免费参加" },
-    "zh-TW": { menu: "選單", test: "AUN 測驗", arts: "文章", app: "應用程式", how: "測驗內容", cta: "免費參加", svc: "服務", co: "公司", rules: "使用須知", signup: "提前登記", faq: "常見問題", about: "營運公司", contact: "聯絡我們", privacy: "隱私權政策", terms: "使用條款", legal: "法律聲明", op: "營運：株式会社1900（東京・銀座）", free: "目前可免費參加" },
-    ko: { menu: "메뉴", test: "AUN 테스트", arts: "아티클", app: "앱", how: "테스트 안내", cta: "무료로 응시", svc: "서비스", co: "회사", rules: "이용 안내", signup: "사전 등록", faq: "자주 묻는 질문", about: "운영 회사", contact: "문의", privacy: "개인정보 처리방침", terms: "이용약관", legal: "특정상거래법에 따른 표기", op: "운영: 1900 Co., Ltd.(도쿄 긴자)", free: "지금은 무료로 볼 수 있어요" },
-    th: { menu: "เมนู", test: "แบบทดสอบ AUN", arts: "บทความ", app: "แอป", how: "แบบทดสอบทำงานอย่างไร", cta: "ทำแบบทดสอบฟรี", svc: "บริการ", co: "บริษัท", rules: "นโยบาย", signup: "ลงทะเบียนล่วงหน้า", faq: "คำถามที่พบบ่อย", about: "เกี่ยวกับเรา", contact: "ติดต่อ", privacy: "นโยบายความเป็นส่วนตัว", terms: "ข้อกำหนด", legal: "ประกาศทางกฎหมาย", op: "ดำเนินการโดย 1900 Co., Ltd. (กินซ่า โตเกียว)", free: "ตอนนี้ใช้ฟรี" }
+    ja: { aun: "阿吽（AUN）とは", menu: "メニュー", story: "物語で話す", storyFree: "無料で遊べます", test: "阿吽のテスト", arts: "記事", app: "アプリ", how: "テストの中身", cta: "無料で受ける", svc: "サービス", co: "会社", rules: "ご利用にあたって", signup: "先行登録", faq: "よくある質問", about: "運営会社", contact: "お問い合わせ", privacy: "プライバシーポリシー", terms: "利用規約", legal: "特定商取引法に基づく表記", op: "運営：株式会社1900（東京・銀座）", free: "いまは無料で受けられます" },
+    en: { aun: "What is AUN?", menu: "Menu", test: "AUN test", arts: "Articles", app: "App", how: "How the test works", cta: "Take it free", svc: "Service", co: "Company", rules: "Policies", signup: "Early sign-up", faq: "FAQ", about: "About", contact: "Contact", privacy: "Privacy Policy", terms: "Terms", legal: "Legal notice", op: "Operated by 1900 Co., Ltd. (Ginza, Tokyo)", free: "Free to take for now" },
+    id: { aun: "Apa itu AUN?", menu: "Menu", test: "Tes AUN", arts: "Artikel", app: "Aplikasi", how: "Cara kerja tes", cta: "Ikut gratis", svc: "Layanan", co: "Perusahaan", rules: "Kebijakan", signup: "Daftar awal", faq: "Pertanyaan umum", about: "Tentang kami", contact: "Kontak", privacy: "Kebijakan privasi", terms: "Ketentuan", legal: "Pemberitahuan hukum", op: "Dikelola oleh 1900 Co., Ltd. (Ginza, Tokyo)", free: "Saat ini gratis" },
+    vi: { aun: "AUN là gì?", menu: "Menu", test: "Bài kiểm tra AUN", arts: "Bài viết", app: "Ứng dụng", how: "Cách bài kiểm tra hoạt động", cta: "Làm bài miễn phí", svc: "Dịch vụ", co: "Công ty", rules: "Chính sách", signup: "Đăng ký trước", faq: "Câu hỏi thường gặp", about: "Về chúng tôi", contact: "Liên hệ", privacy: "Chính sách quyền riêng tư", terms: "Điều khoản", legal: "Thông báo pháp lý", op: "Vận hành bởi 1900 Co., Ltd. (Ginza, Tokyo)", free: "Hiện đang miễn phí" },
+    zh: { aun: "什么是阿吽（AUN）", menu: "菜单", test: "AUN 测试", arts: "文章", app: "应用", how: "测试内容", cta: "免费参加", svc: "服务", co: "公司", rules: "使用须知", signup: "提前登记", faq: "常见问题", about: "运营公司", contact: "联系我们", privacy: "隐私政策", terms: "使用条款", legal: "法律声明", op: "运营：株式会社1900（东京・银座）", free: "目前可免费参加" },
+    "zh-TW": { aun: "什麼是阿吽（AUN）", menu: "選單", test: "AUN 測驗", arts: "文章", app: "應用程式", how: "測驗內容", cta: "免費參加", svc: "服務", co: "公司", rules: "使用須知", signup: "提前登記", faq: "常見問題", about: "營運公司", contact: "聯絡我們", privacy: "隱私權政策", terms: "使用條款", legal: "法律聲明", op: "營運：株式会社1900（東京・銀座）", free: "目前可免費參加" },
+    ko: { aun: "아운(AUN)이란?", menu: "메뉴", test: "AUN 테스트", arts: "아티클", app: "앱", how: "테스트 안내", cta: "무료로 응시", svc: "서비스", co: "회사", rules: "이용 안내", signup: "사전 등록", faq: "자주 묻는 질문", about: "운영 회사", contact: "문의", privacy: "개인정보 처리방침", terms: "이용약관", legal: "특정상거래법에 따른 표기", op: "운영: 1900 Co., Ltd.(도쿄 긴자)", free: "지금은 무료로 볼 수 있어요" },
+    th: { aun: "AUN คืออะไร", menu: "เมนู", test: "แบบทดสอบ AUN", arts: "บทความ", app: "แอป", how: "แบบทดสอบทำงานอย่างไร", cta: "ทำแบบทดสอบฟรี", svc: "บริการ", co: "บริษัท", rules: "นโยบาย", signup: "ลงทะเบียนล่วงหน้า", faq: "คำถามที่พบบ่อย", about: "เกี่ยวกับเรา", contact: "ติดต่อ", privacy: "นโยบายความเป็นส่วนตัว", terms: "ข้อกำหนด", legal: "ประกาศทางกฎหมาย", op: "ดำเนินการโดย 1900 Co., Ltd. (กินซ่า โตเกียว)", free: "ตอนนี้ใช้ฟรี" }
   };
   const ok = l => Object.prototype.hasOwnProperty.call(NAMES, l);
   const fromBrowser = tag => {
@@ -35,6 +35,7 @@
   const TESTS = { ja: "/ja/test/", en: "/test/", zh: "/zh/test/", "zh-TW": "/zh-tw/test/", ko: "/ko/test/", vi: "/vi/test/", id: "/id/test/" };   // 12/02: the tops of these are the app (life) pages; their test moved here
   const testOf = l => TESTS[l] || homeOf(l);
   const STORY_APP = "https://app.aunjapanese.com/";
+  const ABOUT = l => (l === "ja" ? "/ja/" : "/") + "what-is-aun.html";   // the article about the app (12/02): Japanese and English only
   const kind = document.documentElement.getAttribute("data-kind");   // "story" on the story page
   // the old anchors of the test top (/#signup, /zh/#app …) now live on the test pages: go there first, and nothing else runs
   if (kind === "life" && /^#(signup|app)$/.test(location.hash) && TESTS[fixed]) { location.replace(TESTS[fixed] + location.search + location.hash); return; }
@@ -60,8 +61,8 @@
 
   const MENU_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   function menuItems(d) {
-    const items = lang === "ja" ? [[testOf(lang) + keep(), d.test], ["/ja/how-it-works.html", d.how], ["/ja/articles.html", d.arts]]
-                                : [[testOf(lang) + keep(), d.test], ["/how-it-works.html", d.how], ["/articles.html", d.arts]];
+    const items = lang === "ja" ? [[ABOUT(lang), d.aun], [testOf(lang) + keep(), d.test], ["/ja/how-it-works.html", d.how], ["/ja/articles.html", d.arts]]
+                                : [[ABOUT(lang), d.aun], [testOf(lang) + keep(), d.test], ["/how-it-works.html", d.how], ["/articles.html", d.arts]];
     return items.map(([h, t]) => '<li><a href="' + h + '"' + (h.split("?")[0] === location.pathname ? ' aria-current="page"' : "") + ">" + t + "</a></li>").join("");
   }
   function drawTop(el) {
@@ -95,7 +96,7 @@
     el.innerHTML = '<div class="s-foot-in">' +
       '<div class="s-foot-brand"><a href="' + home() + '" class="s-brand" aria-label="AUN 阿吽">' + MARK + '<span>AUN</span></a><p>' + d.op + '</p>' + (kind === "life" ? "" : '<p class="s-free">' + (kind === "story" && d.storyFree ? d.storyFree : d.free) + '</p>') + '<p><a href="mailto:hello@aunjapanese.com">hello@aunjapanese.com</a></p><p class="s-social"><a href="https://x.com/aun_japanese" target="_blank" rel="noopener" aria-label="X @aun_japanese"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.3 3.9H6.5L17.8 20z"/></svg><span>@aun_japanese</span></a></p></div>' +
       '<nav class="s-foot-cols" aria-label="Footer">' +
-      '<div><h2>' + d.svc + '</h2>' + (TESTS[lang] ? a(testOf(lang) + keep(), "test") : a("/test.html", "cta")) + a((lang === "ja" ? "/ja" : "") + "/how-it-works.html", "how") + a((lang === "ja" ? "/ja" : "") + "/articles.html", "arts") + a((kind === "story" || kind === "life" ? home() : testOf(lang)) + "#faq", "faq") + "</div>" +
+      '<div><h2>' + d.svc + '</h2>' + a(ABOUT(lang), "aun") + (TESTS[lang] ? a(testOf(lang) + keep(), "test") : a("/test.html", "cta")) + a((lang === "ja" ? "/ja" : "") + "/how-it-works.html", "how") + a((lang === "ja" ? "/ja" : "") + "/articles.html", "arts") + a((kind === "story" || kind === "life" ? home() : testOf(lang)) + "#faq", "faq") + "</div>" +
       '<div><h2>' + d.co + '</h2>' + a("/about.html", "about") + a("/contact.html", "contact") + "</div>" +
       '<div><h2>' + d.rules + '</h2>' + a("/privacy.html", "privacy") + a("/terms.html", "terms") + a("/tokushoho.html", "legal") + "</div></nav>" +
       '<p class="s-copy">© 2026 1900 Co., Ltd.</p></div>';

@@ -32,7 +32,9 @@ PAGES = {   # language -> path, hreflang, locale, badge/shot suffix, html lang, 
     "id": ("/id/", "id", "id_ID", "id", "id", "/id/test/"),
     "th": ("/th/", "th", "th_TH", "th", "th", "/th/test/"),
 }
-BADGE = {"th": "en"}   # no Thai store badges in /badges yet
+BADGE = {"th": "en"}
+ABOUT_L = {"ja": "阿吽（AUN）とは", "en": "What is AUN?", "zh": "什么是阿吽（AUN）", "zh-TW": "什麼是阿吽（AUN）", "ko": "아운(AUN)이란?",
+           "vi": "AUN là gì?", "id": "Apa itu AUN?", "th": "AUN คืออะไร"}   # the article (Japanese and English only; others go to English)   # no Thai store badges in /badges yet
 OTHER_TOPS = {}   # still the test: only for the language redirect on /, no hreflang
 
 T = {
@@ -314,7 +316,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <link rel="stylesheet" href="/life.css?v={V}">
 </head>
 <body class="life">
-<header id="site-top" class="s-top"></header><script src="/site.js?v=20261202a"></script>
+<header id="site-top" class="s-top"></header><script src="/site.js?v=20261202e"></script>
 
 <main>
 <section class="hero">
@@ -364,6 +366,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <ul>
 {real}
 </ul>
+<a class="more" href="{"/ja/" if lang == "ja" else "/"}what-is-aun.html">{e(ABOUT_L[lang])}</a>
 </div>
 </section>
 

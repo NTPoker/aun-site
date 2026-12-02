@@ -190,3 +190,6 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
 .la-end h2{margin:0;font-size:24px}
 .la-end .badges{justify-content:center}
 @media (min-width:900px){.la{padding-top:64px}.la h1{font-size:46px}}
+.real .more{margin-top:18px;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
+.real .more::after{content:"→";color:var(--red)}
+.real .more:focus-visible{outline:3px solid #2F7DD1;outline-offset:3px}
