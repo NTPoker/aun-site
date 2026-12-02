@@ -27,14 +27,42 @@ body.life{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)
 .hero-ph .ph{position:absolute;top:0}
 .hero-ph .front{left:50%;transform:translateX(-30%);z-index:2}
 .hero-ph .back{left:50%;transform:translateX(-78%) scale(.9);transform-origin:50% 0;opacity:.96}
-/* features: one heading, one line, one screen */
-.ft{padding:64px 20px}
-.ft:nth-of-type(odd){background:var(--sky)}
-.ft-in{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
-.ft-txt{display:flex;flex-direction:column;gap:10px;max-width:440px}
-.ft h2{font-size:26px;line-height:1.35;font-weight:800}
-.ft p{font-size:16px;line-height:1.7;color:var(--ink2)}
-.ft .ph{width:236px}
+/* the loop: three small screens in a row (scrolls sideways on phones) */
+.loop{padding:64px 0 56px;background:var(--bg)}
+.loop-in{max-width:1080px;margin:0 auto}
+.loop h2,.bar h2,.home h2,.real h2,.end h2{font-size:26px;line-height:1.35;font-weight:800}
+.loop h2{text-align:center;padding:0 20px;margin-bottom:28px}
+.loop ol{list-style:none;margin:0;padding:4px 20px 12px;display:grid;grid-auto-flow:column;grid-auto-columns:212px;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.loop ol::-webkit-scrollbar{display:none}
+.loop li{scroll-snap-align:center;display:flex;flex-direction:column;gap:6px}
+.loop .ph{width:100%;margin-bottom:12px;border-radius:32px;padding:6px}
+.loop .ph img{border-radius:26px}
+.loop .ph:not(.crop) img{aspect-ratio:600/760;object-fit:cover;object-position:50% 0}
+.loop .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.loop h3{margin:0;font-size:17px;line-height:1.4;font-weight:800}
+.loop li>p:last-child{font-size:14px;line-height:1.6;color:var(--ink2)}
+/* the izakaya: a stranger with a real job */
+.bar{padding:64px 20px;background:var(--sky)}
+.bar-in,.home-in{max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:28px}
+.txt{display:flex;flex-direction:column;gap:10px;max-width:460px;text-align:center}
+.txt p{font-size:16px;line-height:1.75;color:var(--ink2)}
+.scene{position:relative;margin:0;width:100%;max-width:420px;aspect-ratio:4/3.4;border-radius:24px;overflow:hidden;background:#2a1d14;box-shadow:0 20px 40px rgba(19,32,43,.14)}
+.scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.scene .who{position:absolute;bottom:0;left:58%;transform:translateX(-50%);height:94%;width:auto;max-width:none}
+.scene figcaption{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--ink);border-radius:4px 16px 16px 16px;padding:8px 14px;display:flex;flex-direction:column;gap:1px;max-width:62%}
+.scene small{font-size:11px;font-weight:700;color:var(--ink2)}
+.scene figcaption span{font-size:17px;font-weight:800}
+.scene em{font-style:normal;font-size:12px;color:var(--ink2)}
+/* home */
+.home{padding:64px 20px;background:var(--bg)}
+/* real Japanese */
+.real{padding:64px 20px;background:var(--sky)}
+.real-in{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.real .k{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--red)}
+.real ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.real li{position:relative;padding:16px 18px 16px 48px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:15px;line-height:1.7}
+.real li::before{content:"";position:absolute;left:18px;top:21px;width:14px;height:8px;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
+.real a{color:inherit;text-underline-offset:3px}
 /* end */
 .end{padding:72px 20px 64px;background:linear-gradient(180deg,var(--bg),var(--sky))}
 .end-in{max-width:640px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
@@ -52,24 +80,28 @@ body.life{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)
 .faq summary:focus-visible{outline:3px solid #2F7DD1;outline-offset:2px;border-radius:4px}
 .faq details p{padding:0 0 18px;font-size:15px;line-height:1.75;color:var(--ink2)}
 .faq a{color:inherit;text-underline-offset:3px}
-@media (max-width:360px){.hero h1{font-size:29px}.ft h2,.end h2{font-size:23px}.ph{width:212px}.hero-ph{height:460px}}
+@media (max-width:360px){.hero h1{font-size:28px}.loop h2,.bar h2,.home h2,.real h2,.end h2{font-size:23px}.hero-ph .ph,.home .ph{width:212px}.hero-ph{height:460px}}
 @media (min-width:900px){
  .hero{padding:72px 40px 72px}
  .hero-in{flex-direction:row;justify-content:space-between;text-align:left;gap:48px}
- .hero-txt{align-items:flex-start;max-width:520px}
- .hero h1{font-size:54px;line-height:1.18}
+ .hero-txt{align-items:flex-start;flex:1;max-width:640px}
+ .hero h1{font-size:clamp(40px,3.9vw,50px);line-height:1.2}
  .lead{font-size:19px}
  .badges{justify-content:flex-start}
  .badges img.apple{height:52px}.badges img.play{height:67.7px;margin:-7.9px 0 -7.8px}
  .hero-ph{width:480px;height:580px}
  .hero-ph .ph{width:262px}
- .ft{padding:88px 40px}
- .ft-in{flex-direction:row;justify-content:space-between;max-width:860px;gap:64px;text-align:left}
- .ft.rev .ft-in{flex-direction:row-reverse}
- .ft h2{font-size:36px}
- .ft p{font-size:18px}
- .ft .ph{width:270px}
- .end h2{font-size:34px}
+ .loop,.bar,.home,.real{padding-top:96px;padding-bottom:96px}
+ .loop h2,.bar h2,.home h2,.real h2,.end h2{font-size:36px}
+ .loop h2{margin-bottom:44px}
+ .loop ol{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:40px;overflow:visible;padding:0 40px;max-width:900px;margin:0 auto}
+ .bar-in,.home-in{flex-direction:row;justify-content:space-between;gap:64px}
+ .home-in{max-width:860px}
+ .bar .scene{flex:0 0 440px}
+ .txt{text-align:left}
+ .txt p{font-size:18px}
+ .home .ph{width:270px}
+ .real li{font-size:16px}
  .end .badges{justify-content:center}
 }
 @media (prefers-reduced-motion:no-preference){.ph{transition:transform .3s}}
@@ -80,3 +112,11 @@ body.life{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)
 .life .s-lang-menu{background:#fff;border-color:var(--line)}
 .life .s-lang-menu button,.life .s-menu-list a{color:var(--ink)}
 .life .s-menu-list a:hover,.life .s-menu-list a[aria-current="page"]{color:var(--red)}
+/* phones: the three steps as rows (all visible, no sideways scroll) */
+@media (max-width:899px){
+ .loop ol{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible;gap:18px;max-width:440px;margin:0 auto}
+ .loop li{display:grid;grid-template-columns:118px 1fr;grid-template-rows:auto auto 1fr;column-gap:18px;row-gap:4px;align-items:start}
+ .loop li .ph{grid-row:1/4;margin:0;border-radius:22px;padding:4px}
+ .loop li .ph img{border-radius:18px}
+ .loop .n{margin-top:14px}
+}
