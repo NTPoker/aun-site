@@ -27,8 +27,13 @@ PAGES = {   # language -> path, hreflang, locale, badge/shot suffix, html lang, 
     "zh": ("/zh/", "zh-Hans", "zh_CN", "zh", "zh-Hans", "/zh/test/"),
     "zh-TW": ("/zh-tw/", "zh-Hant", "zh_TW", "zh-tw", "zh-Hant", "/zh-tw/test/"),
     "ja": ("/ja/", "ja", "ja_JP", "ja", "ja", "/ja/test/"),
+    "ko": ("/ko/", "ko", "ko_KR", "ko", "ko", "/ko/test/"),
+    "vi": ("/vi/", "vi", "vi_VN", "vi", "vi", "/vi/test/"),
+    "id": ("/id/", "id", "id_ID", "id", "id", "/id/test/"),
+    "th": ("/th/", "th", "th_TH", "th", "th", "/th/test/"),
 }
-OTHER_TOPS = {"ko": "/ko/", "vi": "/vi/", "id": "/id/"}   # still the test: only for the language redirect on /, no hreflang
+BADGE = {"th": "en"}   # no Thai store badges in /badges yet
+OTHER_TOPS = {}   # still the test: only for the language redirect on /, no hreflang
 
 T = {
 "ja": dict(
@@ -115,6 +120,91 @@ T = {
          ("我說的內容會怎樣？", "為了產生回答，會傳送給 AI 公司（OpenAI，美國）。詳見<a href=\"/privacy.html\">隱私權政策</a>。")],
     appleAlt="在 App Store 下載", playAlt="在 Google Play 取得",
 ),
+
+"ko": dict(
+    title="AUN 아운｜도쿄 이자카야에서, 일본어 데뷔",
+    desc="도쿄의 셰어하우스와 이자카야에서 AI 캐릭터와 매일 일본어로 이야기하는 앱. 막히면 모국어로 말해도 괜찮고, 대화가 끝나면 돌아보며 바로 다시 말해 볼 수 있어요. 도쿄의 일본인이 만들었어요.",
+    h1a="도쿄 이자카야에서,", h1b="일본어 데뷔.", sub="AI와 말할수록, 더 잘 말하게 돼요.",
+    loopK="왜 말할수록 늘까요?", loopH="못 한 말을 그 자리에서 다시 말하니까요.",
+    loop=[("talk", "말하기", "목소리로도, 글자로도."),
+          ("own", "말이 막히면 모국어로 말해도 괜찮아요", "자연스러운 일본어로 바꿔 줘요."),
+          ("review", "돌아보고, 다시 말하기", "어떤 부분이 전달됐는지, 어떻게 말하면 더 자연스러운지 알 수 있어요.")],
+    barH="이자카야에서는 처음 보는 사람과도.", barP="옆자리 아야는 아키하바라의 메이드 카페에서 일해요. 일 이야기도 들을 수 있어요.", barLine="어디서 왔어?",
+    homeH="셰어하우스 사람들은 당신을 기억해요.", homeP="만난 사람에게서 메시지도 와요.",
+    realK="도쿄의 일본인이 만들었어요", realH="진짜 도쿄에서, 진짜 대화.",
+    real=["교과서가 아닌 도쿄의 말투", "한 말에 진심으로 대답해요", "있을 법한 도쿄의 일상"],
+    hint="아야에게 대답해 보세요", afterA="앱에서는 ", afterB="내 말로 이야기해요.", redo="다시",
+    shotAlt={"talk": "아야와의 대화 화면", "own": "모국어로 한 말이 일본어가 되는 화면", "review": "대화를 돌아보는 화면", "home": "집에서 하우스메이트 켄타가 말을 거는 화면", "izakaya": "이자카야에서 옆자리 아야가 말을 거는 화면"},
+    aya="아야", endH="도쿄의 방이 준비되어 있어요.",
+    faqH="자주 묻는 질문",
+    faq=[("무료인가요?", "무료예요. 하루에 이야기할 수 있는 양에는 제한이 있어요."),
+         ("어느 수준부터 쓸 수 있나요?", "처음이어도 괜찮아요. 한자에는 후리가나가 있고, 막히면 모국어로 말할 수 있어요. 시작할 때 수준을 고를 수 있어요."),
+         ("내가 한 말은 어떻게 되나요?", "대답을 만들기 위해 AI 회사(OpenAI, 미국)로 보내요. 자세한 내용은 <a href=\"/privacy.html\">개인정보 처리방침</a>을 보세요.")],
+    appleAlt="App Store에서 다운로드", playAlt="Google Play에서 다운로드",
+),
+"vi": dict(
+    title="AUN｜Lần đầu nói tiếng Nhật, ở một quán izakaya tại Tokyo",
+    desc="Ứng dụng để nói tiếng Nhật mỗi ngày với các nhân vật AI trong nhà chung và quán izakaya ở Tokyo. Bí thì cứ nói bằng tiếng mẹ đẻ, xong rồi xem lại và nói lại ngay. Do người Nhật ở Tokyo làm ra.",
+    h1a="Lần đầu nói tiếng Nhật,", h1b="ở một quán izakaya tại Tokyo.", sub="Càng nói với AI, bạn càng nói giỏi.",
+    loopK="Vì sao càng nói càng giỏi?", loopH="Vì bạn được thử nói lại ngay những điều vừa rồi chưa nói được.",
+    loop=[("talk", "Nói", "Bằng giọng nói hoặc gõ chữ."),
+          ("own", "Bí thì nói tiếng mẹ đẻ cũng được", "AUN đổi thành tiếng Nhật tự nhiên."),
+          ("review", "Xem lại và nói lại", "Biết mình đã truyền đạt được những gì và cách diễn đạt tự nhiên hơn.")],
+    barH="Ở izakaya, nói chuyện cả với người lạ.", barP="Aya ngồi bên cạnh làm ở một maid cafe tại Akihabara. Bạn có thể nghe cô ấy kể về công việc.", barLine="Bạn từ đâu đến?",
+    homeH="Những người bạn cùng nhà không quên bạn.", homeP="Người bạn đã gặp cũng gửi tin nhắn.",
+    realK="Do người Nhật ở Tokyo làm ra", realH="Tokyo thật, hội thoại thật.",
+    real=["Cách nói của Tokyo, không phải sách giáo khoa", "Đáp lại thật lòng điều bạn nói", "Cuộc sống Tokyo như thật"],
+    hint="Trả lời Aya", afterA="Trong ứng dụng, ", afterB="bạn nói bằng lời của chính mình.", redo="Lại",
+    shotAlt={"talk": "Màn hình nói chuyện với Aya", "own": "Câu nói bằng tiếng mẹ đẻ được đổi sang tiếng Nhật", "review": "Màn hình xem lại cuộc trò chuyện", "home": "Bạn cùng nhà Kenta nói chuyện với bạn ở nhà", "izakaya": "Aya bắt chuyện với bạn ở izakaya"},
+    aya="Aya", endH="Phòng của bạn ở Tokyo đã sẵn sàng.",
+    faqH="Câu hỏi thường gặp",
+    faq=[("Có miễn phí không?", "Miễn phí. Mỗi ngày có giới hạn lượng nói chuyện."),
+         ("Cần trình độ nào?", "Người mới bắt đầu cũng dùng được. Chữ Hán có furigana, bí thì nói bằng tiếng mẹ đẻ. Bạn chọn trình độ khi bắt đầu."),
+         ("Những gì tôi nói sẽ ra sao?", "Để tạo câu trả lời, nội dung được gửi đến công ty AI (OpenAI, Mỹ). Xem <a href=\"/privacy.html\">Chính sách quyền riêng tư</a>.")],
+    appleAlt="Tải về trên App Store", playAlt="Tải về trên Google Play",
+),
+"id": dict(
+    title="AUN｜Mulai ngobrol bahasa Jepang di izakaya Tokyo",
+    desc="Aplikasi untuk ngobrol bahasa Jepang setiap hari dengan karakter AI di rumah bersama dan izakaya di Tokyo. Kalau buntu, pakai bahasamu sendiri, lalu lihat kembali dan ucapkan lagi saat itu juga. Dibuat oleh orang Jepang di Tokyo.",
+    h1a="Mulai ngobrol bahasa Jepang", h1b="di izakaya Tokyo.", sub="Makin sering ngobrol dengan AI, makin lancar bicara.",
+    loopK="Kenapa makin sering bicara makin lancar?", loopH="Karena kamu bisa langsung mencoba lagi mengucapkan hal yang tadi sulit kamu sampaikan.",
+    loop=[("talk", "Bicara", "Dengan suara atau ketik."),
+          ("own", "Buntu? Pakai bahasamu sendiri", "AUN mengubahnya jadi bahasa Jepang yang alami."),
+          ("review", "Lihat kembali, ucapkan lagi", "Tahu mana yang sudah tersampaikan dan cara yang lebih alami.")],
+    barH="Di izakaya, ngobrol juga dengan orang baru.", barP="Aya yang duduk di sebelahmu bekerja di maid cafe di Akihabara. Kamu bisa dengar cerita pekerjaannya.", barLine="Kamu dari mana?",
+    homeH="Teman serumah mengingatmu.", homeP="Orang yang kamu temui juga mengirim pesan.",
+    realK="Dibuat oleh orang Jepang di Tokyo", realH="Tokyo yang nyata, percakapan yang nyata.",
+    real=["Cara bicara Tokyo, bukan buku pelajaran", "Menjawab sungguh-sungguh apa yang kamu katakan", "Kehidupan Tokyo yang terasa nyata"],
+    hint="Jawab Aya", afterA="Di aplikasi, ", afterB="kamu bicara dengan kata-katamu sendiri.", redo="Ulangi",
+    shotAlt={"talk": "Layar percakapan dengan Aya", "own": "Kalimat dalam bahasamu diubah jadi bahasa Jepang", "review": "Layar melihat kembali percakapan", "home": "Teman serumah Kenta mengajakmu bicara di rumah", "izakaya": "Aya mengajakmu bicara di izakaya"},
+    aya="Aya", endH="Kamarmu di Tokyo sudah siap.",
+    faqH="Pertanyaan umum",
+    faq=[("Apakah gratis?", "Gratis. Ada batas berapa banyak kamu bisa ngobrol per hari."),
+         ("Perlu level berapa?", "Pemula pun bisa. Kanji ada furigana, dan kalau buntu kamu bisa pakai bahasamu sendiri. Kamu memilih level saat mulai."),
+         ("Apa yang terjadi dengan yang saya katakan?", "Untuk membuat jawaban, isinya dikirim ke perusahaan AI (OpenAI, Amerika Serikat). Lihat <a href=\"/privacy.html\">Kebijakan privasi</a>.")],
+    appleAlt="Unduh di App Store", playAlt="Dapatkan di Google Play",
+),
+"th": dict(
+    title="AUN｜คุยภาษาญี่ปุ่นครั้งแรก ที่อิซากายะในโตเกียว",
+    desc="แอปสำหรับพูดภาษาญี่ปุ่นทุกวันกับตัวละคร AI ในแชร์เฮาส์และอิซากายะในโตเกียว ถ้าติดก็พูดเป็นภาษาของตัวเองได้ แล้วย้อนดูและพูดใหม่ได้ทันที สร้างโดยคนญี่ปุ่นในโตเกียว",
+    h1a="คุยภาษาญี่ปุ่นครั้งแรก", h1b="ที่อิซากายะในโตเกียว", sub="ยิ่งคุยกับ AI มาก ยิ่งพูดเก่งขึ้น",
+    loopK="ทำไมยิ่งพูดยิ่งเก่ง?", loopH="เพราะเมื่อพูดไม่ออก คุณก็ได้ลองพูดใหม่ทันที",
+    loop=[("talk", "พูด", "ใช้เสียงหรือพิมพ์ก็ได้"),
+          ("own", "ติดเมื่อไหร่ ใช้ภาษาตัวเองได้", "AUN เปลี่ยนเป็นภาษาญี่ปุ่นที่เป็นธรรมชาติให้"),
+          ("review", "ย้อนดู แล้วพูดใหม่", "รู้ว่าส่วนไหนสื่อได้ และพูดอย่างไรให้เป็นธรรมชาติขึ้น")],
+    barH="ที่อิซากายะ คุยกับคนแปลกหน้าก็ได้", barP="อายะที่นั่งข้าง ๆ ทำงานที่เมดคาเฟ่ในอากิฮาบาระ คุณฟังเรื่องงานของเธอได้", barLine="มาจากไหน?",
+    homeH="คนในบ้านจำคุณได้", homeP="คนที่คุณเจอก็ส่งข้อความมาด้วย",
+    realK="สร้างโดยคนญี่ปุ่นในโตเกียว", realH="โตเกียวของจริง บทสนทนาของจริง",
+    real=["สำนวนแบบคนโตเกียว ไม่ใช่ตำรา", "ตอบสิ่งที่คุณพูดอย่างจริงจัง", "ชีวิตในโตเกียวที่เหมือนจริง"],
+    hint="ตอบอายะ", afterA="ในแอป ", afterB="คุณพูดด้วยคำของตัวเอง", redo="อีกครั้ง",
+    shotAlt={"talk": "หน้าจอคุยกับอายะ", "own": "ประโยคภาษาของคุณถูกเปลี่ยนเป็นภาษาญี่ปุ่น", "review": "หน้าจอย้อนดูบทสนทนา", "home": "เคนตะเพื่อนร่วมบ้านทักคุณที่บ้าน", "izakaya": "อายะทักคุณที่อิซากายะ"},
+    aya="อายะ", endH="ห้องของคุณในโตเกียวพร้อมแล้ว",
+    faqH="คำถามที่พบบ่อย",
+    faq=[("ใช้ฟรีไหม?", "ฟรี มีขีดจำกัดปริมาณการคุยต่อวัน"),
+         ("ต้องมีระดับไหน?", "มือใหม่ก็ใช้ได้ คันจิมีฟุริงานะ ถ้าติดก็พูดเป็นภาษาของตัวเองได้ และเลือกระดับได้ตอนเริ่ม"),
+         ("สิ่งที่ฉันพูดจะเป็นอย่างไร?", "เพื่อสร้างคำตอบ เนื้อหาจะถูกส่งไปยังบริษัท AI (OpenAI สหรัฐอเมริกา) ดู<a href=\"/privacy.html\">นโยบายความเป็นส่วนตัว</a>")],
+    appleAlt="ดาวน์โหลดบน App Store", playAlt="ดาวน์โหลดบน Google Play",
+),
 }
 
 
@@ -124,6 +214,10 @@ PLACE = {
     "en": {"from": "アメリカから[]来[き]ました。", "um": "えっと…アメリカです。", "re0": "へえ、アメリカ！ どこの町[まち]？", "re1": "アメリカなんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…オーストラリア？"},
     "zh": {"from": "上海[シャンハイ]から来[き]ました。", "um": "えっと…上海[シャンハイ]です。", "re0": "へえ、上海[シャンハイ]！ 去年[きょねん]、旅行[りょこう]で行[い]ったよ。", "re1": "上海[シャンハイ]なんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…韓国[かんこく]？"},
     "zh-TW": {"from": "台湾[たいわん]から来[き]ました。", "um": "えっと…台湾[たいわん]です。", "re0": "へえ、台湾[たいわん]！ 去年[きょねん]、台北[タイペイ]に行[い]ったよ。", "re1": "台湾[たいわん]なんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…韓国[かんこく]？"},
+    "ko": {"from": "韓国[かんこく]から来[き]ました。", "um": "えっと…韓国[かんこく]です。", "re0": "へえ、韓国[かんこく]！ 去年[きょねん]、ソウルに行[い]ったよ。", "re1": "韓国[かんこく]なんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…台湾[たいわん]？"},
+    "vi": {"from": "ベトナムから[]来[き]ました。", "um": "えっと…ベトナムです。", "re0": "へえ、ベトナム！ フォー、大好[だいす]き。", "re1": "ベトナムなんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…タイ？"},
+    "id": {"from": "インドネシアから[]来[き]ました。", "um": "えっと…インドネシアです。", "re0": "へえ、インドネシア！ バリに行[い]ってみたいな。", "re1": "インドネシアなんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…マレーシア？"},
+    "th": {"from": "タイから[]来[き]ました。", "um": "えっと…タイです。", "re0": "へえ、タイ！ 去年[きょねん]、バンコクに行[い]ったよ。", "re1": "タイなんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…ベトナム？"},
 }
 PLACE["ja"] = PLACE["zh-TW"]
 ASK, GUESS = "どこから来[き]たの？", "当[あ]ててみて！"
@@ -131,6 +225,10 @@ HTR = {
     "en": {"ask": "Where are you from?", "from": "I'm from the US.", "um": "Um... the US.", "guess": "Guess!", "re0": "Oh, the US! Which city?", "re1": "The US! Take your time.", "re2": "Hmm, where... Australia?"},
     "zh": {"ask": "你从哪里来？", "from": "我从上海来。", "um": "嗯……上海。", "guess": "你猜！", "re0": "哇，上海！我去年去那里旅游过。", "re1": "上海啊！慢慢说就好。", "re2": "嗯，哪里呢……韩国？"},
     "zh-TW": {"ask": "你從哪裡來？", "from": "我從台灣來。", "um": "嗯……台灣。", "guess": "你猜！", "re0": "哇，台灣！我去年去過台北。", "re1": "台灣啊！慢慢說就好。", "re2": "嗯，哪裡呢……韓國？"},
+    "ko": {"ask": "어디서 왔어?", "from": "한국에서 왔어요.", "um": "음… 한국이요.", "guess": "맞혀 봐!", "re0": "와, 한국! 작년에 서울 갔었어.", "re1": "한국이구나! 천천히 해도 돼.", "re2": "음, 어디지… 대만?"},
+    "vi": {"ask": "Bạn từ đâu đến?", "from": "Tôi đến từ Việt Nam.", "um": "Ừm… Việt Nam.", "guess": "Đoán xem!", "re0": "Ồ, Việt Nam! Mình thích phở lắm.", "re1": "Việt Nam à! Cứ từ từ nhé.", "re2": "Hừm, đâu nhỉ… Thái Lan?"},
+    "id": {"ask": "Kamu dari mana?", "from": "Saya dari Indonesia.", "um": "Hmm… Indonesia.", "guess": "Tebak!", "re0": "Wah, Indonesia! Aku pengin ke Bali.", "re1": "Indonesia ya! Pelan-pelan saja.", "re2": "Hmm, dari mana ya… Malaysia?"},
+    "th": {"ask": "มาจากไหน?", "from": "มาจากประเทศไทย", "um": "เอ่อ… ประเทศไทย", "guess": "ทายดูสิ!", "re0": "ว้าว ไทย! ปีที่แล้วไปกรุงเทพฯ มา", "re1": "ไทยเหรอ! ค่อย ๆ พูดก็ได้นะ", "re2": "อืม ที่ไหนนะ… เวียดนาม?"},
     "ja": {},
 }
 
@@ -153,8 +251,8 @@ def page(lang: str) -> str:
 
     def badges(pos: str) -> str:
         ref = f"utm_source%3Daun_site%26utm_medium%3Dlp%26utm_campaign%3D{pos}_{suf}"
-        return (f'<div class="badges" data-pos="{pos}"><a class="st-ios" href="{IOS}" target="_blank" rel="noopener"><img class="apple" src="/badges/appstore-{suf}.svg" alt="{e(t["appleAlt"])}"></a>'
-                f'<a class="st-android" href="{PLAY}&amp;referrer={ref}" target="_blank" rel="noopener"><img class="play" src="/badges/play-{suf}.png" alt="{e(t["playAlt"])}"></a></div>')
+        return (f'<div class="badges" data-pos="{pos}"><a class="st-ios" href="{IOS}" target="_blank" rel="noopener"><img class="apple" src="/badges/appstore-{BADGE.get(lang, suf)}.svg" alt="{e(t["appleAlt"])}"></a>'
+                f'<a class="st-android" href="{PLAY}&amp;referrer={ref}" target="_blank" rel="noopener"><img class="play" src="/badges/play-{BADGE.get(lang, suf)}.png" alt="{e(t["playAlt"])}"></a></div>')
 
     def phone(k: str, cls: str = "", eager: bool = False) -> str:
         return (f'<figure class="ph{cls}"><img src="{shot(k)}" alt="{e(t["shotAlt"][k])}" width="600" height="1298" '
@@ -165,7 +263,7 @@ def page(lang: str) -> str:
         for i, (k, h, p) in enumerate(t["loop"]))
     import json
     fur, P, tr = lang != "ja", PLACE[lang], HTR[lang]
-    TL = {"en": "en", "zh": "zh-Hans", "zh-TW": "zh-Hant"}.get(lang, "ja")
+    TL = {"en": "en", "zh": "zh-Hans", "zh-TW": "zh-Hant", "ko": "ko", "vi": "vi", "id": "id", "th": "th"}.get(lang, "ja")
     TR = lambda k: (f'<span class="tr" lang="{TL}">{html.escape(tr[k])}</span>' if k in tr else "")
     hero = {"tl": TL, "who": t["aya"], "ch": [
         {"say": jp(P["from"], fur), "re": jp(P["re0"], fur), "ts": tr.get("from", ""), "tr": tr.get("re0", "")},

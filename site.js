@@ -2,7 +2,7 @@
 // Pages put <header id="site-top"></header><script src="site.js"></script> at the top and <footer id="site-foot"></footer> at the end.
 // The chosen language is kept in localStorage "aun-lang"; pages listen for the "aun:lang" event to redraw their own text.
 (function () {
-  const NAMES = { ja: "日本語", en: "English", id: "Bahasa Indonesia", vi: "Tiếng Việt", zh: "简体中文", "zh-TW": "繁體中文", ko: "한국어" };
+  const NAMES = { ja: "日本語", en: "English", id: "Bahasa Indonesia", vi: "Tiếng Việt", zh: "简体中文", "zh-TW": "繁體中文", ko: "한국어", th: "ไทย" };
   const T = {
     ja: { menu: "メニュー", story: "物語で話す", storyFree: "無料で遊べます", test: "阿吽のテスト", arts: "記事", app: "アプリ", how: "テストの中身", cta: "無料で受ける", svc: "サービス", co: "会社", rules: "ご利用にあたって", signup: "先行登録", faq: "よくある質問", about: "運営会社", contact: "お問い合わせ", privacy: "プライバシーポリシー", terms: "利用規約", legal: "特定商取引法に基づく表記", op: "運営：株式会社1900（東京・銀座）", free: "いまは無料で受けられます" },
     en: { menu: "Menu", test: "AUN test", arts: "Articles", app: "App", how: "How the test works", cta: "Take it free", svc: "Service", co: "Company", rules: "Policies", signup: "Early sign-up", faq: "FAQ", about: "About", contact: "Contact", privacy: "Privacy Policy", terms: "Terms", legal: "Legal notice", op: "Operated by 1900 Co., Ltd. (Ginza, Tokyo)", free: "Free to take for now" },
@@ -10,7 +10,8 @@
     vi: { menu: "Menu", test: "Bài kiểm tra AUN", arts: "Bài viết", app: "Ứng dụng", how: "Cách bài kiểm tra hoạt động", cta: "Làm bài miễn phí", svc: "Dịch vụ", co: "Công ty", rules: "Chính sách", signup: "Đăng ký trước", faq: "Câu hỏi thường gặp", about: "Về chúng tôi", contact: "Liên hệ", privacy: "Chính sách quyền riêng tư", terms: "Điều khoản", legal: "Thông báo pháp lý", op: "Vận hành bởi 1900 Co., Ltd. (Ginza, Tokyo)", free: "Hiện đang miễn phí" },
     zh: { menu: "菜单", test: "AUN 测试", arts: "文章", app: "应用", how: "测试内容", cta: "免费参加", svc: "服务", co: "公司", rules: "使用须知", signup: "提前登记", faq: "常见问题", about: "运营公司", contact: "联系我们", privacy: "隐私政策", terms: "使用条款", legal: "法律声明", op: "运营：株式会社1900（东京・银座）", free: "目前可免费参加" },
     "zh-TW": { menu: "選單", test: "AUN 測驗", arts: "文章", app: "應用程式", how: "測驗內容", cta: "免費參加", svc: "服務", co: "公司", rules: "使用須知", signup: "提前登記", faq: "常見問題", about: "營運公司", contact: "聯絡我們", privacy: "隱私權政策", terms: "使用條款", legal: "法律聲明", op: "營運：株式会社1900（東京・銀座）", free: "目前可免費參加" },
-    ko: { menu: "메뉴", test: "AUN 테스트", arts: "아티클", app: "앱", how: "테스트 안내", cta: "무료로 응시", svc: "서비스", co: "회사", rules: "이용 안내", signup: "사전 등록", faq: "자주 묻는 질문", about: "운영 회사", contact: "문의", privacy: "개인정보 처리방침", terms: "이용약관", legal: "특정상거래법에 따른 표기", op: "운영: 1900 Co., Ltd.(도쿄 긴자)", free: "지금은 무료로 볼 수 있어요" }
+    ko: { menu: "메뉴", test: "AUN 테스트", arts: "아티클", app: "앱", how: "테스트 안내", cta: "무료로 응시", svc: "서비스", co: "회사", rules: "이용 안내", signup: "사전 등록", faq: "자주 묻는 질문", about: "운영 회사", contact: "문의", privacy: "개인정보 처리방침", terms: "이용약관", legal: "특정상거래법에 따른 표기", op: "운영: 1900 Co., Ltd.(도쿄 긴자)", free: "지금은 무료로 볼 수 있어요" },
+    th: { menu: "เมนู", test: "แบบทดสอบ AUN", arts: "บทความ", app: "แอป", how: "แบบทดสอบทำงานอย่างไร", cta: "ทำแบบทดสอบฟรี", svc: "บริการ", co: "บริษัท", rules: "นโยบาย", signup: "ลงทะเบียนล่วงหน้า", faq: "คำถามที่พบบ่อย", about: "เกี่ยวกับเรา", contact: "ติดต่อ", privacy: "นโยบายความเป็นส่วนตัว", terms: "ข้อกำหนด", legal: "ประกาศทางกฎหมาย", op: "ดำเนินการโดย 1900 Co., Ltd. (กินซ่า โตเกียว)", free: "ตอนนี้ใช้ฟรี" }
   };
   const ok = l => Object.prototype.hasOwnProperty.call(NAMES, l);
   const fromBrowser = tag => {
@@ -31,7 +32,7 @@
   const homeOf = l => ({ en: "/", "zh-TW": "/zh-tw/" })[l] || "/" + l + "/";
   const home = () => homeOf(lang);
   // The tops of ja, en, zh, zh-TW are the app (life) pages (12/02); their speaking test pages are in TESTS. Other languages: the test is still the top.
-  const TESTS = { ja: "/ja/test/", en: "/test/", zh: "/zh/test/", "zh-TW": "/zh-tw/test/" };   // 12/02: the tops of these are the app (life) pages; their test moved here
+  const TESTS = { ja: "/ja/test/", en: "/test/", zh: "/zh/test/", "zh-TW": "/zh-tw/test/", ko: "/ko/test/", vi: "/vi/test/", id: "/id/test/" };   // 12/02: the tops of these are the app (life) pages; their test moved here
   const testOf = l => TESTS[l] || homeOf(l);
   const STORY_APP = "https://app.aunjapanese.com/";
   const kind = document.documentElement.getAttribute("data-kind");   // "story" on the story page

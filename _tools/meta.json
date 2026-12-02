@@ -18,7 +18,7 @@
     "ogDesc": "A 10-minute Japanese speaking test. A Japanese listener shows you what was hard to understand. Free for now."
   },
   "id": {
-    "path": "/id/",
+    "path": "/id/test/",
     "hreflang": "id",
     "locale": "id_ID",
     "title": "AUN | Tahu bagian yang tak dipahami. Tes bicara bahasa Jepang yang didengarkan orang Jepang",
@@ -27,7 +27,7 @@
     "ogDesc": "Tes bicara 10 menit, didengarkan orang Jepang. Gratis sekarang."
   },
   "vi": {
-    "path": "/vi/",
+    "path": "/vi/test/",
     "hreflang": "vi",
     "locale": "vi_VN",
     "title": "AUN | Biết chỗ người Nhật không hiểu. Bài kiểm tra nói tiếng Nhật do người Nhật nghe",
@@ -54,7 +54,7 @@
     "ogDesc": "由日本人來聽的10分鐘口說測驗。目前免費。"
   },
   "ko": {
-    "path": "/ko/",
+    "path": "/ko/test/",
     "hreflang": "ko",
     "locale": "ko_KR",
     "title": "AUN | 안 통한 부분을 짚어 주는, 일본인이 듣는 일본어 말하기 테스트",
