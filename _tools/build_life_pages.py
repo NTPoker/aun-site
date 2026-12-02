@@ -32,9 +32,9 @@ OTHER_TOPS = {"ko": "/ko/", "vi": "/vi/", "id": "/id/"}   # still the test: only
 
 T = {
 "ja": dict(
-    title="阿吽 AUN｜話すほど、話せる。東京で AI と日本語を話すアプリ",
+    title="阿吽 AUN｜東京の居酒屋で、日本語デビュー。AI と話すほど、話せるようになる",
     desc="東京のシェアハウスと居酒屋で、AI の住人と毎日日本語で話すアプリ。言えない所は母語で言えて、ふりかえってその場で言い直せる。東京の日本人がつくっています。",
-    h1a="話すほど、", h1b="話せる。", sub="東京の家と居酒屋で、AI と日本語で話そう。",
+    h1a="東京の居酒屋で、", h1b="日本語デビュー。", sub="AI と話すほど、話せるようになる。",
     loopK="なぜ、話すほど話せる？", loopH="言えなかった所を、その場で言い直すから。",
     loop=[("talk", "話す", "声でも、文字でも。"),
           ("own", "詰まっても、母語で大丈夫", "自然な日本語にして返します。"),
@@ -53,9 +53,9 @@ T = {
     appleAlt="App Store からダウンロード", playAlt="Google Play で手に入れよう",
 ),
 "en": dict(
-    title="AUN | Talk more. Speak better. Japanese with AI characters in Tokyo",
+    title="AUN | Make your Japanese debut at a Tokyo izakaya",
     desc="An app where you speak Japanese every day with AI housemates in a Tokyo share house and the izakaya next door. Say it in your own language when you're stuck, look back, and say it again. Made in Tokyo by native Japanese speakers.",
-    h1a="Talk more.", h1b="Speak better.", sub="Speak Japanese with AI characters in a Tokyo share house and izakaya.",
+    h1a="Make your Japanese debut", h1b="at a Tokyo izakaya.", sub="The more you talk with AI, the better you speak.",
     loopK="Why talking works", loopH="You fix what you couldn't say, right away.",
     loop=[("talk", "Talk", "By voice or by typing."),
           ("own", "Stuck? Your language is fine", "Get it back in natural Japanese."),
@@ -74,9 +74,9 @@ T = {
     appleAlt="Download on the App Store", playAlt="Get it on Google Play",
 ),
 "zh": dict(
-    title="阿吽 AUN｜越说，越会说。在东京和 AI 说日语",
+    title="阿吽 AUN｜在东京的居酒屋，第一次开口说日语",
     desc="在东京的合租房和附近的居酒屋，每天和 AI 室友用日语聊天的应用。说不出来时可以用母语，回顾后当场再说一遍。由在东京的日本人制作。",
-    h1a="越说，", h1b="越会说。", sub="在东京的家和居酒屋，和 AI 用日语聊天。",
+    h1a="在东京的居酒屋，", h1b="第一次开口说日语。", sub="和 AI 越说，越会说。",
     loopK="为什么越说越会说？", loopH="说不出的地方，当场改、马上再说。",
     loop=[("talk", "开口说", "可以说，也可以打字。"),
           ("own", "卡住了？用母语也没关系", "把你想说的话转成自然的日语。"),
@@ -95,9 +95,9 @@ T = {
     appleAlt="在 App Store 下载", playAlt="在 Google Play 获取",
 ),
 "zh-TW": dict(
-    title="阿吽 AUN｜越說，越會說。在東京和 AI 說日文",
+    title="阿吽 AUN｜在東京的居酒屋，第一次開口說日文",
     desc="在東京的分租公寓和附近的居酒屋，每天和 AI 室友用日文聊天的 App。說不出來時可以用母語，回顧後當場再說一次。由在東京的日本人製作。",
-    h1a="越說，", h1b="越會說。", sub="在東京的家和居酒屋，和 AI 用日文聊天。",
+    h1a="在東京的居酒屋，", h1b="第一次開口說日文。", sub="和 AI 越說，越會說。",
     loopK="為什麼越說越會說？", loopH="說不出的地方，當場改、馬上再說。",
     loop=[("talk", "開口說", "可以用說的，也可以打字。"),
           ("own", "卡住了？用母語也沒關係", "把你想說的話轉成自然的日文。"),
