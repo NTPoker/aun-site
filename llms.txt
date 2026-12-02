@@ -18,12 +18,21 @@ Key facts:
 - [App Store](https://apps.apple.com/app/id6831656467)
 - [Google Play](https://play.google.com/store/apps/details?id=com.aunjapanese.app)
 
+## Articles
+
+- [What is AUN? Practise spoken Japanese with AI characters in everyday Tokyo](https://aunjapanese.com/what-is-aun.html): what you do, a realistic Tokyo, how practice works, who it suits, the people are AI
+- [阿吽（AUN）とは（日本語）](https://aunjapanese.com/ja/what-is-aun.html)
+
 ## Pages
 
 - [Home (English)](https://aunjapanese.com/)
 - [首页（简体中文）](https://aunjapanese.com/zh/)
 - [首頁（繁體中文）](https://aunjapanese.com/zh-tw/)
 - [ホーム（日本語）](https://aunjapanese.com/ja/)
+- [홈（한국어）](https://aunjapanese.com/ko/)
+- [Trang chủ (Tiếng Việt)](https://aunjapanese.com/vi/)
+- [Beranda (Bahasa Indonesia)](https://aunjapanese.com/id/)
+- [หน้าแรก（ไทย）](https://aunjapanese.com/th/)
 - [About the company](https://aunjapanese.com/about.html)
 - [Privacy Policy](https://aunjapanese.com/privacy.html)
 - [Terms of Use](https://aunjapanese.com/terms.html)
@@ -34,6 +43,7 @@ The speaking test is a separate, older part of AUN. These pages describe it.
 
 - [The test (English)](https://aunjapanese.com/test/)
 - [テスト（日本語）](https://aunjapanese.com/ja/test/)
+- [Tests in other languages: 简体中文](https://aunjapanese.com/zh/test/), [繁體中文](https://aunjapanese.com/zh-tw/test/), [한국어](https://aunjapanese.com/ko/test/), [Tiếng Việt](https://aunjapanese.com/vi/test/), [Bahasa Indonesia](https://aunjapanese.com/id/test/)
 - [What is the AUN speaking test?](https://aunjapanese.com/how-it-works.html)
 - [How AUN test results are decided](https://aunjapanese.com/scoring.html)
 - [Does the JLPT have a speaking test? Three ways to check your spoken Japanese](https://aunjapanese.com/jlpt-speaking-test.html)
