@@ -30,7 +30,7 @@ PAGES = {   # language -> path, hreflang, locale, badge/shot suffix, html lang, 
     "ko": ("/ko/", "ko", "ko_KR", "ko", "ko", "/ko/test/"),
     "vi": ("/vi/", "vi", "vi_VN", "vi", "vi", "/vi/test/"),
     "id": ("/id/", "id", "id_ID", "id", "id", "/id/test/"),
-    "th": ("/th/", "th", "th_TH", "th", "th", "/th/test/"),
+    "th": ("/th/", "th", "th_TH", "th", "th", "/test/"),
 }
 BADGE = {"th": "en"}
 ABOUT_L = {"ja": "阿吽（AUN）とは", "en": "What is AUN?", "zh": "什么是阿吽（AUN）", "zh-TW": "什麼是阿吽（AUN）", "ko": "아운(AUN)이란?",
@@ -42,10 +42,10 @@ T = {
     title="阿吽 AUN｜東京の居酒屋で、日本語デビュー。AI と話すほど、話せるようになる",
     desc="東京のシェアハウスと居酒屋で、AI の住人と毎日日本語で話すアプリ。言えない所は母語で言えて、ふりかえってその場で言い直せる。東京の日本人がつくっています。",
     h1a="東京の居酒屋で、", h1b="日本語デビュー。", sub="AI と話すほど、話せるようになる。",
-    loopK="なぜ、話すほど話せる？", loopH="言えなかった所を、その場で言い直すから。",
+    loopK="なぜ、話すほど話せる？", loopH="言えなかった所を、|その場で言い直すから。",
     loop=[("talk", "話す", "声でも、文字でも。"),
           ("own", "詰まっても、母語で大丈夫", "自然な日本語にして返します。"),
-          ("review", "ふりかえって、言い直す", "伝わった所と、自然な言い方が分かる。")],
+          ("review", "ふりかえって、言い直す", "伝わった言い方と、もっと自然な言い方が分かる。")],
     barH="居酒屋では、知らない人とも。", barP="隣の席のアヤは、秋葉原のメイドカフェで働いている。仕事の話も聞ける。", barLine="どこから来たの？",
     homeH="住人は、あなたを覚えている。", homeP="会った人から、メッセージも届く。",
     realK="東京の日本人がつくっています", realH="リアルな東京で、リアルな会話。",
@@ -65,8 +65,8 @@ T = {
     h1a="Make your Japanese debut", h1b="at a Tokyo izakaya.", sub="The more you talk with AI, the better you speak.",
     loopK="Why talking works", loopH="You fix what you couldn't say, right away.",
     loop=[("talk", "Talk", "By voice or by typing."),
-          ("own", "Stuck? Your language is fine", "Get it back in natural Japanese."),
-          ("review", "Look back, say it again", "See what you got across and how to say it more naturally.")],
+          ("own", "Stuck? Use your own language", "AUN turns it into natural Japanese."),
+          ("review", "Look back, say it again", "See what got across, and a more natural way to say it.")],
     barH="Meet someone new at the izakaya.", barP="Aya, on the next stool, works at a maid cafe in Akihabara. Ask her about her job.", barLine="Where are you from?",
     homeH="Your housemates remember you.", homeP="People you meet send you messages, too.",
     realK="Made by native speakers in Tokyo", realH="Real Tokyo. Real conversations.",
@@ -242,6 +242,72 @@ def jp(s: str, furigana: bool) -> str:
     return re.sub(r"\[[^\]]*\]", "", s)
 
 
+# 12/02 安心感の作り込み（NT「目的整理して安心感を与えたい」）：冒頭の一行、冒頭の札、リアルな東京の段の3点、はじめる前に（4つ）、
+# アカウントの質問、データの答え、テストへの一行。事実はストアの掲載 v4 とプライバシーポリシーに合わせる。
+EXTRA = {
+"ja": dict(sub="東京の AI キャラクターと話す、日本語の会話アプリ。", chips=["無料", "登録なしで始められる", "iPhone・Android"],
+    pts=["教科書じゃない、東京の言い方", "居酒屋では、初対面の人と", "同居人は、あなたを覚えている"],
+    trustH="はじめる前に", trust=[("東京の会社がつくっています", "株式会社1900（東京・銀座）", "/about.html"), ("話す相手は AI です", "人につながることはありません", None),
+        ("話した内容の扱い", "返事を作るために OpenAI へ送ります。OpenAI のモデルの学習には使われません", "/privacy.html"), ("記録は消せます", "ログイン中は 設定 → アカウントから。ログインしていなければ30日で消えます", None)],
+    testRow="いまの日本語がどれくらい伝わるか、10分のスピーキングテストで確かめる",
+    acc=("アカウントは要る？", "要りません。ログインしなければ、記録は30日で消えます。続けて残したい時は Apple か Google でログインします。"),
+    priv="声と文字は、返事を作るためと声を文字にするために OpenAI（米国）へ送ります。始める前にアプリでお知らせします。OpenAI のモデルの学習には使われません。くわしくは<a href=\"/privacy.html\">プライバシーポリシー</a>へ。"),
+"en": dict(sub="An app for speaking Japanese with AI characters in Tokyo.", chips=["Free", "No sign-up to start", "iPhone & Android"],
+    pts=["How Tokyo really talks", "Strangers at the izakaya", "Housemates who remember you"],
+    trustH="Before you start", trust=[("Made by a Tokyo company", "1900 Co., Ltd. (Ginza, Tokyo)", "/about.html"), ("The people are AI", "You are never connected to real people", None),
+        ("What you say", "Sent to OpenAI to write replies. Not used to train their models", "/privacy.html"), ("You can delete your data", "Signed in: Settings → Account. Not signed in: deleted after 30 days", None)],
+    testRow="How clear is your Japanese now? Check with the 10-minute speaking test",
+    acc=("Do I need an account?", "No. Without signing in, your records are deleted after 30 days. Sign in with Apple or Google to keep them."),
+    priv="Your voice and text go to OpenAI (United States) to write replies and turn your voice into text. The app tells you before you begin. It isn't used to train their models. See the <a href=\"/privacy.html\">Privacy Policy</a>."),
+"zh": dict(sub="和东京的 AI 角色说日语的会话应用。", chips=["免费", "无需注册即可开始", "iPhone・Android"],
+    pts=["不是课本，是东京的说法", "在居酒屋和初次见面的人聊", "室友会记得你"],
+    trustH="开始之前", trust=[("由东京的公司制作", "株式会社1900（东京・银座）", "/about.html"), ("对话对象是 AI", "不会连接到真人", None),
+        ("你说的内容", "为生成回答发送给 OpenAI，不会用于训练其模型", "/privacy.html"), ("可以删除记录", "登录后在 设置 → 账户 删除。未登录时30天后自动删除", None)],
+    testRow="想知道你现在的日语能传达多少？用10分钟的口语测试确认",
+    acc=("需要账号吗？", "不需要。不登录的话，记录会在30天后删除。想一直保存时，用 Apple 或 Google 登录。"),
+    priv="你的声音和文字会发送给 OpenAI（美国），用于生成回答和把声音转成文字。开始前应用会告诉你。不会用于训练其模型。详见<a href=\"/privacy.html\">隐私政策</a>。"),
+"zh-TW": dict(sub="和東京的 AI 角色說日文的會話 App。", chips=["免費", "不用註冊就能開始", "iPhone・Android"],
+    pts=["不是課本，是東京的說法", "在居酒屋和初次見面的人聊", "室友會記得你"],
+    trustH="開始之前", trust=[("由東京的公司製作", "株式会社1900（東京・銀座）", "/about.html"), ("對話對象是 AI", "不會連到真人", None),
+        ("你說的內容", "為產生回答傳送給 OpenAI，不會用於訓練其模型", "/privacy.html"), ("可以刪除紀錄", "登入後在 設定 → 帳號 刪除。未登入時30天後自動刪除", None)],
+    testRow="想知道你現在的日文能傳達多少？用10分鐘的口說測驗確認",
+    acc=("需要帳號嗎？", "不需要。不登入的話，紀錄會在30天後刪除。想一直保存時，用 Apple 或 Google 登入。"),
+    priv="你的聲音和文字會傳送給 OpenAI（美國），用於產生回答和把聲音轉成文字。開始前 App 會告訴你。不會用於訓練其模型。詳見<a href=\"/privacy.html\">隱私權政策</a>。"),
+"ko": dict(sub="도쿄의 AI 캐릭터와 일본어로 이야기하는 회화 앱.", chips=["무료", "가입 없이 시작", "iPhone・Android"],
+    pts=["교과서가 아닌 도쿄의 말투", "이자카야에서 처음 만난 사람과", "하우스메이트는 당신을 기억해요"],
+    trustH="시작하기 전에", trust=[("도쿄의 회사가 만들었어요", "주식회사 1900(도쿄 긴자)", "/about.html"), ("대화 상대는 AI예요", "실제 사람과 연결되지 않아요", None),
+        ("내가 한 말", "대답을 만들기 위해 OpenAI로 보내요. 모델 학습에는 쓰이지 않아요", "/privacy.html"), ("기록은 삭제할 수 있어요", "로그인 중에는 설정 → 계정에서. 로그인하지 않으면 30일 후 삭제돼요", None)],
+    testRow="지금 내 일본어가 얼마나 전해지는지, 10분 말하기 테스트로 확인하기",
+    acc=("계정이 필요한가요?", "아니요. 로그인하지 않으면 기록은 30일 후 삭제돼요. 계속 남기고 싶을 때 Apple 또는 Google로 로그인해요."),
+    priv="목소리와 글은 대답을 만들고 음성을 글자로 바꾸기 위해 OpenAI(미국)로 보내요. 시작하기 전에 앱에서 알려 드려요. 모델 학습에는 쓰이지 않아요. 자세한 내용은 <a href=\"/privacy.html\">개인정보 처리방침</a>을 보세요."),
+"vi": dict(sub="Ứng dụng luyện nói tiếng Nhật với các nhân vật AI ở Tokyo.", chips=["Miễn phí", "Không cần đăng ký", "iPhone & Android"],
+    pts=["Cách nói của Tokyo, không phải sách giáo khoa", "Nói chuyện với người mới gặp ở izakaya", "Bạn cùng nhà không quên bạn"],
+    trustH="Trước khi bắt đầu", trust=[("Do một công ty ở Tokyo làm ra", "Công ty 1900 (Ginza, Tokyo)", "/about.html"), ("Người nói chuyện là AI", "Không kết nối với người thật", None),
+        ("Những gì bạn nói", "Được gửi đến OpenAI để tạo câu trả lời, không dùng để huấn luyện mô hình", "/privacy.html"), ("Có thể xóa dữ liệu", "Đã đăng nhập: Cài đặt → Tài khoản. Chưa đăng nhập: tự xóa sau 30 ngày", None)],
+    testRow="Muốn biết tiếng Nhật của bạn được hiểu đến đâu? Kiểm tra bằng bài nói 10 phút",
+    acc=("Có cần tài khoản không?", "Không. Nếu không đăng nhập, dữ liệu sẽ bị xóa sau 30 ngày. Muốn giữ lại thì đăng nhập bằng Apple hoặc Google."),
+    priv="Giọng nói và chữ của bạn được gửi đến OpenAI (Mỹ) để tạo câu trả lời và chuyển giọng nói thành chữ. Ứng dụng sẽ báo trước khi bạn bắt đầu. Không dùng để huấn luyện mô hình của họ. Xem <a href=\"/privacy.html\">Chính sách quyền riêng tư</a>."),
+"id": dict(sub="Aplikasi untuk ngobrol bahasa Jepang dengan karakter AI di Tokyo.", chips=["Gratis", "Mulai tanpa daftar", "iPhone & Android"],
+    pts=["Cara bicara Tokyo, bukan buku pelajaran", "Ngobrol dengan orang baru di izakaya", "Teman serumah mengingatmu"],
+    trustH="Sebelum mulai", trust=[("Dibuat perusahaan di Tokyo", "1900 Co., Ltd. (Ginza, Tokyo)", "/about.html"), ("Lawan bicaramu AI", "Tidak terhubung ke orang sungguhan", None),
+        ("Yang kamu katakan", "Dikirim ke OpenAI untuk membuat jawaban, tidak dipakai untuk melatih modelnya", "/privacy.html"), ("Bisa dihapus", "Jika masuk: Pengaturan → Akun. Jika tidak masuk: terhapus setelah 30 hari", None)],
+    testRow="Ingin tahu seberapa jelas bahasa Jepangmu sekarang? Cek dengan tes bicara 10 menit",
+    acc=("Perlu akun?", "Tidak. Tanpa masuk, catatanmu terhapus setelah 30 hari. Masuk dengan Apple atau Google untuk menyimpannya."),
+    priv="Suara dan tulisanmu dikirim ke OpenAI (Amerika Serikat) untuk membuat jawaban dan mengubah suara jadi teks. Aplikasi memberi tahu sebelum kamu mulai. Tidak dipakai untuk melatih model mereka. Lihat <a href=\"/privacy.html\">Kebijakan privasi</a>."),
+"th": dict(sub="แอปฝึกพูดภาษาญี่ปุ่นกับตัวละคร AI ในโตเกียว", chips=["ฟรี", "เริ่มได้โดยไม่ต้องสมัคร", "iPhone และ Android"],
+    pts=["สำนวนแบบคนโตเกียว ไม่ใช่ตำรา", "คุยกับคนที่เพิ่งเจอที่อิซากายะ", "คนในบ้านจำคุณได้"],
+    trustH="ก่อนเริ่มใช้", trust=[("สร้างโดยบริษัทในโตเกียว", "บริษัท 1900 (กินซ่า โตเกียว)", "/about.html"), ("คู่สนทนาเป็น AI", "ไม่ได้เชื่อมต่อกับคนจริง", None),
+        ("สิ่งที่คุณพูด", "ส่งไปยัง OpenAI เพื่อสร้างคำตอบ ไม่ใช้ฝึกโมเดล", "/privacy.html"), ("ลบข้อมูลได้", "ถ้าเข้าสู่ระบบ: การตั้งค่า → บัญชี ถ้าไม่ได้เข้าสู่ระบบ: ลบเองภายใน 30 วัน", None)],
+    testRow="อยากรู้ว่าภาษาญี่ปุ่นของคุณสื่อสารได้แค่ไหน? ลองแบบทดสอบการพูด 10 นาที",
+    acc=("ต้องมีบัญชีไหม?", "ไม่ต้อง ถ้าไม่เข้าสู่ระบบ ข้อมูลจะถูกลบภายใน 30 วัน ถ้าอยากเก็บไว้ ให้เข้าสู่ระบบด้วย Apple หรือ Google"),
+    priv="เสียงและข้อความของคุณจะถูกส่งไปยัง OpenAI (สหรัฐอเมริกา) เพื่อสร้างคำตอบและแปลงเสียงเป็นข้อความ แอปจะแจ้งก่อนเริ่ม และไม่ใช้ฝึกโมเดลของพวกเขา ดู<a href=\"/privacy.html\">นโยบายความเป็นส่วนตัว</a>"),
+}
+for _l, _x in EXTRA.items():
+    T[_l]["sub"] = _x["sub"]
+    _f = T[_l]["faq"]
+    T[_l]["faq"] = [_f[0], _f[1], _x["acc"], (_f[2][0], _x["priv"])]
+
+
 def page(lang: str) -> str:
     t = T[lang]
     path, hreflang, locale, suf, hl, test = PAGES[lang]
@@ -261,7 +327,7 @@ def page(lang: str) -> str:
                 f'loading="{"eager" if eager else "lazy"}"></figure>')
 
     loop = "\n".join(
-        f'<li>{phone(k, " crop" if k == "own" else "")}<p class="n">{i + 1}</p><h3>{e(h)}</h3><p>{e(p)}</p></li>'
+        f'<li><p class="n">{i + 1}</p><h3>{e(h)}</h3><p>{e(p)}</p>{phone(k, " crop-" + k)}</li>'
         for i, (k, h, p) in enumerate(t["loop"]))
     import json
     fur, P, tr = lang != "ja", PLACE[lang], HTR[lang]
@@ -276,6 +342,12 @@ def page(lang: str) -> str:
              '<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>']
     real = "\n".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[i]}</svg><span>{x.format(test=test)}</span></li>' for i, x in enumerate(t["real"]))
     faq = "\n".join(f"<details><summary>{e(q)}</summary><p>{a}</p></details>" for q, a in t["faq"])
+    X = EXTRA[lang]
+    TICONS = ['<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',
+              '<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4"/><circle cx="9.5" cy="12.5" r="1"/><circle cx="14.5" cy="12.5" r="1"/>',
+              '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/>',
+              '<path d="M5 7h14"/><path d="M9 7V4h6v3"/><path d="M7 7l1 13h8l1-13"/>']
+    trust = "\n".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{TICONS[i]}</svg><b>{(f"<a href=\"{h}\">{e(ti)}</a>") if h else e(ti)}</b><span>{e(li)}</span></li>' for i, (ti, li, h) in enumerate(X["trust"]))
     home_attr = ' data-lang-home' if path == "/" else ""
     return f"""<!doctype html>
 <!-- 生成ファイル（_tools/build_life_pages.py）。直すのはそちら。アプリのトップ（kaiwa decisions 12/02） -->
@@ -299,7 +371,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 {alts}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="阿吽 AUN">
-<meta property="og:title" content="{e(t["h1a"] + t["h1b"])}">
+<meta property="og:title" content="{e(t["h1a"] + (" " if lang in ("en", "vi", "id", "th") else "") + t["h1b"])}">
 <meta property="og:description" content="{e(t["sub"])}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:locale" content="{locale}">
@@ -325,13 +397,14 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <div class="hero-txt">
 <h1><span class="nw">{e(t["h1a"])}</span><br><span class="nw">{e(t["h1b"])}</span></h1>
 <p class="lead">{e(t["sub"])}</p>
+<ul class="chips">{"".join(f"<li>{e(c)}</li>" for c in X["chips"])}</ul>
 {badges("hero")}
 </div>
 <div class="tryit" id="tryit">
-<figure class="scene"><img src="/img/life/bg_izakaya.jpg" alt="" class="bg" width="1000" height="1778"><img src="/img/life/bar_aya.webp" alt="{e(t["shotAlt"]["izakaya"])}" class="who" width="491" height="900"><figcaption><small>{e(t["aya"])}</small><span lang="ja">{jp(ASK, fur)}</span>{TR("ask")}</figcaption></figure>
+<figure class="scene"><img src="/img/life/bg_izakaya.jpg" alt="" class="bg" width="1000" height="1778"><img src="/img/life/bar_aya.webp" alt="{e(t["shotAlt"]["izakaya"])}" class="who" width="491" height="900"><figcaption><small>{e(t["aya"])}<i>AI</i></small><span lang="ja">{jp(ASK, fur)}</span>{TR("ask")}</figcaption></figure>
 <p class="hint" id="hint">{e(t["hint"])}</p>
 <div class="area" id="area" tabindex="-1"></div><p class="sr" id="sr" aria-live="polite"></p>
-<div class="after" id="after" hidden><button type="button" class="redo" id="redo">{e(t["redo"])}</button><p class="ah">{e(t["afterA"])}<em>{e(t["afterB"])}</em></p>{badges("tried")}</div>
+<div class="after" id="after" hidden><p class="ah">{e(t["afterA"])}<em>{e(t["afterB"])}</em></p>{badges("tried")}<button type="button" class="redo" id="redo">{e(t["redo"])}</button></div>
 </div>
 </div>
 </section>
@@ -339,35 +412,38 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <section class="loop">
 <div class="loop-in">
 <p class="k">{e(t["loopK"])}</p>
-<h2>{e(t["loopH"])}</h2>
+<h2>{e(t["loopH"]).replace("|", "<br>")}</h2>
 <ol>
 {loop}
 </ol>
 </div>
 </section>
 
-<section class="bar">
-<div class="bar-in">
-{phone("izakaya")}
-<div class="txt"><h2>{e(t["barH"])}</h2><p>{e(t["barP"])}</p></div>
-</div>
-</section>
-
-<section class="home">
-<div class="home-in">
-<div class="txt"><h2>{e(t["homeH"])}</h2><p>{e(t["homeP"])}</p></div>
-{phone("home")}
-</div>
-</section>
-
 <section class="real">
 <div class="real-in">
-<p class="k">{e(t["realK"])}</p>
+<div class="real-ph">{phone("izakaya")}{phone("home")}</div>
+<div class="txt">
 <h2>{e(t["realH"])}</h2>
-<ul>
-{real}
-</ul>
+<ul class="pts">{"".join(f"<li>{e(x)}</li>" for x in X["pts"])}</ul>
 <a class="more" href="{"/ja/" if lang == "ja" else "/"}what-is-aun.html">{e(ABOUT_L[lang])}</a>
+</div>
+</div>
+</section>
+
+<section class="trust">
+<div class="trust-in">
+<h2>{e(X["trustH"])}</h2>
+<ul>
+{trust}
+</ul>
+</div>
+</section>
+
+<section class="faq" id="faq">
+<div class="faq-in">
+<h2>{e(t["faqH"])}</h2>
+{faq}
+<a class="test-row" href="{test}">{e(X["testRow"])}</a>
 </div>
 </section>
 
@@ -376,13 +452,6 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <img class="end-icon" src="/badges/app-icon-512.png" alt="" width="96" height="96">
 <h2>{e(t["endH"])}</h2>
 {badges("end")}
-</div>
-</section>
-
-<section class="faq" id="faq">
-<div class="faq-in">
-<h2>{e(t["faqH"])}</h2>
-{faq}
 </div>
 </section>
 </main>
