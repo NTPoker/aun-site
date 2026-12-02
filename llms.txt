@@ -1,36 +1,43 @@
 # AUN (阿吽)
 
-> AUN is a Japanese speaking test that takes about 10 minutes on a phone. Right after the test you get an AI review (no scores). If you ask, a Japanese listener hears your recording and returns scores for six skills (0 to 5), marks for 13 everyday situations, and the one thing to fix next. It is currently free. Run by 1900 Co., Ltd., Tokyo.
+> AUN is an iPhone and Android app for learning to speak Japanese. In the app you live in a share house in Tokyo and talk in Japanese, by voice or by typing, with AI characters: your housemates and the people you meet at the izakaya round the corner. When you get stuck, you can say it in your own language and get it back in natural Japanese. After each conversation you look back at it, see what got across and a more natural way to say the rest, and say it again on the spot. It is free, with a daily limit on how much you can talk. Made in Tokyo by 1900 Co., Ltd.
 
 Key facts:
-- What it measures: speaking only (content, organisation, fluency, grammar, vocabulary, pronunciation). It does not measure reading, listening, writing, keigo, or two-way interaction.
-- Who decides the scores: a Japanese listener, not AI. AI prepares the transcript and a draft.
-- The listener's result is available once a week, on request. It usually takes a few days.
-- No booking. Works in a phone browser, or in the iPhone and Android apps.
-- The result is a guide to your speaking. It is not an official certificate and cannot be used for visas, admissions or job applications.
-- AUN scores do not correspond to JLPT levels (N1 to N5) or CEFR levels. The JLPT has no speaking section; AUN can be taken alongside it.
+- What you do: speak Japanese in everyday scenes in Tokyo (at home with your housemate Kenta, at an izakaya with the owner and the regular next to you, Aya, who works at a maid cafe in Akihabara). The characters answer what you actually said and remember what you told them; people you meet also send you messages.
+- Help while you talk: furigana over kanji, every line can be played (slowly too), tap a line to read it in your own language, choose your level when you start.
+- Stuck: say it in your own language; AUN turns it into natural Japanese for you to say.
+- After each talk: a review of the whole conversation, with what got across, what you managed with a hint, and a more natural way to say the rest.
+- The characters are AI. AUN does not connect you with real people.
+- Price: free. There is a daily limit on how much you can talk. You can start without an account; sign in with Apple or Google to keep your progress.
+- Data: what you say and type is sent to OpenAI (United States) to write the replies and to turn your voice into text.
+- App languages (for explanations and menus): English, Japanese, Chinese (Simplified and Traditional), Korean, Vietnamese, Indonesian and Thai. The language you learn is Japanese.
+- Also in the app: the AUN Japanese speaking test (about 10 minutes, answer out loud; a native Japanese listener judges your level). Open it from Settings.
 
-## Articles
+## Get the app
 
-- [What is AUN? A 10-minute Japanese speaking test, scored by a Japanese listener](https://aunjapanese.com/how-it-works.html): what you get, who it is for, what you are asked, how recordings are handled
-- [How AUN results are decided: six skills, scored 0 to 5](https://aunjapanese.com/scoring.html): the six skills, how the listener scores, the situation marks, the level descriptions, the limits
-- [Does the JLPT have a speaking test? Three ways to check your spoken Japanese](https://aunjapanese.com/jlpt-speaking-test.html): what the JLPT measures (language knowledge, reading and listening; no speaking), and how to check speaking
-- [Passed JLPT N2 but can't speak Japanese? Six things to check](https://aunjapanese.com/passed-jlpt-cant-speak.html): why passing the JLPT says nothing about speaking, six skills to see where you get stuck, and a one-minute self-check by recording
-- [Japanese speaking levels: what CEFR A1 to C2 sound like](https://aunjapanese.com/japanese-speaking-levels.html): CEFR and ACTFL speaking levels, the CEFR reference on JLPT score reports (which does not cover speaking), and ways to find out your level
-- [All articles](https://aunjapanese.com/articles.html)
-- [阿吽（AUN）とは（日本語）](https://aunjapanese.com/ja/how-it-works.html)
-- [阿吽の点の決まり方（日本語）](https://aunjapanese.com/ja/scoring.html)
-- [JLPT に話す試験はある？（日本語）](https://aunjapanese.com/ja/jlpt-speaking-test.html)
-- [JLPT N2 に受かったのに話せないのはなぜ？（日本語）](https://aunjapanese.com/ja/passed-jlpt-cant-speak.html)
-- [日本語の話す力のレベル（日本語）](https://aunjapanese.com/ja/japanese-speaking-levels.html)
-- [記事の一覧（日本語）](https://aunjapanese.com/ja/articles.html)
+- [App Store](https://apps.apple.com/app/id6831656467)
+- [Google Play](https://play.google.com/store/apps/details?id=com.aunjapanese.app)
 
 ## Pages
 
 - [Home (English)](https://aunjapanese.com/)
-- [ホーム（日本語、物語で英語を話す）](https://aunjapanese.com/ja/)
-- [阿吽のテスト（日本語）](https://aunjapanese.com/ja/test/)
-- [Take the test](https://aunjapanese.com/test.html)
+- [首页（简体中文）](https://aunjapanese.com/zh/)
+- [首頁（繁體中文）](https://aunjapanese.com/zh-tw/)
+- [ホーム（日本語）](https://aunjapanese.com/ja/)
 - [About the company](https://aunjapanese.com/about.html)
 - [Privacy Policy](https://aunjapanese.com/privacy.html)
 - [Terms of Use](https://aunjapanese.com/terms.html)
+
+## About the AUN Japanese speaking test
+
+The speaking test is a separate, older part of AUN. These pages describe it.
+
+- [The test (English)](https://aunjapanese.com/test/)
+- [テスト（日本語）](https://aunjapanese.com/ja/test/)
+- [What is the AUN speaking test?](https://aunjapanese.com/how-it-works.html)
+- [How AUN test results are decided](https://aunjapanese.com/scoring.html)
+- [Does the JLPT have a speaking test? Three ways to check your spoken Japanese](https://aunjapanese.com/jlpt-speaking-test.html)
+- [Passed JLPT N2 but can't speak Japanese? Six things to check](https://aunjapanese.com/passed-jlpt-cant-speak.html)
+- [Japanese speaking levels: what CEFR A1 to C2 sound like](https://aunjapanese.com/japanese-speaking-levels.html)
+- [All articles](https://aunjapanese.com/articles.html)
+- [記事の一覧（日本語）](https://aunjapanese.com/ja/articles.html)
