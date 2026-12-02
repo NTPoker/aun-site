@@ -112,13 +112,13 @@ body.life{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)
 .life .s-lang-menu{background:#fff;border-color:var(--line)}
 .life .s-lang-menu button,.life .s-menu-list a{color:var(--ink)}
 .life .s-menu-list a:hover,.life .s-menu-list a[aria-current="page"]{color:var(--red)}
-/* phones: the three steps as rows (all visible, no sideways scroll) */
+/* phones: the three steps one under another, full width, the screen large */
 @media (max-width:899px){
- .loop ol{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible;gap:18px;max-width:440px;margin:0 auto}
- .loop li{display:grid;grid-template-columns:118px 1fr;grid-template-rows:auto auto 1fr;column-gap:18px;row-gap:4px;align-items:start}
- .loop li .ph{grid-row:1/4;margin:0;border-radius:22px;padding:4px}
- .loop li .ph img{border-radius:18px}
- .loop .n{margin-top:14px}
+ .loop ol{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible;gap:44px;padding:0 20px}
+ .loop li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+ .loop li .ph{order:9;width:min(280px,78vw);margin:14px 0 0}
+ .loop h3{font-size:20px}
+ .loop li>p:not(.n){font-size:15px}
 }
 /* hero: answer Aya (light, plain buttons; no glow) */
 .tryit{position:relative;width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px;text-align:left}
@@ -158,3 +158,4 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
  .tryit{flex:0 0 440px}
  .bar .ph{width:270px}
 }
+.loop .k{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--red);text-align:center;margin-bottom:8px}

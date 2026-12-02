@@ -35,9 +35,9 @@ T = {
     title="阿吽 AUN｜話すほど、話せる。東京で AI と日本語を話すアプリ",
     desc="東京のシェアハウスと居酒屋で、AI の住人と毎日日本語で話すアプリ。言えない所は母語で言えて、ふりかえってその場で言い直せる。東京の日本人がつくっています。",
     h1a="話すほど、", h1b="話せる。", sub="東京の家と居酒屋で、AI と日本語で話そう。",
-    loopH="くり返すほど、言えるようになる。",
+    loopK="なぜ、話すほど話せる？", loopH="言えなかった所を、その場で言い直すから。",
     loop=[("talk", "話す", "声でも、文字でも。"),
-          ("own", "言えない所は母語で", "自然な日本語にして返します。"),
+          ("own", "詰まっても、母語で大丈夫", "自然な日本語にして返します。"),
           ("review", "ふりかえって、言い直す", "伝わった所と、自然な言い方が分かる。")],
     barH="居酒屋では、知らない人とも。", barP="隣の席のアヤは、秋葉原のメイドカフェで働いている。仕事の話も聞ける。", barLine="どこから来たの？",
     homeH="住人は、あなたを覚えている。", homeP="会った人から、メッセージも届く。",
@@ -56,9 +56,9 @@ T = {
     title="AUN | Talk more. Speak better. Japanese with AI characters in Tokyo",
     desc="An app where you speak Japanese every day with AI housemates in a Tokyo share house and the izakaya next door. Say it in your own language when you're stuck, look back, and say it again. Made in Tokyo by native Japanese speakers.",
     h1a="Talk more.", h1b="Speak better.", sub="Speak Japanese with AI characters in a Tokyo share house and izakaya.",
-    loopH="Say it. Fix it. Say it again.",
+    loopK="Why talking works", loopH="You fix what you couldn't say, right away.",
     loop=[("talk", "Talk", "By voice or by typing."),
-          ("own", "Stuck? Use your language", "Get it back in natural Japanese."),
+          ("own", "Stuck? Your language is fine", "Get it back in natural Japanese."),
           ("review", "Look back, say it again", "See what you got across and how to say it more naturally.")],
     barH="Meet someone new at the izakaya.", barP="Aya, on the next stool, works at a maid cafe in Akihabara. Ask her about her job.", barLine="Where are you from?",
     homeH="Your housemates remember you.", homeP="People you meet send you messages, too.",
@@ -77,9 +77,9 @@ T = {
     title="阿吽 AUN｜越说，越会说。在东京和 AI 说日语",
     desc="在东京的合租房和附近的居酒屋，每天和 AI 室友用日语聊天的应用。说不出来时可以用母语，回顾后当场再说一遍。由在东京的日本人制作。",
     h1a="越说，", h1b="越会说。", sub="在东京的家和居酒屋，和 AI 用日语聊天。",
-    loopH="说、改、再说一遍。",
+    loopK="为什么越说越会说？", loopH="说不出的地方，当场改、马上再说。",
     loop=[("talk", "开口说", "可以说，也可以打字。"),
-          ("own", "说不出来就用母语", "把你想说的话转成自然的日语。"),
+          ("own", "卡住了？用母语也没关系", "把你想说的话转成自然的日语。"),
           ("review", "回顾，再说一遍", "了解哪些意思表达清楚了，以及怎样说更自然。")],
     barH="在居酒屋，也能和陌生人聊。", barP="坐在旁边的 Aya 在秋叶原的女仆咖啡店工作。可以听她聊聊工作。", barLine="你从哪里来？",
     homeH="室友会记得你。", homeP="认识的人还会给你发消息。",
@@ -98,9 +98,9 @@ T = {
     title="阿吽 AUN｜越說，越會說。在東京和 AI 說日文",
     desc="在東京的分租公寓和附近的居酒屋，每天和 AI 室友用日文聊天的 App。說不出來時可以用母語，回顧後當場再說一次。由在東京的日本人製作。",
     h1a="越說，", h1b="越會說。", sub="在東京的家和居酒屋，和 AI 用日文聊天。",
-    loopH="說、改、再說一次。",
+    loopK="為什麼越說越會說？", loopH="說不出的地方，當場改、馬上再說。",
     loop=[("talk", "開口說", "可以用說的，也可以打字。"),
-          ("own", "說不出來就用母語", "把你想說的話轉成自然的日文。"),
+          ("own", "卡住了？用母語也沒關係", "把你想說的話轉成自然的日文。"),
           ("review", "回顧，再說一次", "了解哪些意思表達清楚了，以及怎麼說更自然。")],
     barH="在居酒屋，也能和陌生人聊。", barP="坐在旁邊的 Aya 在秋葉原的女僕咖啡廳工作。可以聽她聊聊工作。", barLine="你從哪裡來？",
     homeH="室友會記得你。", homeP="認識的人還會傳訊息給你。",
@@ -237,6 +237,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 
 <section class="loop">
 <div class="loop-in">
+<p class="k">{e(t["loopK"])}</p>
 <h2>{e(t["loopH"])}</h2>
 <ol>
 {loop}
