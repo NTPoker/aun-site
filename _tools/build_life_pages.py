@@ -295,6 +295,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <title>{e(t["title"])}</title>
 <meta name="description" content="{e(t["desc"])}">
 <link rel="canonical" href="{SITE}{path}">
+<meta name="msvalidate.01" content="941136069CAF0E947E641466F88095E9">
 {alts}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="阿吽 AUN">
