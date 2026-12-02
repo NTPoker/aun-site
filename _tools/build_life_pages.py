@@ -41,8 +41,9 @@ T = {
           ("review", "ふりかえって、言い直す", "伝わった所と、自然な言い方が分かる。")],
     barH="居酒屋では、知らない人とも。", barP="隣の席のアヤは、秋葉原のメイドカフェで働いている。仕事の話も聞ける。", barLine="どこから来たの？",
     homeH="住人は、あなたを覚えている。", homeP="会った人から、メッセージも届く。",
-    realH="東京の日本人がつくる、本物の日本語。",
-    real=["東京で使う言い方", "事実で描く人物", "日本人が判定する<a href=\"{test}\">テスト</a>"],
+    realK="東京の日本人がつくっています", realH="リアルな東京で、リアルな会話。",
+    real=["教科書じゃない、東京の言い方", "言ったことに、本気で返す", "本当にありそうな、東京の暮らし"],
+    hint="アヤに返してみよう", afterA="アプリでは、", afterB="自分の言葉で話す。", redo="もう一度",
     shotAlt={"talk": "アヤとの会話の画面", "own": "母語で言った文が日本語になる画面", "review": "会話のふりかえりの画面", "home": "家で同居人のケンタが話しかける画面", "izakaya": "居酒屋で隣のアヤが話しかける画面"},
     aya="アヤ", endH="東京の部屋、用意してあります。",
     faqH="よくある質問",
@@ -54,15 +55,16 @@ T = {
 "en": dict(
     title="AUN | Talk more. Speak better. Japanese with AI characters in Tokyo",
     desc="An app where you speak Japanese every day with AI housemates in a Tokyo share house and the izakaya next door. Say it in your own language when you're stuck, look back, and say it again. Made in Tokyo by native Japanese speakers.",
-    h1a="Talk more.", h1b="Speak better.", sub="Speak Japanese with AI characters at home and at the izakaya, in Tokyo.",
+    h1a="Talk more.", h1b="Speak better.", sub="Speak Japanese with AI characters in a Tokyo share house and izakaya.",
     loopH="Say it. Fix it. Say it again.",
     loop=[("talk", "Talk", "By voice or by typing."),
           ("own", "Stuck? Use your language", "Get it back in natural Japanese."),
-          ("review", "Look back, say it again", "See what got across, and a more natural way.")],
+          ("review", "Look back, say it again", "See what you got across and how to say it more naturally.")],
     barH="Meet someone new at the izakaya.", barP="Aya, on the next stool, works at a maid cafe in Akihabara. Ask her about her job.", barLine="Where are you from?",
     homeH="Your housemates remember you.", homeP="People you meet send you messages, too.",
-    realH="Real Japanese, made by native speakers in Tokyo.",
-    real=["How Tokyo really talks", "Characters built on research", "A <a href=\"{test}\">test</a> judged by a native speaker"],
+    realK="Made by native speakers in Tokyo", realH="Real Tokyo. Real conversations.",
+    real=["How Tokyo really talks", "Real replies to what you say", "Everyday Tokyo life and work"],
+    hint="Answer Aya", afterA="In the app, ", afterB="you answer in your own words.", redo="Again",
     shotAlt={"talk": "A conversation with Aya", "own": "A line said in English turned into Japanese", "review": "Looking back at a conversation", "home": "Housemate Kenta talking to you at home", "izakaya": "Aya talking to you at the izakaya"},
     aya="Aya", endH="Your room in Tokyo is ready.",
     faqH="FAQ",
@@ -78,11 +80,12 @@ T = {
     loopH="说、改、再说一遍。",
     loop=[("talk", "开口说", "可以说，也可以打字。"),
           ("own", "说不出来就用母语", "把你想说的话转成自然的日语。"),
-          ("review", "回顾，再说一遍", "知道哪些说清楚了，哪些可以更自然。")],
+          ("review", "回顾，再说一遍", "了解哪些意思表达清楚了，以及怎样说更自然。")],
     barH="在居酒屋，也能和陌生人聊。", barP="坐在旁边的 Aya 在秋叶原的女仆咖啡店工作。可以听她聊聊工作。", barLine="你从哪里来？",
     homeH="室友会记得你。", homeP="认识的人还会给你发消息。",
-    realH="由东京的日本人打造的地道日语。",
-    real=["东京人真正的说法", "以事实为基础的人物", "由日本人评定的<a href=\"{test}\">测试</a>"],
+    realK="由东京的日本人制作", realH="真实的东京，真实的对话。",
+    real=["东京日常的自然说法", "对你说的话认真回应", "以东京的日常生活和工作为背景"],
+    hint="回答 Aya", afterA="在应用里，", afterB="用你自己的话说。", redo="再来一次",
     shotAlt={"talk": "和 Aya 聊天的画面", "own": "用母语说的话变成日语的画面", "review": "回顾对话的画面", "home": "室友 Kenta 在家和你说话的画面", "izakaya": "在居酒屋 Aya 和你搭话的画面"},
     aya="Aya", endH="东京的房间，已经为你准备好了。",
     faqH="常见问题",
@@ -98,11 +101,12 @@ T = {
     loopH="說、改、再說一次。",
     loop=[("talk", "開口說", "可以用說的，也可以打字。"),
           ("own", "說不出來就用母語", "把你想說的話轉成自然的日文。"),
-          ("review", "回顧，再說一次", "知道哪些說清楚了，哪些可以更自然。")],
+          ("review", "回顧，再說一次", "了解哪些意思表達清楚了，以及怎麼說更自然。")],
     barH="在居酒屋，也能和陌生人聊。", barP="坐在旁邊的 Aya 在秋葉原的女僕咖啡廳工作。可以聽她聊聊工作。", barLine="你從哪裡來？",
     homeH="室友會記得你。", homeP="認識的人還會傳訊息給你。",
-    realH="由東京的日本人打造的道地日文。",
-    real=["東京人真正的說法", "以事實為基礎的人物", "由日本人評分的<a href=\"{test}\">測驗</a>"],
+    realK="由東京的日本人製作", realH="真實的東京，真實的對話。",
+    real=["東京日常的自然說法", "對你說的話認真回應", "以東京的日常生活和工作為背景"],
+    hint="回答 Aya", afterA="在 App 裡，", afterB="用你自己的話說。", redo="再一次",
     shotAlt={"talk": "和 Aya 聊天的畫面", "own": "用母語說的話變成日文的畫面", "review": "回顧對話的畫面", "home": "室友 Kenta 在家和你說話的畫面", "izakaya": "在居酒屋 Aya 和你搭話的畫面"},
     aya="Aya", endH="東京的房間，已經為你準備好了。",
     faqH="常見問題",
@@ -112,6 +116,30 @@ T = {
     appleAlt="在 App Store 下載", playAlt="在 Google Play 取得",
 ),
 }
+
+
+# The hero: Aya at the izakaya asks where you are from; three answers, each gets its own reply (decisions 12/02).
+# Japanese lines are written 漢字[かな]: on the learners' pages the kana become furigana; on /ja/ they are dropped.
+PLACE = {
+    "en": {"from": "アメリカから[]来[き]ました。", "um": "えっと…アメリカです。", "re0": "へえ、アメリカ！ どこの町[まち]？", "re1": "アメリカなんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…オーストラリア？"},
+    "zh": {"from": "上海[シャンハイ]から来[き]ました。", "um": "えっと…上海[シャンハイ]です。", "re0": "へえ、上海[シャンハイ]！ 去年[きょねん]、旅行[りょこう]で行[い]ったよ。", "re1": "上海[シャンハイ]なんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…韓国[かんこく]？"},
+    "zh-TW": {"from": "台湾[たいわん]から来[き]ました。", "um": "えっと…台湾[たいわん]です。", "re0": "へえ、台湾[たいわん]！ 去年[きょねん]、台北[タイペイ]に行[い]ったよ。", "re1": "台湾[たいわん]なんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…韓国[かんこく]？"},
+}
+PLACE["ja"] = PLACE["zh-TW"]
+ASK, GUESS = "どこから来[き]たの？", "当[あ]ててみて！"
+HTR = {
+    "en": {"ask": "Where are you from?", "from": "I'm from the US.", "um": "Um... the US.", "guess": "Guess!", "re0": "Oh, the US! Which city?", "re1": "The US! Take your time.", "re2": "Hmm, where... Australia?"},
+    "zh": {"ask": "你从哪里来？", "from": "我从上海来。", "um": "嗯……上海。", "guess": "你猜！", "re0": "哇，上海！我去年去那里旅游过。", "re1": "上海啊！慢慢说就好。", "re2": "嗯，哪里呢……韩国？"},
+    "zh-TW": {"ask": "你從哪裡來？", "from": "我從台灣來。", "um": "嗯……台灣。", "guess": "你猜！", "re0": "哇，台灣！我去年去過台北。", "re1": "台灣啊！慢慢說就好。", "re2": "嗯，哪裡呢……韓國？"},
+    "ja": {},
+}
+
+
+def jp(s: str, furigana: bool) -> str:
+    s = html.escape(s, quote=False).replace("[]", "")
+    if furigana:
+        return re.sub(r"([一-龯々ァ-ヶー]+)\[([^\]]+)\]", r"<ruby>\1<rt>\2</rt></ruby>", s)
+    return re.sub(r"\[[^\]]*\]", "", s)
 
 
 def page(lang: str) -> str:
@@ -135,9 +163,17 @@ def page(lang: str) -> str:
     loop = "\n".join(
         f'<li>{phone(k, " crop" if k == "own" else "")}<p class="n">{i + 1}</p><h3>{e(h)}</h3><p>{e(p)}</p></li>'
         for i, (k, h, p) in enumerate(t["loop"]))
+    import json
+    fur, P, tr = lang != "ja", PLACE[lang], HTR[lang]
+    TL = {"en": "en", "zh": "zh-Hans", "zh-TW": "zh-Hant"}.get(lang, "ja")
+    TR = lambda k: (f'<span class="tr" lang="{TL}">{html.escape(tr[k])}</span>' if k in tr else "")
+    hero = {"tl": TL, "who": t["aya"], "ch": [
+        {"say": jp(P["from"], fur), "re": jp(P["re0"], fur), "ts": tr.get("from", ""), "tr": tr.get("re0", "")},
+        {"say": jp(P["um"], fur), "re": jp(P["re1"], fur), "ts": tr.get("um", ""), "tr": tr.get("re1", "")},
+        {"say": jp(GUESS, fur), "re": jp(P["re2"], fur), "ts": tr.get("guess", ""), "tr": tr.get("re2", "")}]}
     ICONS = ['<path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>',
-             '<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
-             '<path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-1v-6h3M4 13v4a2 2 0 0 0 2 2h1v-6H4"/>']
+             '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v3"/>',
+             '<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>']
     real = "\n".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[i]}</svg><span>{x.format(test=test)}</span></li>' for i, x in enumerate(t["real"]))
     faq = "\n".join(f"<details><summary>{e(q)}</summary><p>{a}</p></details>" for q, a in t["faq"])
     home_attr = ' data-lang-home' if path == "/" else ""
@@ -190,7 +226,12 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <p class="lead">{e(t["sub"])}</p>
 {badges("hero")}
 </div>
-<div class="hero-ph">{phone("review", " back", True)}{phone("izakaya", " front", True)}</div>
+<div class="tryit" id="tryit">
+<figure class="scene"><img src="/img/life/bg_izakaya.jpg" alt="" class="bg" width="1000" height="1778"><img src="/img/life/bar_aya.webp" alt="{e(t["shotAlt"]["izakaya"])}" class="who" width="491" height="900"><figcaption><small>{e(t["aya"])}</small><span lang="ja">{jp(ASK, fur)}</span>{TR("ask")}</figcaption></figure>
+<p class="hint" id="hint">{e(t["hint"])}</p>
+<div class="area" id="area" tabindex="-1"></div><p class="sr" id="sr" aria-live="polite"></p>
+<div class="after" id="after" hidden><button type="button" class="redo" id="redo">{e(t["redo"])}</button><p class="ah">{e(t["afterA"])}<em>{e(t["afterB"])}</em></p>{badges("tried")}</div>
+</div>
 </div>
 </section>
 
@@ -205,7 +246,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 
 <section class="bar">
 <div class="bar-in">
-<figure class="scene"><img src="/img/life/bg_izakaya.jpg" alt="" class="bg" loading="lazy"><img src="/img/life/bar_aya.webp" alt="" class="who" loading="lazy"><figcaption><small>{e(t["aya"])}</small><span lang="ja">どこから来たの？</span>{"" if lang == "ja" else f'<em>{e(t["barLine"])}</em>'}</figcaption></figure>
+{phone("izakaya")}
 <div class="txt"><h2>{e(t["barH"])}</h2><p>{e(t["barP"])}</p></div>
 </div>
 </section>
@@ -219,6 +260,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 
 <section class="real">
 <div class="real-in">
+<p class="k">{e(t["realK"])}</p>
 <h2>{e(t["realH"])}</h2>
 <ul>
 {real}
@@ -243,6 +285,28 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </main>
 <footer id="site-foot" class="s-foot"></footer>
 
+<script>
+// 冒頭：アヤの「どこから来たの？」に3つの答えから返す。答えごとに返事が違う。返事のあとに「アプリでは、自分の言葉で話す。」とバッジ
+(function(){{
+var H={json.dumps(hero, ensure_ascii=False)};
+var area=document.getElementById("area");if(!area)return;
+var hint=document.getElementById("hint"),after=document.getElementById("after"),sr=document.getElementById("sr");
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches,run=0,tm=[];
+function wait(ms){{return new Promise(function(ok){{tm.push(setTimeout(ok,still?0:ms))}})}}
+function esc(x){{return x.replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}
+function tr(x){{return x?'<span class="tr" lang="'+H.tl+'">'+esc(x)+'</span>':""}}
+function el(c,h){{var d=document.createElement("div");d.className=c;d.innerHTML=h;area.appendChild(d);return d}}
+function start(){{run++;tm.forEach(clearTimeout);tm=[];area.innerHTML="";sr.textContent="";hint.hidden=false;after.hidden=true;
+ H.ch.forEach(function(c,i){{var b=document.createElement("button");b.type="button";b.className="ch";b.lang="ja";b.innerHTML=c.say+tr(c.ts);b.addEventListener("click",function(e){{pick(i,e.detail===0)}});area.appendChild(b)}})}}
+function pick(i,kb){{var id=run,c=H.ch[i];if(window.gtag)gtag("event","hero_play",{{page:"life",choice:i}});
+ area.innerHTML="";hint.hidden=true;if(kb)area.focus({{preventScroll:true}});el("m me",'<p lang="ja">'+c.say+tr(c.ts)+'</p>');
+ var d=el("m",'<b aria-hidden="true"></b><p>・・・</p>');
+ wait(700).then(function(){{if(id!==run)return;var p=d.querySelector("p");p.lang="ja";p.innerHTML=c.re+tr(c.tr);var x=p.cloneNode(true);x.querySelectorAll("rt,.tr").forEach(function(n){{n.remove()}});sr.textContent=H.who+": "+x.textContent;return wait(450)}})
+  .then(function(){{if(id!==run)return;after.hidden=false}})}}
+document.getElementById("redo").addEventListener("click",function(){{start();var b=area.querySelector("button");if(b)b.focus({{preventScroll:true}})}});
+start();
+}})();
+</script>
 <script>
 // ストアのバッジ：どこで押されたか（GA4）
 document.addEventListener("click",function(e){{var a=e.target.closest(".badges a");if(!a||!window.gtag)return;var b=a.closest(".badges");gtag("event","store_click",{{page:"life",lang:"{lang}",dest:a.classList.contains("st-ios")?"ios":"android",pos:b?b.getAttribute("data-pos"):"other"}})}});

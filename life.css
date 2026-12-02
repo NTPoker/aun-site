@@ -120,3 +120,41 @@ body.life{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)
  .loop li .ph img{border-radius:18px}
  .loop .n{margin-top:14px}
 }
+/* hero: answer Aya (light, plain buttons; no glow) */
+.tryit{position:relative;width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.tryit .scene{max-width:none;aspect-ratio:4/3.2}
+.tryit .scene figcaption span[lang="ja"]{font-size:18px}
+.scene figcaption .tr{font-size:12px;font-weight:500}
+.tr{display:block;margin-top:1px;font-size:.74em;font-weight:500;line-height:1.4;color:var(--ink2)}
+ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
+.hint{font-size:14px;font-weight:700;color:var(--ink2);padding-left:2px}
+.area{display:flex;flex-direction:column;gap:8px;min-height:168px}
+.area:focus{outline:none}
+.ch{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:11px 16px;font:inherit;font-size:16px;font-weight:700;line-height:1.5;cursor:pointer;box-shadow:0 1px 2px rgba(19,32,43,.04);transition:border-color .15s,background .15s,transform .15s}
+.ch:hover{border-color:#9FC3D8;background:#F7FBFD}
+.ch:active{transform:scale(.99)}
+.ch:focus-visible,.redo:focus-visible{outline:3px solid #2F7DD1;outline-offset:2px}
+.m{display:flex;gap:8px;align-items:flex-start;animation:lfIn .3s ease-out both}
+.m.me{justify-content:flex-end}
+.m p{margin:0;max-width:85%;background:#fff;border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:9px 14px;font-size:16px;font-weight:600;line-height:1.5}
+.m.me p{background:var(--ink);border-color:var(--ink);color:#fff;border-radius:16px 4px 16px 16px}
+.m.me .tr,.m.me rt{color:rgba(255,255,255,.72)}
+.m b{flex:none;width:32px;height:32px;border-radius:50%;background:#C9A27E url(/img/life/bar_aya.webp) 50% 6%/220% auto no-repeat}
+.after{display:flex;flex-direction:column;gap:12px;align-items:flex-start;animation:lfIn .35s ease-out both}
+.after[hidden]{display:none}
+.after .badges{justify-content:flex-start}
+.ah{font-size:20px;font-weight:800;line-height:1.4}
+.ah em{font-style:normal;color:var(--red)}
+.redo{align-self:flex-end;border:0;background:none;color:var(--ink2);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes lfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.m,.after{animation:none}}
+.bar .ph{width:236px}
+.real .k{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--red)}
+.real-in{gap:14px}
+.real ul{margin-top:18px}
+@media (min-width:900px){
+ .hero-in{align-items:center}
+ .tryit{flex:0 0 440px}
+ .bar .ph{width:270px}
+}
