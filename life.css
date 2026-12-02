@@ -159,3 +159,34 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
  .bar .ph{width:270px}
 }
 .loop .k{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--red);text-align:center;margin-bottom:8px}
+/* articles (build_life_articles.py): one readable column, the same light look */
+.la{max-width:720px;margin:0 auto;padding:40px 20px 72px;font-size:17px;line-height:1.85}
+.la-head{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.la-kick{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--red)}
+.la h1{font-size:36px;line-height:1.2;font-weight:800}
+.la-sub{font-size:19px;line-height:1.6;color:var(--ink);font-weight:700}
+.la-meta{font-size:13px;color:var(--ink2)}
+.la-meta a,.la a{color:inherit;text-underline-offset:3px}
+.la-facts{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:15px;line-height:1.6;background:var(--sky);border-radius:14px;overflow:hidden}
+.la-facts th,.la-facts td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid #fff}
+.la-facts th{width:32%;font-weight:800;white-space:nowrap}
+.la .badges{justify-content:flex-start;margin:4px 0 8px}
+.la-toc{margin:28px 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;font-size:15px}
+.la-toc p{font-weight:800;margin-bottom:6px}
+.la-toc ol{margin:0;padding-left:1.3em}
+.la h2{font-size:26px;line-height:1.35;font-weight:800;margin:48px 0 14px}
+.la p{margin:0 0 16px}
+.la ul{padding-left:1.2em;margin:0 0 16px}
+.la li{margin-bottom:6px}
+.la ol.steps{list-style:none;counter-reset:st;padding:0;margin:0 0 20px;display:flex;flex-direction:column;gap:12px}
+.la ol.steps li{counter-increment:st;position:relative;padding:14px 16px 14px 52px;background:var(--sky);border-radius:14px;margin:0}
+.la ol.steps li::before{content:counter(st);position:absolute;left:16px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.art-shot{margin:8px auto 24px;width:min(260px,70vw);text-align:center}
+.art-shot img{width:100%;height:auto;border-radius:30px;border:6px solid #0F1720;box-shadow:0 18px 36px rgba(19,32,43,.14)}
+.art-shot figcaption{font-size:13px;color:var(--ink2);margin-top:10px;line-height:1.5}
+.faq-list h3{font-size:17px;font-weight:800;margin:20px 0 6px}
+.la-end{margin-top:56px;padding:36px 20px;background:var(--sky);border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.la-end img{border-radius:16px;box-shadow:0 6px 16px rgba(19,32,43,.12)}
+.la-end h2{margin:0;font-size:24px}
+.la-end .badges{justify-content:center}
+@media (min-width:900px){.la{padding-top:64px}.la h1{font-size:46px}}
