@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://aunjapanese.com"
 IOS = "https://apps.apple.com/app/id6831656467"
 PLAY = "https://play.google.com/store/apps/details?id=com.aunjapanese.app"
-V = "20261202c"
+V = "20261203a"  # 12/03 (LP15) NT: no chips, no "what app" line under the headline
 
 PAGES = {   # language -> path, hreflang, locale, badge/shot suffix, html lang, test page
     "en": ("/", "en", "en_US", "en", "en", "/test/"),
@@ -396,8 +396,6 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <div class="hero-in">
 <div class="hero-txt">
 <h1><span class="nw">{e(t["h1a"])}</span><br><span class="nw">{e(t["h1b"])}</span></h1>
-<p class="lead">{e(t["sub"])}</p>
-<ul class="chips">{"".join(f"<li>{e(c)}</li>" for c in X["chips"])}</ul>
 {badges("hero")}
 </div>
 <div class="tryit" id="tryit">

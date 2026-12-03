@@ -165,8 +165,6 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
 .loop .ph.crop-own img{object-position:50% 100%}
 .loop .ph.crop-review img{object-position:50% 62%}
 .loop li .ph{margin-top:14px}
-.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.chips li{font-size:13px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;line-height:1.4}
 .scene small i{font-style:normal;margin-left:6px;font-size:10px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--ink);border-radius:4px;padding:1px 5px;vertical-align:1px}
 .redo{min-height:44px;align-self:flex-start}
 .area:focus-visible{outline:3px solid #2F7DD1;outline-offset:4px;border-radius:12px}
@@ -196,7 +194,6 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
 .test-row:focus-visible,.real .more:focus-visible{outline:3px solid #2F7DD1;outline-offset:3px}
 @media (min-width:560px){.trust ul{grid-template-columns:1fr 1fr}}
 @media (min-width:900px){
- .chips{justify-content:flex-start}
  .real-in{display:grid;grid-template-columns:auto minmax(0,440px);justify-content:center;column-gap:64px;align-items:center}
  .real-ph .ph{width:220px}
  .real .txt h2{text-align:left}
