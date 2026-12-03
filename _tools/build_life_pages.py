@@ -20,7 +20,24 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://aunjapanese.com"
 IOS = "https://apps.apple.com/app/id6831656467"
 PLAY = "https://play.google.com/store/apps/details?id=com.aunjapanese.app"
-V = "20261203b"  # 12/03 (LP15) NT: no chips, no "what app" line under the headline
+V = "20261203c"  # 12/03 (LP15) NT: no chips, no "what app" line under the headline
+
+# 12/03 (LP17) the help while you talk (store listing v4, app/mobile/docs/store/src/listing_v4.py)
+HELP = {
+    "ja": ("話している間の手助け", ["漢字にふりがな", "どのセリフも聞ける（ゆっくりも）", "タップで母国語の訳", "始める時にレベルを選べる"]),
+    "en": ("Help while you talk", ["Furigana over kanji", "Listen to every line, slowly if you like", "Tap a line to read it in your own language", "Choose your level when you start"]),
+    "zh": ("说话时的帮助", ["汉字上标注假名（振假名）", "每一句都能听，也可以放慢听", "点一下句子，用你的母语查看意思", "开始时选择适合你的程度"]),
+    "zh-TW": ("說話時的幫助", ["漢字上標註假名（振假名）", "每一句都能聽，也可以放慢聽", "點一下句子，用你的母語查看意思", "開始時選擇適合你的程度"]),
+    "ko": ("말하는 동안의 도움", ["한자 위에 후리가나 표시", "모든 문장을 들을 수 있고, 천천히 듣기도 가능", "문장을 탭하면 내 언어로 뜻 확인", "시작할 때 내 수준 선택"]),
+    "vi": ("Hỗ trợ khi bạn nói", ["Furigana trên chữ kanji", "Nghe từng câu, nghe chậm cũng được", "Chạm vào câu để đọc nghĩa bằng tiếng của bạn", "Chọn trình độ của bạn khi bắt đầu"]),
+    "id": ("Bantuan saat bicara", ["Furigana di atas kanji", "Dengarkan setiap kalimat, bisa dengan pelan", "Ketuk kalimat untuk membacanya dalam bahasamu", "Pilih levelmu saat mulai"]),
+    "th": ("ตัวช่วยระหว่างพูด", ["ฟุริงานะกำกับเหนือตัวคันจิ", "ฟังได้ทุกประโยค จะฟังแบบช้าๆ ก็ได้", "แตะที่ประโยคเพื่ออ่านความหมายเป็นภาษาของคุณ", "เลือกระดับของคุณตอนเริ่มต้น"]),
+}
+
+HUMQ = {"ja": ("話す相手は、人？", "。"), "en": ("Am I talking to real people?", ". "), "zh": ("对话对象是真人吗？", "。"),
+        "zh-TW": ("對話對象是真人嗎？", "。"), "ko": ("대화 상대는 실제 사람인가요?", ". "),
+        "vi": ("Người nói chuyện với tôi có phải người thật không?", ". "), "id": ("Apakah lawan bicaranya orang sungguhan?", ". "),
+        "th": ("คู่สนทนาเป็นคนจริงไหม?", " ")}
 
 PAGES = {   # language -> path, hreflang, locale, badge/shot suffix, html lang, test page
     "en": ("/", "en", "en_US", "en", "en", "/test/"),
@@ -341,13 +358,24 @@ def page(lang: str) -> str:
              '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v3"/>',
              '<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>']
     real = "\n".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[i]}</svg><span>{x.format(test=test)}</span></li>' for i, x in enumerate(t["real"]))
-    faq = "\n".join(f"<details><summary>{e(q)}</summary><p>{a}</p></details>" for q, a in t["faq"])
+    # 12/03 (LP17) "the people are AI" moved from the old cards into the questions (3rd)
+    hq, sep = HUMQ[lang]
+    ai = EXTRA[lang]["trust"][1]
+    qs = list(t["faq"]); qs.insert(2, (hq, e(ai[0] + sep + ai[1] + sep.strip())))
+    faq = "\n".join(f"<details><summary>{e(q)}</summary><p>{a}</p></details>" for q, a in qs)
     X = EXTRA[lang]
     TICONS = ['<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',
               '<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4"/><circle cx="9.5" cy="12.5" r="1"/><circle cx="14.5" cy="12.5" r="1"/>',
               '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/>',
               '<path d="M5 7h14"/><path d="M9 7V4h6v3"/><path d="M7 7l1 13h8l1-13"/>']
-    trust = "\n".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{TICONS[i]}</svg><b>{(f"<a href=\"{h}\">{e(ti)}</a>") if h else e(ti)}</b><span>{e(li)}</span></li>' for i, (ti, li, h) in enumerate(X["trust"]))
+    # 12/03 (LP17) NT「もっと言うことあるだろ」: the "before you start" cards (company, AI, data, deletion — all in the FAQ and the footer)
+    # became the help you get while talking (the store listing v4's list, same words in each language)
+    HICONS = ['<path d="M8 4.5h8"/><path d="M5 10h14"/><path d="M5 15h14"/><path d="M12 10v10"/>',
+              '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/>',
+              '<path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M8 11.5h8"/>',
+              '<path d="M6 19v-4"/><path d="M12 19v-8"/><path d="M18 19V7"/>']
+    helpH, helps = HELP[lang]
+    trust = "\n".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{HICONS[i]}</svg><b>{e(x)}</b></li>' for i, x in enumerate(helps))
     home_attr = ' data-lang-home' if path == "/" else ""
     return f"""<!doctype html>
 <!-- 生成ファイル（_tools/build_life_pages.py）。直すのはそちら。アプリのトップ（kaiwa decisions 12/02） -->
@@ -428,7 +456,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 
 <section class="trust">
 <div class="trust-in">
-<h2>{e(X["trustH"])}</h2>
+<h2>{e(helpH)}</h2>
 <ul>
 {trust}
 </ul>
