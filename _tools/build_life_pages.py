@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://aunjapanese.com"
 IOS = "https://apps.apple.com/app/id6831656467"
 PLAY = "https://play.google.com/store/apps/details?id=com.aunjapanese.app"
-V = "20261203c"  # 12/03 (LP15) NT: no chips, no "what app" line under the headline
+V = "20261203d"  # 12/03 (LP15) NT: no chips, no "what app" line under the headline
 
 # 12/03 (LP17) the help while you talk (store listing v4, app/mobile/docs/store/src/listing_v4.py)
 HELP = {
@@ -56,9 +56,9 @@ OTHER_TOPS = {}   # still the test: only for the language redirect on /, no href
 
 T = {
 "ja": dict(
-    title="阿吽 AUN｜東京の居酒屋で、日本語デビュー。AI と話すほど、話せるようになる",
+    title="阿吽 AUN｜覚えた日本語を、話せる日本語に。AI と話す日本語の会話アプリ",
     desc="東京のシェアハウスと居酒屋で、AI の住人と毎日日本語で話すアプリ。言えない所は母語で言えて、ふりかえってその場で言い直せる。東京の日本人がつくっています。",
-    h1a="東京の居酒屋で、", h1b="日本語デビュー。", sub="AI と話すほど、話せるようになる。",
+    h1a="覚えた日本語を、", h1b="話せる日本語に。", sub="AI と話すほど、話せるようになる。",
     loopK="なぜ、話すほど話せる？", loopH="言えなかった所を、|その場で言い直すから。",
     loop=[("talk", "声でも、文字でも話せる", "声でも、文字でも。"),
           ("own", "詰まっても、母語で大丈夫", "自然な日本語にして返します。"),
@@ -77,9 +77,9 @@ T = {
     appleAlt="App Store からダウンロード", playAlt="Google Play で手に入れよう",
 ),
 "en": dict(
-    title="AUN | Make your Japanese debut at a Tokyo izakaya",
+    title="AUN | You know some Japanese. Let’s get you talking.",
     desc="An app where you speak Japanese every day with AI housemates in a Tokyo share house and the izakaya next door. Say it in your own language when you're stuck, look back, and say it again. Made in Tokyo by native Japanese speakers.",
-    h1a="Make your Japanese debut", h1b="at a Tokyo izakaya.", sub="The more you talk with AI, the better you speak.",
+    h1a="You know some Japanese.", h1b="Let’s get you talking.", sub="The more you talk with AI, the better you speak.",
     loopK="Why talking works", loopH="You fix what you couldn't say, right away.",
     loop=[("talk", "Talk by voice or by typing", "By voice or by typing."),
           ("own", "Stuck? Use your own language", "AUN turns it into natural Japanese."),
@@ -98,9 +98,9 @@ T = {
     appleAlt="Download on the App Store", playAlt="Get it on Google Play",
 ),
 "zh": dict(
-    title="阿吽 AUN｜在东京的居酒屋，第一次开口说日语",
+    title="阿吽 AUN｜把学过的日语，变成能说的日语",
     desc="在东京的合租房和附近的居酒屋，每天和 AI 室友用日语聊天的应用。说不出来时可以用母语，回顾后当场再说一遍。由在东京的日本人制作。",
-    h1a="在东京的居酒屋，", h1b="第一次开口说日语。", sub="和 AI 越说，越会说。",
+    h1a="把学过的日语，", h1b="变成能说的日语。", sub="和 AI 越说，越会说。",
     loopK="为什么越说越会说？", loopH="说不出的地方，当场改、马上再说。",
     loop=[("talk", "可以说，也可以打字", "可以说，也可以打字。"),
           ("own", "卡住了？用母语也没关系", "把你想说的话转成自然的日语。"),
@@ -119,9 +119,9 @@ T = {
     appleAlt="在 App Store 下载", playAlt="在 Google Play 获取",
 ),
 "zh-TW": dict(
-    title="阿吽 AUN｜在東京的居酒屋，第一次開口說日文",
+    title="阿吽 AUN｜把學過的日文，變成能說的日文",
     desc="在東京的分租公寓和附近的居酒屋，每天和 AI 室友用日文聊天的 App。說不出來時可以用母語，回顧後當場再說一次。由在東京的日本人製作。",
-    h1a="在東京的居酒屋，", h1b="第一次開口說日文。", sub="和 AI 越說，越會說。",
+    h1a="把學過的日文，", h1b="變成能說的日文。", sub="和 AI 越說，越會說。",
     loopK="為什麼越說越會說？", loopH="說不出的地方，當場改、馬上再說。",
     loop=[("talk", "可以用說的，也可以打字", "可以用說的，也可以打字。"),
           ("own", "卡住了？用母語也沒關係", "把你想說的話轉成自然的日文。"),
@@ -141,9 +141,9 @@ T = {
 ),
 
 "ko": dict(
-    title="AUN 아운｜도쿄 이자카야에서, 일본어 데뷔",
+    title="AUN 아운｜배운 일본어, 이제 말로 꺼내 보세요",
     desc="도쿄의 셰어하우스와 이자카야에서 AI 캐릭터와 매일 일본어로 이야기하는 앱. 막히면 모국어로 말해도 괜찮고, 대화가 끝나면 돌아보며 바로 다시 말해 볼 수 있어요. 도쿄의 일본인이 만들었어요.",
-    h1a="도쿄 이자카야에서,", h1b="일본어 데뷔.", sub="AI와 말할수록, 더 잘 말하게 돼요.",
+    h1a="배운 일본어,", h1b="이제 말로 꺼내 보세요.", sub="AI와 말할수록, 더 잘 말하게 돼요.",
     loopK="왜 말할수록 늘까요?", loopH="못 한 말을 그 자리에서 다시 말하니까요.",
     loop=[("talk", "목소리로도, 글자로도 말하기", "목소리로도, 글자로도."),
           ("own", "말이 막히면 모국어로 말해도 괜찮아요", "자연스러운 일본어로 바꿔 줘요."),
@@ -162,9 +162,9 @@ T = {
     appleAlt="App Store에서 다운로드", playAlt="Google Play에서 다운로드",
 ),
 "vi": dict(
-    title="AUN｜Lần đầu nói tiếng Nhật, ở một quán izakaya tại Tokyo",
+    title="AUN｜Biết chút tiếng Nhật rồi? Giờ thì nói thôi.",
     desc="Ứng dụng để nói tiếng Nhật mỗi ngày với các nhân vật AI trong nhà chung và quán izakaya ở Tokyo. Bí thì cứ nói bằng tiếng mẹ đẻ, xong rồi xem lại và nói lại ngay. Do người Nhật ở Tokyo làm ra.",
-    h1a="Lần đầu nói tiếng Nhật,", h1b="ở một quán izakaya tại Tokyo.", sub="Càng nói với AI, bạn càng nói giỏi.",
+    h1a="Biết chút tiếng Nhật rồi?", h1b="Giờ thì nói thôi.", sub="Càng nói với AI, bạn càng nói giỏi.",
     loopK="Vì sao càng nói càng giỏi?", loopH="Vì bạn được thử nói lại ngay những điều vừa rồi chưa nói được.",
     loop=[("talk", "Nói bằng giọng hoặc gõ chữ", "Bằng giọng nói hoặc gõ chữ."),
           ("own", "Bí thì nói tiếng mẹ đẻ cũng được", "AUN đổi thành tiếng Nhật tự nhiên."),
@@ -183,9 +183,9 @@ T = {
     appleAlt="Tải về trên App Store", playAlt="Tải về trên Google Play",
 ),
 "id": dict(
-    title="AUN｜Mulai ngobrol bahasa Jepang di izakaya Tokyo",
+    title="AUN｜Sudah belajar bahasa Jepang? Sekarang saatnya ngobrol.",
     desc="Aplikasi untuk ngobrol bahasa Jepang setiap hari dengan karakter AI di rumah bersama dan izakaya di Tokyo. Kalau buntu, pakai bahasamu sendiri, lalu lihat kembali dan ucapkan lagi saat itu juga. Dibuat oleh orang Jepang di Tokyo.",
-    h1a="Mulai ngobrol bahasa Jepang", h1b="di izakaya Tokyo.", sub="Makin sering ngobrol dengan AI, makin lancar bicara.",
+    h1a="Sudah belajar bahasa Jepang?", h1b="Sekarang saatnya ngobrol.", sub="Makin sering ngobrol dengan AI, makin lancar bicara.",
     loopK="Kenapa makin sering bicara makin lancar?", loopH="Karena kamu bisa langsung mencoba lagi mengucapkan hal yang tadi sulit kamu sampaikan.",
     loop=[("talk", "Bicara dengan suara atau ketik", "Dengan suara atau ketik."),
           ("own", "Buntu? Pakai bahasamu sendiri", "AUN mengubahnya jadi bahasa Jepang yang alami."),
@@ -204,9 +204,9 @@ T = {
     appleAlt="Unduh di App Store", playAlt="Dapatkan di Google Play",
 ),
 "th": dict(
-    title="AUN｜คุยภาษาญี่ปุ่นครั้งแรก ที่อิซากายะในโตเกียว",
+    title="AUN｜เรียนภาษาญี่ปุ่นมาแล้ว มาลองคุยกันเลย",
     desc="แอปสำหรับพูดภาษาญี่ปุ่นทุกวันกับตัวละคร AI ในแชร์เฮาส์และอิซากายะในโตเกียว ถ้าติดก็พูดเป็นภาษาของตัวเองได้ แล้วย้อนดูและพูดใหม่ได้ทันที สร้างโดยคนญี่ปุ่นในโตเกียว",
-    h1a="คุยภาษาญี่ปุ่นครั้งแรก", h1b="ที่อิซากายะในโตเกียว", sub="ยิ่งคุยกับ AI มาก ยิ่งพูดเก่งขึ้น",
+    h1a="เรียนภาษาญี่ปุ่นมาแล้ว", h1b="มาลองคุยกันเลย", sub="ยิ่งคุยกับ AI มาก ยิ่งพูดเก่งขึ้น",
     loopK="ทำไมยิ่งพูดยิ่งเก่ง?", loopH="เพราะเมื่อพูดไม่ออก คุณก็ได้ลองพูดใหม่ทันที",
     loop=[("talk", "พูดด้วยเสียงหรือพิมพ์ก็ได้", "ใช้เสียงหรือพิมพ์ก็ได้"),
           ("own", "ติดเมื่อไหร่ ใช้ภาษาตัวเองได้", "AUN เปลี่ยนเป็นภาษาญี่ปุ่นที่เป็นธรรมชาติให้"),
