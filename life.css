@@ -363,3 +363,4 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
 .p-used .used{margin-top:2px;align-self:flex-end}
 .learn ol{gap:56px}
 @media (min-width:900px){.learn ol{gap:80px}}
+@media (min-width:900px){.beat h2{font-size:34px}}
