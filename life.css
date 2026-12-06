@@ -272,3 +272,85 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
 .rcard{box-sizing:border-box}
 .rw{font-size:12px;color:var(--ink2);margin-top:-10px}
 @media (min-width:900px) and (max-width:1100px){.hero-in{gap:32px}.tryit{flex:0 0 380px;max-width:380px}.hero h1{font-size:40px}.badges img.apple{height:44px}.badges img.play{height:57.3px;margin:-6.7px 0 -6.6px}}
+/* 12/07 NT「LPを更新して。AIっぽさはやめて」: the card loop drawn as the app draws it (three screens), the two places as
+   pictures with one line each, the help as a plain list (no icons, no boxes). build_life_pages.py */
+.loop{padding-top:72px}
+.loop .ph.mock{padding:4px;border-radius:30px;width:100%;box-sizing:border-box}
+.scr{position:relative;aspect-ratio:600/1000;border-radius:26px;overflow:hidden;background:#F2F3F5;color:#111;box-sizing:border-box;
+  padding:18px 12px 14px;display:flex;flex-direction:column;gap:9px;text-align:left;font-size:12px;line-height:1.45;font-weight:500}
+.scr p{margin:0}
+.scr small{display:block;font-size:10.5px;color:#6B6F76;font-weight:500}
+.scr ruby rt{font-size:.5em;color:#6B6F76}
+.scr u{display:inline-block;width:1.7em;height:.9em;border-bottom:2px solid currentColor;vertical-align:-1px;margin-left:1px}
+.scr .av{flex:none;width:24px;height:24px;border-radius:50%;background:#ccc center/cover no-repeat}
+.av-mio{background-image:url(/img/life/face_mio.webp)!important}
+.s-rev .r-them{display:flex;gap:6px;align-items:flex-start}
+.s-rev .r-them p{background:#fff;border-radius:14px;padding:7px 11px;font-size:13px}
+.s-rev .r-me{align-self:flex-end;width:88%;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #E6E7EA}
+.s-rev .r-said{background:#EEEFF2;padding:8px 11px;font-size:12.5px}
+.s-rev .r-can{padding:8px 11px 9px;display:flex;flex-direction:column;gap:2px}
+.s-rev .r-can p{font-size:14px;font-weight:600}
+.s-rev .r-can em{font-style:normal;color:#1E8E5A;font-weight:700}
+.s-rev .r-card{position:relative;border-top:1px solid #EDEEF0;padding:8px 26px 9px 11px;display:flex;flex-direction:column;gap:1px}
+.s-rev .r-card p{font-size:13px;font-weight:600}
+.chev{position:absolute;right:12px;top:50%;width:7px;height:7px;margin-top:-4px;border-right:1.6px solid #8A8E95;border-top:1.6px solid #8A8E95;transform:rotate(45deg)}
+.s-prac{align-items:stretch}
+.s-prac .p-top{text-align:center;font-size:12.5px;font-weight:700;margin-top:6px}
+.s-prac .p-n{text-align:center;font-size:10.5px;color:#6B6F76;margin-top:-4px}
+.s-prac .p-card{background:#fff;border-radius:18px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1;max-height:62%}
+.s-prac .p-who{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#6B6F76}
+.s-prac .p-who .av{width:20px;height:20px}
+.s-prac .p-big{font-size:16px;font-weight:700;line-height:1.35}
+.s-prac .p-bar{margin-top:auto;height:7px;border-radius:4px;background:#EBECEE;overflow:hidden}
+.s-prac .p-bar b{display:block;height:100%;width:38%;background:#16181C;border-radius:4px}
+.s-prac .p-lim{text-align:right;font-size:10px;color:#6B6F76}
+.s-prac .p-rec{align-self:center;margin-top:auto;width:50px;height:50px;border-radius:50%;border:2.5px solid #E5484D;box-shadow:0 0 0 4px rgba(229,72,77,.14);display:flex;align-items:center;justify-content:center;background:#fff}
+.s-prac .p-rec b{width:16px;height:16px;border-radius:3px;background:#E5484D}
+.s-talk{background:#fff;padding-top:14px}
+.s-talk .t-used{align-self:center;display:inline-flex;align-items:center;gap:5px;background:#1E8E5A;color:#fff;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;white-space:nowrap}
+.s-talk .t-used [lang="ja"]{font-size:12px}
+.s-talk .t-used rt{color:rgba(255,255,255,.8)}
+.s-talk .ok{width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg);margin:-3px 2px 0 1px}
+.s-talk .t-pic{flex:1;min-height:0;border-radius:16px;background:#3a2a1e url(/img/life/talk_kenta.webp) 50% 22%/cover no-repeat}
+.s-talk .t-them{display:flex;flex-direction:column;gap:2px}
+.s-talk .t-them p{border:1px solid #ECEDEF;border-radius:12px;padding:7px 11px;font-size:13px;align-self:flex-start}
+.s-talk .t-me{align-self:flex-end;background:#EEEFF2;border-radius:14px;padding:7px 11px;font-size:13px;font-weight:600}
+.s-talk .t-mic{align-self:center;width:44px;height:44px;border-radius:50%;background:#C93D27;position:relative;flex:none}
+.s-talk .t-mic::before{content:"";position:absolute;left:50%;top:11px;width:8px;height:14px;margin-left:-4px;border-radius:5px;background:#fff}
+.s-talk .t-mic::after{content:"";position:absolute;left:50%;top:17px;width:14px;height:10px;margin-left:-8px;border:2px solid #fff;border-top:0;border-radius:0 0 9px 9px}
+.loop h3{text-wrap:balance}
+@media (max-width:899px){.loop li .ph.mock{width:min(280px,78vw)}}
+/* the two places */
+.places{padding:64px 20px 72px;background:var(--sky)}
+.places-in{max-width:880px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pl{margin:0;display:flex;flex-direction:column;gap:10px}
+.pl>img,.pl-bar{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:20px;box-shadow:0 14px 30px rgba(19,32,43,.12)}
+.pl-bar{position:relative;overflow:hidden;background:#2a1d14}
+.pl-bar .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.pl-bar .who{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:88%;width:auto;max-width:none}
+.pl figcaption{font-size:15px;font-weight:700;line-height:1.55;padding:0 2px}
+.places>.more{display:table;margin:28px auto 0;font-size:15px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
+.places>.more::after{content:" →";color:var(--red)}
+.places>.more:focus-visible{outline:3px solid #2F7DD1;outline-offset:3px}
+@media (min-width:900px){.places{padding:96px 40px}.places-in{gap:32px}.pl figcaption{font-size:18px}}
+/* help while you talk: a plain list */
+.help{padding:64px 20px 8px;background:var(--bg)}
+.help-in{max-width:720px;margin:0 auto}
+.help h2{font-size:20px;font-weight:800;margin-bottom:8px}
+.help ul{list-style:none;margin:0;padding:0}
+.help li{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;line-height:1.5}
+@media (min-width:900px){.help{padding-top:88px}}
+.scr{aspect-ratio:600/940;font-size:12.5px}
+.s-rev .r-them p,.s-talk .t-them p,.s-talk .t-me{font-size:13.5px}
+.s-rev .r-can p{font-size:15px}
+.s-prac .p-big{font-size:17px}
+.s-prac .p-card{flex:0 0 auto;min-height:46%}
+.s-rev .r-btn{margin-top:auto;display:block;text-align:center;background:#C93D27;color:#fff;border-radius:12px;padding:10px;font-size:13px;font-weight:700}
+.pl>img{height:auto}
+.places-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pl{min-width:0}.pl>img{max-width:100%}
+/* Codex docs/reviews/2026-12-07/lp_cards_codex.md: the green at 4.5:1 and over, no text under 11px in the drawn screens */
+.s-rev .r-can em{color:#16774A}
+.s-talk .t-used{background:#16774A}
+.scr small,.s-prac .p-n,.s-prac .p-who,.s-prac .p-lim{font-size:11px}
+.scr ruby rt{font-size:.56em}
+.s-rev .r-card small[lang]{margin-top:1px}
