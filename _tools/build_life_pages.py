@@ -34,39 +34,61 @@ HELP = {
     "th": ("ตัวช่วยระหว่างพูด", ["ฟุริงานะกำกับเหนือตัวคันจิ", "ฟังได้ทุกประโยค จะฟังแบบช้าๆ ก็ได้", "แตะที่ประโยคเพื่ออ่านความหมายเป็นภาษาของคุณ", "เลือกระดับของคุณตอนเริ่มต้น"]),
 }
 
-# 12/07 NT「LPを更新して。AIっぽさはやめて」: the app's learning loop (kaiwa decisions (280)-(295)): what you couldn't say
-# becomes a card, you start saying it within 2 s, the next talk marks it "Used it". Drawn in HTML the way the app draws it,
-# with the app's own words (app/expo i18n), one example all the way through. Captions follow the store's What's New for 1.3.1.
-# 書いてある日本語：ミオ「今日は何してたの？」→ 自分の言葉で言った文 →「結局まっすぐ帰った。」→ カード「結局___」
-# → 2秒で「結局、家で食べた。」→ 次の会話でケンタ「昨日、何してた？」→「結局、家で寝てた。」使えた ✓
-CARD = {
-    "ja": dict(cap=["言えなかったひと言が、カードに", "2秒以内に言い始める", "次の会話で、使えた"], mine="I ended up going straight home.",
-               nxt="I ended up eating at home.", gloss="ended up ___", say_this="こう言える", card_in="カードに入れた", title="言えなかった一言",
-               in_lang="これを、日本語で。", limit="言い始めるまで 2秒", used="使えた", mio="ミオ", kenta="ケンタ", btn="言ってみる"),
-    "en": dict(cap=["What you couldn't say becomes a card", "Start saying it within 2 seconds", "Use it in your next talk"], mine="I ended up going straight home.",
-               nxt="I ended up eating at home.", gloss="ended up ___", say_this="You can say", card_in="Added to your cards", title="What you couldn't say",
-               in_lang="Say this in Japanese.", limit="2 s to begin", used="Used it", mio="Mio", kenta="Kenta", btn="Say them now"),
-    "zh": dict(cap=["没说出来的话，变成卡片", "练习在 2 秒内开口", "下次对话里用上"], mine="结果我直接回家了。",
-               nxt="结果我在家吃了饭。", gloss="结果___", say_this="可以这样说", card_in="已加入卡片", title="没说出口的话",
-               in_lang="用日语说这句。", limit="2 秒内开口", used="用上了", mio="Mio", kenta="Kenta", btn="说说看"),
-    "zh-TW": dict(cap=["沒說出來的話，變成卡片", "練習在 2 秒內開口", "下次對話裡用上"], mine="結果我直接回家了。",
-               nxt="結果我在家吃了飯。", gloss="結果___", say_this="可以這樣說", card_in="已加入卡片", title="沒說出口的一句",
-               in_lang="用日文說這句。", limit="2 秒內開口", used="用上了", mio="Mio", kenta="Kenta", btn="說說看"),
-    "ko": dict(cap=["말하지 못한 말이 카드로", "2초 안에 말을 시작하기", "다음 대화에서 써 보기"], mine="결국 바로 집에 갔어.",
-               nxt="결국 집에서 먹었어.", gloss="결국 ___", say_this="이렇게 말할 수 있어요", card_in="카드에 넣었어요", title="못 했던 한마디",
-               in_lang="이것을 일본어로.", limit="말 시작까지 2초", used="썼어요", mio="미오", kenta="켄타", btn="말해 보기"),
-    "vi": dict(cap=["Câu bạn chưa nói được sẽ thành thẻ", "Bắt đầu nói trong 2 giây", "Dùng ở lần trò chuyện sau"], mine="Cuối cùng mình về thẳng nhà.",
-               nxt="Cuối cùng mình ăn ở nhà.", gloss="cuối cùng ___", say_this="Có thể nói thế này", card_in="Đã thêm vào thẻ", title="Câu bạn chưa nói được",
-               in_lang="Nói câu này bằng tiếng Nhật.", limit="Bắt đầu nói trong 2 giây", used="Đã dùng", mio="Mio", kenta="Kenta", btn="Nói thử"),
-    "id": dict(cap=["Yang belum bisa diucapkan jadi kartu", "Mulai mengucapkannya dalam 2 detik", "Pakai di obrolan berikutnya"], mine="Akhirnya aku langsung pulang.",
-               nxt="Akhirnya aku makan di rumah.", gloss="akhirnya ___", say_this="Bisa bilang begini", card_in="Masuk ke kartu", title="Yang belum bisa kamu ucapkan",
-               in_lang="Ucapkan ini dalam bahasa Jepang.", limit="Mulai bicara dalam 2 detik", used="Sudah dipakai", mio="Mio", kenta="Kenta", btn="Coba ucapkan"),
-    "th": dict(cap=["สิ่งที่พูดไม่ออก กลายเป็นการ์ด", "เริ่มพูดให้ได้ภายใน 2 วินาที", "ใช้ในบทสนทนาครั้งต่อไป"], mine="สุดท้ายก็กลับบ้านเลย",
-               nxt="สุดท้ายก็กินข้าวที่บ้าน", gloss="สุดท้ายก็ ___", say_this="พูดแบบนี้ได้", card_in="เพิ่มในการ์ดแล้ว", title="สิ่งที่ยังพูดไม่ออก",
-               in_lang="พูดประโยคนี้เป็นภาษาญี่ปุ่น", limit="เริ่มพูดภายใน 2 วินาที", used="ใช้ได้แล้ว", mio="มิโอะ", kenta="เคนตะ", btn="ลองพูด"),
+# 12/07 NT「動画の…言えなかったフレーズをうまく調理してすごいってなってるやつ…ちゃんと学習の部分もいれて」: the four beats of
+# the concept video (marketing/video/src/kata.html「止まった所が、型と単語になる」), with the sentence the app really makes
+# (kaiwa decisions (313), measured in the lab: one stuck line → ___つもりだった + 結局___ + ジムに行く・まっすぐ帰る).
+# No "2 seconds": the practice dropped its timer (decisions (306), NT「2秒じゃなくていいです」).
+# 書いてある日本語：ミオ「今日は何してたの？」→「今日は……」→ 自分の言葉 →「ジムに行くつもりだったけど、結局まっすぐ帰った。」
+# → 型（___つもりだった・結局___）と単語（ジムに行く・まっすぐ帰る）→ 同じ型で「結局、家で食べた。」「結局、電話しなかった。」
+# → 次の会話でケンタ「昨日って、出かける予定じゃなかった？」→「結局、家で寝てた。」使えた ✓
+LEARN = {
+    "ja": dict(h=["止まった所が、|見つかる。", "型と単語に、|分かれる。", "1つの型で、|いくらでも言える。", "練習していない文が、|言える。"],
+               kata="型", words="単語", used="使えた", mio="ミオ", kenta="ケンタ", tl="en",
+               mine="I was going to go to the gym, but I ended up going straight home.",
+               g=["was going to ___", "ended up ___ing", "go to the gym", "go straight home"],
+               more=["I ended up eating at home.", "I ended up not calling."]),
+    "en": dict(h=["Find where|you got stuck.", "It splits into|patterns and words.", "One pattern,|many sentences.", "Say things|you never practiced."],
+               kata="Patterns", words="Words", used="Used it", mio="Mio", kenta="Kenta", tl="en",
+               mine="I was going to go to the gym, but I ended up going straight home.",
+               g=["was going to ___", "ended up ___ing", "go to the gym", "go straight home"],
+               more=["I ended up eating at home.", "I ended up not calling."]),
+    "zh": dict(h=["找出|卡住的地方。", "拆成|句型和单词。", "一个句型，|能说很多句。", "没练过的句子，|也说得出来。"],
+               kata="句型", words="单词", used="用上了", mio="Mio", kenta="Kenta", tl="zh-Hans",
+               mine="我本来想去健身房，结果直接回家了。",
+               g=["本来打算___", "结果___", "去健身房", "直接回家"],
+               more=["结果我在家吃了饭。", "结果我没打电话。"]),
+    "zh-TW": dict(h=["找出|卡住的地方。", "拆成|句型和單字。", "一個句型，|能說很多句。", "沒練過的句子，|也說得出來。"],
+               kata="句型", words="單字", used="用上了", mio="Mio", kenta="Kenta", tl="zh-Hant",
+               mine="我本來要去健身房，結果直接回家了。",
+               g=["本來打算___", "結果___", "去健身房", "直接回家"],
+               more=["結果我在家吃了飯。", "結果我沒打電話。"]),
+    "ko": dict(h=["막힌 곳을|찾아내요.", "패턴과 단어로|나눠요.", "패턴 하나로|여러 문장을 말해요.", "연습하지 않은 문장도|말할 수 있어요."],
+               kata="패턴", words="단어", used="썼어요", mio="미오", kenta="켄타", tl="ko",
+               mine="헬스장 가려고 했는데, 결국 바로 집에 갔어.",
+               g=["___(으)려고 했다", "결국 ___", "헬스장에 가다", "바로 집에 가다"],
+               more=["결국 집에서 먹었어.", "결국 전화 안 했어."]),
+    "vi": dict(h=["Tìm ra chỗ|bạn chưa nói được.", "Tách thành|mẫu câu và từ.", "Một mẫu câu,|nói được nhiều câu.", "Nói được cả|những câu chưa từng luyện."],
+               kata="Mẫu câu", words="Từ vựng", used="Đã dùng", mio="Mio", kenta="Kenta", tl="vi",
+               mine="Mình định đi tập gym, mà cuối cùng lại về thẳng nhà.",
+               g=["định ___", "cuối cùng ___", "đi tập gym", "về thẳng nhà"],
+               more=["Cuối cùng mình ăn ở nhà.", "Cuối cùng mình không gọi."]),
+    "id": dict(h=["Temukan bagian|yang bikin buntu.", "Dipecah jadi|pola dan kata.", "Satu pola,|bisa untuk banyak kalimat.", "Kalimat yang belum dilatih|pun bisa diucapkan."],
+               kata="Pola", words="Kata", used="Sudah dipakai", mio="Mio", kenta="Kenta", tl="id",
+               mine="Tadinya mau ke gym, tapi akhirnya langsung pulang.",
+               g=["tadinya mau ___", "akhirnya ___", "pergi ke gym", "langsung pulang"],
+               more=["Akhirnya aku makan di rumah.", "Akhirnya aku nggak jadi nelpon."]),
+    "th": dict(h=["เจอจุด|ที่พูดไม่ออก", "แยกเป็น|รูปประโยคกับคำศัพท์", "รูปประโยคเดียว|พูดได้อีกหลายประโยค", "ประโยคที่ไม่เคยฝึก|ก็พูดได้"],
+               kata="รูปประโยค", words="คำศัพท์", used="ใช้ได้แล้ว", mio="มิโอะ", kenta="เคนตะ", tl="th",
+               mine="ตอนแรกตั้งใจจะไปยิม แต่สุดท้ายก็ตรงกลับบ้านเลย",
+               g=["ตอนแรกตั้งใจจะ ___", "สุดท้ายก็ ___", "ไปยิม", "ตรงกลับบ้าน"],
+               more=["สุดท้ายก็กินข้าวที่บ้าน", "สุดท้ายก็ไม่ได้โทร"]),
 }
-CJ = {"ask": "ジム、行[い]くって言[い]ってなかった？", "can": "、まっすぐ帰[かえ]った。", "kata": "結局[けっきょく]",
-      "ask2": "昨日[きのう]、出[で]かけるって言[い]ってなかった？", "re": "そっか。疲[つか]れてた？", "said2": "、家[いえ]で寝[ね]てた。"}
+LJ = {"ask": "今日[きょう]は何[なに]してたの？", "stall": "今日[きょう]は……",
+      "made": "<w>ジムに行[い]く</w><k>つもりだった</k>けど、<k>結局[けっきょく]</k><w>まっすぐ帰[かえ]った</w>。",
+      "k": ["___つもりだった", "結局[けっきょく]___"], "w": ["ジムに行[い]く", "まっすぐ帰[かえ]る"],
+      "more": ["<k>結局[けっきょく]</k>、家[いえ]で食[た]べた。", "<k>結局[けっきょく]</k>、電話[でんわ]しなかった。"],
+      "ask2": "昨日[きのう]って、出[で]かける予定[よてい]じゃなかった？", "said2": "<k>結局[けっきょく]</k>、家[いえ]で寝[ね]てた。"}
+
 # the two places, one line each (no heading, no ✓ list: 12/07 NT「AIっぽさはやめて」)
 SCENE = {
     "ja": ("同居人のミオは、きのう話したことを覚えている。", "夜は、近所の居酒屋へ。"),
@@ -390,34 +412,30 @@ def page(lang: str) -> str:
 
     import json
     fur, P, tr = lang != "ja", PLACE[lang], HTR[lang]
-    # 12/07: the three screens of the card loop, drawn in HTML (the app's own look and words; aria-hidden pictures with an alt line)
-    c = CARD[lang]
-    J = lambda s: jp(s, fur)
-    kata = f'{J(CJ["kata"])}<u></u>'
-    LANG_ATTR = {"en": "en", "zh": "zh-Hans", "zh-TW": "zh-Hant", "ko": "ko", "vi": "vi", "id": "id", "th": "th", "ja": "en"}[lang]
-    scr1 = (f'<div class="scr s-rev">'
-            f'<div class="r-them"><i class="av av-mio"></i><p lang="ja">{J(CJ["ask"])}</p></div>'
-            f'<div class="r-me"><p class="r-said" lang="{LANG_ATTR}">{e(c["mine"])}</p>'
-            f'<div class="r-can"><small>{e(c["say_this"])}</small><p lang="ja"><em>{J(CJ["kata"])}</em>{J(CJ["can"])}</p></div>'
-            f'<div class="r-card"><small>{e(c["card_in"])}</small><p lang="ja">{kata}</p><small lang="{LANG_ATTR}">{e(c["gloss"])}</small><span class="chev"></span></div></div>'
-            f'<div class="r-them"><i class="av av-mio"></i><p lang="ja">{J(CJ["re"])}</p></div>'
-            f'<span class="r-btn">{e(c["btn"])}</span></div>')
-    scr2 = (f'<div class="scr s-prac"><p class="p-top">{e(c["title"])}</p><p class="p-n">1 / 3</p>'
-            f'<div class="p-card"><p class="p-who"><i class="av av-mio"></i>{e(c["mio"])}</p>'
-            f'<small>{e(c["in_lang"])}</small><p class="p-big" lang="{LANG_ATTR}">{e(c["nxt"])}</p>'
-            f'<div class="p-bar"><b></b></div><p class="p-lim">{e(c["limit"])}</p></div>'
-            f'<span class="p-rec"><b></b></span></div>')
-    scr3 = (f'<div class="scr s-talk"><p class="t-used"><span class="ok"></span>{e(c["used"])} <span lang="ja">{kata}</span></p>'
-            f'<div class="t-pic"></div>'
-            f'<div class="t-them"><small>{e(c["kenta"])}</small><p lang="ja">{J(CJ["ask2"])}</p></div>'
-            f'<p class="t-me" lang="ja">{J(CJ["kata"])}{J(CJ["said2"])}</p>'
-            f'<span class="t-mic"></span></div>')
-    plain = lambda x: re.sub(r"\[[^\]]*\]", "", x)
-    desc = [f'{c["mio"]}: {plain(CJ["ask"])} / {c["mine"]} → {plain(CJ["kata"] + CJ["can"])} / {c["card_in"]}: {plain(CJ["kata"])}___ ({c["gloss"]})',
-            f'{c["title"]}: {c["nxt"]} / {c["limit"]}',
-            f'{c["kenta"]}: {plain(CJ["ask2"])} / {plain(CJ["kata"] + CJ["said2"])} / {c["used"]} ✓ {plain(CJ["kata"])}___']
-    loop = "\n".join(f'<li><h3>{e(cap)}</h3><figure class="ph mock" role="img" aria-label="{e(d)}"><div aria-hidden="true">{s}</div></figure></li>'
-                      for cap, s, d in zip(c["cap"], (scr1, scr2, scr3), desc))
+    # 12/07: the video's four beats (LEARN), each a heading and one picture of it; the Japanese keeps its furigana
+    L = LEARN[lang]
+    def J(x: str) -> str:   # <k>型</k> red, <w>単語</w> underlined; ___ is the blank
+        x = jp(x, fur).replace("&lt;k&gt;", '<b class="k">').replace("&lt;/k&gt;", "</b>").replace("&lt;w&gt;", '<b class="w">').replace("&lt;/w&gt;", "</b>")
+        return x.replace("___", '<u><span class="sr">___</span></u>')
+    tl = L["tl"]
+    H = lambda x: "<br>".join(f'<span class="nw">{e(y)}</span>' for y in x.split("|"))
+    b1 = (f'<div class="pan p-stuck"><p class="them"><i class="av av-mio" role="img" aria-label="{e(L["mio"])}"></i><span lang="ja">{J(LJ["ask"])}</span></p>'
+          f'<p class="me stall" lang="ja">{J(LJ["stall"])}</p>'
+          f'<p class="mine" lang="{tl}">{e(L["mine"])}</p>'
+          f'<p class="made" lang="ja">{J(LJ["made"])}</p></div>')
+    b2 = (f'<div class="pan p-split"><p class="lab">{e(L["kata"])}</p><ul class="kk">'
+          + "".join(f'<li><b lang="ja">{J(k)}</b><span lang="{tl}">{e(g)}</span></li>' for k, g in zip(LJ["k"], L["g"][:2]))
+          + f'</ul><p class="lab">{e(L["words"])}</p><ul class="ww">'
+          + "".join(f'<li><b lang="ja">{J(w)}</b><span lang="{tl}">{e(g)}</span></li>' for w, g in zip(LJ["w"], L["g"][2:]))
+          + '</ul></div>')
+    b3 = (f'<div class="pan p-more"><p class="big" lang="ja">{J(LJ["k"][1])}</p><ul>'
+          + "".join(f'<li><span lang="{tl}">{e(m)}</span><b lang="ja">{J(j)}</b></li>' for m, j in zip(L["more"], LJ["more"]))
+          + '</ul></div>')
+    b4 = (f'<div class="pan p-used"><span class="pic"></span>'
+          f'<p class="them"><small>{e(L["kenta"])}</small><span lang="ja">{J(LJ["ask2"])}</span></p>'
+          f'<p class="me" lang="ja">{J(LJ["said2"])}</p>'
+          f'<p class="used"><span class="ok"></span>{e(L["used"])} <span lang="ja">{J(LJ["k"][1])}</span></p></div>')
+    loop = "\n".join(f'<li class="beat"><h2>{H(h)}</h2>{b}</li>' for h, b in zip(L["h"], (b1, b2, b3, b4)))
     TL = {"en": "en", "zh": "zh-Hans", "zh-TW": "zh-Hant", "ko": "ko", "vi": "vi", "id": "id", "th": "th"}.get(lang, "ja")
     TR = lambda k: (f'<span class="tr" lang="{TL}">{html.escape(tr[k])}</span>' if k in tr else "")
     hero = {"tl": TL, "who": t["aya"], "ch": [
@@ -505,8 +523,8 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </div>
 </section>
 
-<section class="loop">
-<div class="loop-in">
+<section class="learn">
+<div class="learn-in">
 <ol>
 {loop}
 </ol>
