@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://aunjapanese.com"
 IOS = "https://apps.apple.com/app/id6831656467"
 PLAY = "https://play.google.com/store/apps/details?id=com.aunjapanese.app"
-V = "20261207a"  # 12/07 NT「LPを更新して。AIっぽさはやめて」: the card loop, the two places, the plain help list
+V = "20261207b"  # 12/07 NT「公開してください」: the scroll scene, the four details, the three-turn hero (LP19)
 
 # 12/03 (LP17) the help while you talk (store listing v4, app/mobile/docs/store/src/listing_v4.py)
 HELP = {
