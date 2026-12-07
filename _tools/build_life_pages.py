@@ -92,6 +92,20 @@ LJ = {"ask": "今日[きょう]は何[なに]してたの？", "stall": "今日[
       "ask2": "昨日[きのう]って、出[で]かける予定[よてい]じゃなかった？", "said2": "<k>結局[けっきょく]</k>、家[いえ]で寝[ね]てた。"}
 
 # the two places, one line each (no heading, no ✓ list: 12/07 NT「AIっぽさはやめて」)
+# 12/07 NT「C＋Bの組み合わせ」: the learning as days in a planner (Mon stuck → Mon cards → Tue practice you can tap → Thu used it)
+WEEK = {
+    "ja": dict(head="月曜に詰まって、|木曜に言えた。", days=[("月", "家で"), ("月", "話したあと"), ("火", "電車で"), ("木", "居酒屋で")]),
+    "en": dict(head="Monday, you got stuck.|Thursday, you said it.", days=[("Mon", "At home"), ("Mon", "After the talk"), ("Tue", "On the train"), ("Thu", "At the izakaya")]),
+    "zh": dict(head="周一卡住了，|周四说出来了。", days=[("周一", "在家"), ("周一", "聊完以后"), ("周二", "在电车上"), ("周四", "在居酒屋")]),
+    "zh-TW": dict(head="週一卡住了，|週四說出來了。", days=[("週一", "在家"), ("週一", "聊完之後"), ("週二", "在電車上"), ("週四", "在居酒屋")]),
+    "ko": dict(head="월요일엔 막혔는데,|목요일엔 말했어요.", days=[("월", "집에서"), ("월", "대화 후"), ("화", "전철에서"), ("목", "이자카야에서")]),
+    "vi": dict(head="Thứ Hai còn bí,|thứ Năm đã nói được.", days=[("T2", "Ở nhà"), ("T2", "Sau khi trò chuyện"), ("T3", "Trên tàu"), ("T5", "Ở quán izakaya")]),
+    "id": dict(head="Senin masih buntu,|Kamis sudah bisa.", days=[("Sen", "Di rumah"), ("Sen", "Setelah ngobrol"), ("Sel", "Di kereta"), ("Kam", "Di izakaya")]),
+    "th": dict(head="วันจันทร์ยังพูดไม่ออก|วันพฤหัสฯ พูดได้แล้ว", days=[("จ.", "ที่บ้าน"), ("จ.", "หลังคุยเสร็จ"), ("อ.", "บนรถไฟ"), ("พฤ.", "ที่ร้านอิซากายะ")]),
+}
+SAID2 = {'ja': 'I ended up sleeping at home.', 'en': 'I ended up sleeping at home.', 'zh': '结果就在家睡觉了。', 'zh-TW': '結果就在家睡覺了。', 'ko': '결국 집에서 잤어.', 'vi': 'Cuối cùng mình ngủ ở nhà.', 'id': 'Akhirnya aku tidur di rumah.', 'th': 'สุดท้ายก็นอนอยู่บ้าน'}
+WEEK_T = ["21:40", "21:52", "08:15", "20:30"]
+CHIP = ["家[いえ]で食[た]べた", "電話[でんわ]しなかった", "歩[ある]いて帰[かえ]った"]
 SCENE = {
     "ja": ("同居人のミオは、きのう話したことを覚えている。", "夜は、近所の居酒屋へ。"),
     "en": ("Mio, your housemate, remembers what you told her yesterday.", "In the evening, stop by the izakaya down the street."),
@@ -425,33 +439,30 @@ def page(lang: str) -> str:
         return x.replace("___", '<u><span class="sr">___</span></u>')
     tl = L["tl"]
     H = lambda x: "<br>".join(f'<span class="nw">{e(y)}</span>' for y in x.split("|"))
-    # 12/07 NT「単調で面白くないです」: not four boxes in a row — one stage that plays the four scenes like the video
-    # (stories-style: it starts when seen, moves on by itself, a tap goes on; with reduced motion nothing moves)
+    # 12/07 NT「C＋Bの組み合わせ」: four days side by side like a planner; on Tuesday the visitor taps the word and the sentence changes
+    W = WEEK[lang]
     av = f'<i class="av" role="img" aria-label="{e(L["mio"])}"></i>'
-    sc1 = (f'<div class="sc sc1"><img class="ph-bg" src="/img/life/home_mio_evening.webp" alt="" loading="lazy">'
-           f'<div class="sc-in"><p class="them a a1">{av}<span lang="ja">{J(LJ["ask"])}</span></p>'
-           f'<p class="me stall a a2" lang="ja">{J(LJ["stall"])}</p>'
-           f'<p class="me mine a a3" lang="{tl}">{e(L["mine"])}</p>'
-           f'<p class="made a a4" lang="ja">{J(LJ["made"])}</p></div></div>')
-    sc2 = (f'<div class="sc sc2"><div class="sc-in"><p class="made sm a a1" lang="ja">{J(LJ["made"])}</p>'
-           f'<p class="lab a a2">{e(L["kata"])}</p><ul class="kk">'
-           + "".join(f'<li class="a a{3+i}"><b lang="ja">{J(k)}</b><span lang="{tl}">{e(g)}</span></li>' for i, (k, g) in enumerate(zip(LJ["k"], L["g"][:2])))
-           + f'</ul><p class="lab a a5">{e(L["words"])}</p><ul class="ww">'
-           + "".join(f'<li class="a a{6+i}"><b lang="ja">{J(w)}</b><span lang="{tl}">{e(g)}</span></li>' for i, (w, g) in enumerate(zip(LJ["w"], L["g"][2:])))
-           + '</ul></div></div>')
-    sc3 = (f'<div class="sc sc3"><div class="sc-in"><p class="big a a1" lang="ja">{J(LJ["k"][1])}</p><ul class="turn">'
-           + "".join(f'<li class="t{i}"><span lang="{tl}">{e(m)}</span><b lang="ja">{J(j)}</b></li>' for i, (m, j) in enumerate(zip(L["more"], LJ["more"])))
-           + '</ul></div></div>')
-    sc4 = (f'<div class="sc sc4"><span class="pic"><img class="ken" src="/img/life/home_kenta.webp" alt="" loading="lazy" decoding="async"></span><div class="sc-in">'
-           f'<p class="them a a1"><small>{e(L["kenta"])}</small><span lang="ja">{J(LJ["ask2"])}</span></p>'
-           f'<p class="me a a2" lang="ja">{J(LJ["said2"])}</p>'
-           f'<p class="used a a3"><span class="ok"></span>{e(L["used"])} <span lang="ja">{J(LJ["k"][1])}</span></p></div></div>')
-    heads = "".join(f'<li><button type="button" data-i="{i}"><span class="n">{i+1}</span><span class="h">{H(h)}</span></button></li>' for i, h in enumerate(L["h"]))
-    bars = "".join('<i><b></b></i>' for _ in range(4))
-    loop = (f'<ol class="heads">{heads}</ol>'
-            f'<div class="stage" id="stage"><div class="bars" aria-hidden="true">{bars}</div>{sc1}{sc2}{sc3}{sc4}'
-            f'<button type="button" class="tap prev" aria-label="{e(NAV[lang][0])}"></button><button type="button" class="tap next" aria-label="{e(NAV[lang][1])}"></button></div>'
-            '<p class="sr" aria-live="polite" id="learn-live"></p>')
+    d1 = (f'<div class="dp dark"><img class="bg" src="/img/life/home_mio_evening.webp" alt="" loading="lazy">'
+          f'<p class="them">{av}<span lang="ja">{J(LJ["ask"])}</span></p>'
+          f'<p class="me stall" lang="ja">{J(LJ["stall"])}</p><p class="me" lang="{tl}">{e(L["mine"])}</p></div>')
+    d2 = (f'<div class="dp mid"><p class="made" lang="ja">{J(LJ["made"])}</p><p class="lab">{e(L["kata"])}</p>'
+          + "".join(f'<p class="mini kc"><b lang="ja">{J(k)}</b><span lang="{tl}">{e(g)}</span></p>' for k, g in zip(LJ["k"], L["g"][:2]))
+          + f'<p class="lab">{e(L["words"])}</p>'
+          + "".join(f'<p class="mini"><b lang="ja">{J(w)}</b><span lang="{tl}">{e(g)}</span></p>' for w, g in zip(LJ["w"], L["g"][2:]))
+          + '</div>')
+    d3 = (f'<div class="dp mid prac"><p class="big" lang="ja">{J(LJ["k"][1])}</p><div class="slot" aria-live="polite">'
+          + "".join(f'<p class="out{" on" if i == 0 else ""}" data-i="{i}"><b lang="ja">{J(j)}</b><span lang="{tl}">{e(m)}</span></p>' for i, (j, m) in enumerate(zip(LJ["more"], L["more"])))
+          + '</div><div class="chips">'
+          + "".join(f'<button type="button" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}" lang="ja">{J(c)}</button>' for i, c in enumerate(CHIP))
+          + '</div></div>')
+    d4 = (f'<div class="dp dark bar"><img class="ken" src="/img/life/home_kenta.webp" alt="" loading="lazy" decoding="async">'
+          f'<p class="them"><span lang="ja"><small>{e(L["kenta"])}</small>{J(LJ["ask2"])}</span></p>'
+          f'<p class="me"><span lang="ja">{J(LJ["said2"])}</span><small lang="{tl}">{e(SAID2[lang])}</small></p>'
+          f'<p class="used"><span class="ok"></span>{e(L["used"])} <span lang="ja">{J(LJ["k"][1])}</span></p></div>')
+    days = "".join(f'<li class="day"><p class="dh"><b>{e(dn)}</b><span>{e(pl)}</span><time>{WEEK_T[i]}</time></p>{ph}<p class="cap">{H(L["h"][i])}</p></li>'
+                   for i, ((dn, pl), ph) in enumerate(zip(W["days"], [d1, d2, d3, d4])))
+    loop = (f'<h2 class="lh">{H(W["head"])}</h2><ol class="week" id="week">{days}</ol><div class="wk-nav">'
+            f'<button type="button" class="wk-prev" aria-label="{e(NAV[lang][0])}"></button><button type="button" class="wk-next" aria-label="{e(NAV[lang][1])}"></button></div>')
     TL = {"en": "en", "zh": "zh-Hans", "zh-TW": "zh-Hant", "ko": "ko", "vi": "vi", "id": "id", "th": "th"}.get(lang, "ja")
     TR = lambda k: (f'<span class="tr" lang="{TL}">{html.escape(tr[k])}</span>' if k in tr else "")
     hero = {"tl": TL, "who": t["aya"], "ch": [
@@ -579,28 +590,23 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <footer id="site-foot" class="s-foot"></footer>
 
 <script>
-// 学び方の舞台：4つの場面を順に。見えたら始まり、ひとりでに進む。押すと進む・戻る。動きを減らす設定なら止めたまま
+// 学び方：日が見えたら順に出る。火曜はカードを押すと文が変わる（触られるまで1回だけ自分で回る）。狭い画面は横にめくる
 (function(){{
-var sec=document.getElementById("learn"),st=document.getElementById("stage");if(!sec||!st)return;
-var sc=st.querySelectorAll(".sc"),hb=sec.querySelectorAll(".heads button"),bars=st.querySelectorAll(".bars i"),live=document.getElementById("learn-live");
-var still=matchMedia("(prefers-reduced-motion: reduce)").matches,T=[7000,7000,7600,6400],cur=0,tm=0,auto=!still,vis=0,hold=0;
-sec.classList.add("js");if(still)sec.classList.add("still");
-function paint(i,run){{cur=(i+4)%4;
- sc.forEach(function(x,k){{x.classList.toggle("on",k===cur)}});
- hb.forEach(function(x,k){{x.classList.toggle("on",k===cur);x.setAttribute("aria-current",k===cur?"step":"false")}});
- bars.forEach(function(x,k){{x.className="";void x.offsetWidth;x.className=k<cur||(k===cur&&!run)?"done":(k===cur?"run":"");x.style.setProperty("--d",T[k]+"ms")}});
- var n=sc[cur];n.classList.remove("go");void n.offsetWidth;n.classList.add("go")}}
-function play(){{clearTimeout(tm);if(!auto||!vis||hold||document.hidden){{bars[cur].className=bars[cur].className==="run"?"":bars[cur].className;return}}
- paint(cur,1);tm=setTimeout(function(){{if(cur<3){{cur++;play()}}else{{auto=0;bars[3].className="done"}}}},T[cur])}}
-function go(i){{auto=0;clearTimeout(tm);paint(i,0);live.textContent=[].map.call(hb[cur].querySelectorAll(".nw"),function(x){{return x.textContent}}).join(" ");if(window.gtag)gtag("event","learn_step",{{step:cur+1}})}}
-hb.forEach(function(b,k){{b.addEventListener("click",function(){{go(k)}})}});
-st.querySelector(".next").addEventListener("click",function(){{go(cur<3?cur+1:0)}});
-st.querySelector(".prev").addEventListener("click",function(){{go(cur>0?cur-1:0)}});
-sec.addEventListener("focusin",function(){{hold=1;clearTimeout(tm)}});
-sec.addEventListener("focusout",function(){{hold=0;play()}});
-document.addEventListener("visibilitychange",play);
-paint(0,0);bars[0].className="";
-if("IntersectionObserver" in window&&!still){{new IntersectionObserver(function(es){{es.forEach(function(x){{vis=x.isIntersecting;play()}})}},{{threshold:.45}}).observe(st)}}
+var wk=document.getElementById("week");if(!wk)return;var sec=document.getElementById("learn");sec.classList.add("js");
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches,touched=0,tm=0;
+var pr=wk.querySelector(".prac"),outs=wk.querySelectorAll(".out"),chips=wk.querySelectorAll(".chips button");
+function pick(i){{outs.forEach(function(o,k){{o.classList.toggle("on",k===i)}});chips.forEach(function(c,k){{c.setAttribute("aria-pressed",k===i?"true":"false")}})}}
+function stop(){{touched=1;clearTimeout(tm)}}
+["focusin","pointerdown"].forEach(function(t){{pr.addEventListener(t,stop)}});
+chips.forEach(function(c,k){{c.addEventListener("click",function(){{touched=1;clearTimeout(tm);pick(k);if(window.gtag)gtag("event","learn_try",{{i:k}})}})}});
+function spin(i){{if(touched||still)return;pick(i);if(i<chips.length-1)tm=setTimeout(function(){{spin(i+1)}},1700)}}
+if("IntersectionObserver" in window){{
+ var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{wk.classList.add("in");io.disconnect()}}}})}},{{threshold:.2}});io.observe(wk);
+ var io2=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.intersectionRatio>=.6){{if(!tm&&!touched)tm=setTimeout(function(){{spin(1)}},1400)}}else if(tm){{stop()}}}})}},{{threshold:[0,.6]}});io2.observe(pr);
+}}else wk.classList.add("in");
+function step(d){{var w=wk.querySelector(".day").offsetWidth+12;wk.scrollBy({{left:d*w,behavior:still?"auto":"smooth"}})}}
+sec.querySelector(".wk-prev").addEventListener("click",function(){{step(-1)}});
+sec.querySelector(".wk-next").addEventListener("click",function(){{step(1)}});
 }})();
 </script>
 <script>
