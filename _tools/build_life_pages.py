@@ -118,6 +118,11 @@ SAID2 = {'ja': 'I ended up sleeping at home.', 'en': 'I ended up sleeping at hom
 WEEK_T = ["21:40", "21:52", "08:15", "20:30"]
 CHIP = ["家[いえ]で食[た]べた", "電話[でんわ]しなかった", "歩[ある]いて帰[かえ]った"]
 # 12/07 NT「結局何をしてるか…初見で分かるか」: the four stages named on the scene, a few words each
+# 12/07 NT「上のやつがちょっと説明的すぎる」「カードになるは分かりづらい」: the stages as pictures only (stuck … / card / mic / talk)
+RAIL_ICON = ['<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
+             '<rect x="3" y="8" width="14" height="12" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/><path d="M6.5 12.5h7M6.5 15.5h4.5"/>',
+             '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+             '<path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3 2.5V14H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="m8 9.5 1.8 1.8L13 8"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L16 18h-4"/>']
 RAIL = {"ja": ["詰まる", "カードになる", "練習", "次の会話で"], "en": ["Stuck", "Cards", "Practice", "Next talk"],
         "zh": ["卡住", "变成卡片", "练习", "下次对话"], "zh-TW": ["卡住", "變成卡片", "練習", "下次對話"],
         "ko": ["막힘", "카드로", "연습", "다음 대화"], "vi": ["Bí", "Thành thẻ", "Luyện", "Lần sau"],
@@ -360,7 +365,7 @@ T = {
 # The hero: Aya at the izakaya asks where you are from; three answers, each gets its own reply (decisions 12/02).
 # Japanese lines are written 漢字[かな]: on the learners' pages the kana become furigana; on /ja/ they are dropped.
 PLACE = {
-    "en": {"from": "アメリカから[]来[き]ました。", "um": "えっと…アメリカです。", "re0": "へえ、アメリカ！ どこの町[まち]？", "re1": "アメリカなんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…オーストラリア？"},
+    "en": {"from": "アメリカから[]来[き]ました。", "um": "えっと…アメリカです。", "re0": "へえ、アメリカ！ ニューヨーク、行[い]ってみたいな。", "re1": "アメリカなんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…オーストラリア？"},
     "zh": {"from": "上海[シャンハイ]から来[き]ました。", "um": "えっと…上海[シャンハイ]です。", "re0": "へえ、上海[シャンハイ]！ 去年[きょねん]、旅行[りょこう]で行[い]ったよ。", "re1": "上海[シャンハイ]なんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…韓国[かんこく]？"},
     "zh-TW": {"from": "台湾[たいわん]から来[き]ました。", "um": "えっと…台湾[たいわん]です。", "re0": "へえ、台湾[たいわん]！ 去年[きょねん]、台北[タイペイ]に行[い]ったよ。", "re1": "台湾[たいわん]なんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…韓国[かんこく]？"},
     "ko": {"from": "韓国[かんこく]から来[き]ました。", "um": "えっと…韓国[かんこく]です。", "re0": "へえ、韓国[かんこく]！ 去年[きょねん]、ソウルに行[い]ったよ。", "re1": "韓国[かんこく]なんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…台湾[たいわん]？"},
@@ -369,9 +374,40 @@ PLACE = {
     "th": {"from": "タイから[]来[き]ました。", "um": "えっと…タイです。", "re0": "へえ、タイ！ 去年[きょねん]、バンコクに行[い]ったよ。", "re1": "タイなんだ！ ゆっくりでいいよ。", "re2": "えー、どこだろう…ベトナム？"},
 }
 PLACE["ja"] = PLACE["zh-TW"]
+# 12/07 NT「タップしたらもうちょい会話できれば」: two more turns after where-from (what you do, why Japanese); the guess gets a quick "no, ..."
+HJ2 = {"no": "ううん、{c}！", "oh": "あ、そっちか！", "q2": "普段[ふだん]は、何[なに]してるの？",
+       "c2": ["学生[がくせい]です。", "会社[かいしゃ]で働[はたら]いてます。", "えっと…いろいろ。"],
+       "r2": ["学生[がくせい]なんだ！ いいなあ。", "お仕事[しごと]、おつかれさま！", "いろいろかあ。気[き]になる！"],
+       "q3": "日本語[にほんご]は、なんで勉強[べんきょう]してるの？",
+       "c3": ["アニメが好[す]きで。", "日本[にほん]に住[す]みたくて。", "旅行[りょこう]で使[つか]いたくて。"],
+       "r3": ["わかる！ 私[わたし]もアニメ好[す]き。", "いいね！ 東京[とうきょう]、楽[たの]しいよ。", "じゃあ、またここで飲[の]もう！"]}
+HTR2 = {
+ "en": {"no": "No, the US!", "oh": "Oh, got it!", "q2": "What do you usually do?", "c2": ["I’m a student.", "I work at a company.", "Um… all sorts of things."],
+        "r2": ["A student! Lucky you.", "Work, huh? Good job today!", "All sorts? Now I’m curious!"], "q3": "Why are you learning Japanese?",
+        "c3": ["I love anime.", "I want to live in Japan.", "I want to use it when I travel."], "r3": ["Same! I love anime too.", "Nice! Tokyo’s fun.", "Then let’s drink here again!"]},
+ "zh": {"no": "不是，是上海！", "oh": "啊，原来是那里！", "q2": "你平时做什么？", "c2": ["我是学生。", "我在公司上班。", "嗯……各种各样。"],
+        "r2": ["是学生啊！真好。", "上班辛苦啦！", "各种各样啊。好好奇！"], "q3": "你为什么学日语？",
+        "c3": ["因为喜欢动漫。", "因为想住在日本。", "想在旅行时用。"], "r3": ["懂！我也喜欢动漫。", "不错！东京很好玩哦。", "那下次再来这里喝吧！"]},
+ "zh-TW": {"no": "不是，是台灣！", "oh": "啊，原來是那裡！", "q2": "你平常做什麼？", "c2": ["我是學生。", "我在公司上班。", "嗯……各式各樣。"],
+        "r2": ["是學生喔！真好。", "上班辛苦了！", "各式各樣喔。好好奇！"], "q3": "你為什麼學日文？",
+        "c3": ["因為喜歡動畫。", "因為想住在日本。", "想在旅行時用。"], "r3": ["懂！我也喜歡動畫。", "不錯！東京很好玩喔。", "那下次再來這裡喝吧！"]},
+ "ko": {"no": "아니, 한국!", "oh": "아, 그렇구나!", "q2": "평소에 뭐 해?", "c2": ["학생이에요.", "회사에서 일해요.", "음… 이것저것요."],
+        "r2": ["학생이구나! 좋겠다.", "일하느라 수고했어!", "이것저것이라니, 궁금하다!"], "q3": "일본어는 왜 공부해?",
+        "c3": ["애니를 좋아해서요.", "일본에 살고 싶어서요.", "여행 가서 쓰고 싶어서요."], "r3": ["알지! 나도 애니 좋아해.", "좋네! 도쿄 재밌어.", "그럼 또 여기서 한잔하자!"]},
+ "vi": {"no": "Không, Việt Nam!", "oh": "À, ra vậy!", "q2": "Bình thường cậu làm gì?", "c2": ["Mình là sinh viên.", "Mình làm ở công ty.", "Ừm… đủ thứ."],
+        "r2": ["Sinh viên à! Thích thế.", "Đi làm vất vả rồi!", "Đủ thứ à? Tò mò ghê!"], "q3": "Sao cậu học tiếng Nhật?",
+        "c3": ["Vì mình thích anime.", "Vì muốn sống ở Nhật.", "Muốn dùng khi đi du lịch."], "r3": ["Hiểu mà! Mình cũng thích anime.", "Hay đó! Tokyo vui lắm.", "Vậy lần sau lại uống ở đây nhé!"]},
+ "id": {"no": "Bukan, Indonesia!", "oh": "Oh, ternyata!", "q2": "Sehari-hari kamu ngapain?", "c2": ["Aku mahasiswa.", "Aku kerja kantoran.", "Hmm… macam-macam."],
+        "r2": ["Mahasiswa! Enaknya.", "Kerja, ya? Semangat!", "Macam-macam? Jadi penasaran!"], "q3": "Kenapa belajar bahasa Jepang?",
+        "c3": ["Karena suka anime.", "Karena ingin tinggal di Jepang.", "Ingin pakai saat liburan."], "r3": ["Sama! Aku juga suka anime.", "Asyik! Tokyo seru, lho.", "Kalau begitu, kita minum di sini lagi, ya!"]},
+ "th": {"no": "ไม่ใช่ ไทย!", "oh": "อ๋อ อย่างนี้นี่เอง!", "q2": "ปกติทำอะไรอยู่?", "c2": ["เป็นนักศึกษา", "ทำงานบริษัท", "เอ่อ… หลายอย่าง"],
+        "r2": ["นักศึกษาเหรอ! ดีจัง", "ทำงานเหนื่อยแย่เลย!", "หลายอย่างเหรอ อยากรู้จัง!"], "q3": "ทำไมถึงเรียนภาษาญี่ปุ่น?",
+        "c3": ["เพราะชอบอนิเมะ", "เพราะอยากอยู่ญี่ปุ่น", "อยากใช้ตอนไปเที่ยว"], "r3": ["เข้าใจเลย! ฉันก็ชอบอนิเมะ", "ดีจัง! โตเกียวสนุกนะ", "งั้นไว้มาดื่มที่นี่อีกนะ!"]},
+}
+
 ASK, GUESS = "どこから来[き]たの？", "当[あ]ててみて！"
 HTR = {
-    "en": {"ask": "Where are you from?", "from": "I'm from the US.", "um": "Um... the US.", "guess": "Guess!", "re0": "Oh, the US! Which city?", "re1": "The US! Take your time.", "re2": "Hmm, where... Australia?"},
+    "en": {"ask": "Where are you from?", "from": "I'm from the US.", "um": "Um... the US.", "guess": "Guess!", "re0": "Oh, the US! I’d love to go to New York.", "re1": "The US! Take your time.", "re2": "Hmm, where... Australia?"},
     "zh": {"ask": "你从哪里来？", "from": "我从上海来。", "um": "嗯……上海。", "guess": "你猜！", "re0": "哇，上海！我去年去那里旅游过。", "re1": "上海啊！慢慢说就好。", "re2": "嗯，哪里呢……韩国？"},
     "zh-TW": {"ask": "你從哪裡來？", "from": "我從台灣來。", "um": "嗯……台灣。", "guess": "你猜！", "re0": "哇，台灣！我去年去過台北。", "re1": "台灣啊！慢慢說就好。", "re2": "嗯，哪裡呢……韓國？"},
     "ko": {"ask": "어디서 왔어?", "from": "한국에서 왔어요.", "um": "음… 한국이요.", "guess": "맞혀 봐!", "re0": "와, 한국! 작년에 서울 갔었어.", "re1": "한국이구나! 천천히 해도 돼.", "re2": "음, 어디지… 대만?"},
@@ -500,7 +536,7 @@ def page(lang: str) -> str:
           f'<div class="xscene" id="scene" data-step="0" aria-hidden="true">'
           f'<img class="bg xhome" src="/img/life/home_mio_evening.webp" alt="" data-r="0,4">'
           f'<div class="xhook" data-r="0,0"><p class="xh1">{H(HOOK[lang][0])}</p><p class="xh2">{e(HOOK[lang][1])}</p></div>'
-          f'<ol class="xrail">' + "".join(f'<li><i>{n + 1}</i><span>{e(x)}</span></li>' for n, x in enumerate(RAIL[lang])) + '</ol>'
+          f'<ol class="xrail">' + "".join(f'<li><i><svg viewBox="0 0 24 24">{g}</svg></i></li>' for g in RAIL_ICON) + '</ol>'
           f'<span class="bg xbar" {R(7, 8)}></span>'
           f'<p class="xgiant" lang="ja" {R(4, 8)}>結局</p>'
           f'<img class="xken" src="/img/life/home_kenta.webp" alt="" loading="lazy" decoding="async" {R(7, 8)}>'
@@ -566,6 +602,12 @@ def page(lang: str) -> str:
         {"say": jp(P["from"], fur), "re": jp(P["re0"], fur), "ts": tr.get("from", ""), "tr": tr.get("re0", "")},
         {"say": jp(P["um"], fur), "re": jp(P["re1"], fur), "ts": tr.get("um", ""), "tr": tr.get("re1", "")},
         {"say": jp(GUESS, fur), "re": jp(P["re2"], fur), "ts": tr.get("guess", ""), "tr": tr.get("re2", "")}]}
+    t2 = HTR2.get(lang, {})
+    cname = P["um"].replace("えっと…", "").replace("です。", "")
+    hero["no"] = {"say": jp(HJ2["no"].format(c=cname), fur), "ts": t2.get("no", ""), "re": jp(HJ2["oh"], fur), "tr": t2.get("oh", "")}
+    hero["turns"] = [{"q": jp(HJ2["q" + n], fur), "qt": t2.get("q" + n, ""),
+                      "ch": [{"say": jp(c, fur), "ts": (t2.get("c" + n) or ["", "", ""])[i], "re": jp(r, fur), "tr": (t2.get("r" + n) or ["", "", ""])[i]}
+                             for i, (c, r) in enumerate(zip(HJ2["c" + n], HJ2["r" + n]))]} for n in ("2", "3")]
     ICONS = ['<path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>',
              '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v3"/>',
              '<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>']
@@ -639,10 +681,10 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 {badges("hero")}
 </div>
 <div class="tryit" id="tryit">
-<figure class="scene"><img src="/img/life/bg_izakaya.jpg" alt="" class="bg" width="1000" height="1778"><img src="/img/life/bar_aya.webp" alt="{e(t["shotAlt"]["izakaya"])}" class="who" width="491" height="900"><figcaption><small>{e(t["aya"])}<i>AI</i></small><span lang="ja">{jp(ASK, fur)}</span>{TR("ask")}</figcaption></figure>
+<figure class="scene"><img src="/img/life/bg_izakaya.jpg" alt="" class="bg" width="1000" height="1778"><img src="/img/life/bar_aya.webp" alt="{e(t["shotAlt"]["izakaya"])}" class="who" width="491" height="900"><figcaption><small>{e(t["aya"])}</small><span lang="ja">{jp(ASK, fur)}</span>{TR("ask")}</figcaption></figure>
 <p class="hint" id="hint">{e(t["hint"])}</p>
-<div class="area" id="area" tabindex="-1"></div><p class="sr" id="sr" aria-live="polite"></p>
-<div class="after" id="after" hidden><p class="ah">{e(t["afterA"])}<em>{e(t["afterB"])}</em></p>{badges("tried")}<button type="button" class="redo" id="redo">{e(t["redo"])}</button></div>
+<div class="area" id="area" tabindex="-1"></div><p class="sr" id="sr" lang="ja" aria-live="polite"></p>
+<div class="after" id="after" hidden><p class="ah">{e(t["afterA"])}<em>{e(t["afterB"])}</em></p>{badges("tried")}</div>
 </div>
 </div>
 </section>
@@ -702,14 +744,17 @@ function wait(ms){{return new Promise(function(ok){{tm.push(setTimeout(ok,still?
 function esc(x){{return x.replace(/[&<>"]/g,function(c){{return{{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]}})}}
 function tr(x){{return x?'<span class="tr" lang="'+H.tl+'">'+esc(x)+'</span>':""}}
 function el(c,h){{var d=document.createElement("div");d.className=c;d.innerHTML=h;area.appendChild(d);return d}}
+function choices(list,fn){{var w=document.createElement("div");w.className="chs";list.forEach(function(c,i){{var b=document.createElement("button");b.type="button";b.className="ch";b.lang="ja";b.innerHTML=c.say+tr(c.ts);b.addEventListener("click",function(e){{w.remove();fn(i,e.detail===0)}});w.appendChild(b)}});area.appendChild(w);return w}}
+function say(c,id){{el("m me",'<p lang="ja">'+c.say+tr(c.ts)+'</p>');var d=el("m",'<b aria-hidden="true"></b><p>・・・</p>');
+ return wait(700).then(function(){{if(id!==run)return;var p=d.querySelector("p");p.lang="ja";p.innerHTML=c.re+tr(c.tr);var x=p.cloneNode(true);x.querySelectorAll("rt,.tr").forEach(function(n){{n.remove()}});sr.textContent=H.who+": "+x.textContent;return wait(650)}})}}
+function ask(q,qt){{var d=el("m",'<b aria-hidden="true"></b><p>・・・</p>');return wait(600).then(function(){{var p=d.querySelector("p");p.lang="ja";p.innerHTML=q+tr(qt);var x=p.cloneNode(true);x.querySelectorAll("rt,.tr").forEach(function(n){{n.remove()}});sr.textContent=H.who+": "+x.textContent}})}}
+function turn(k,id,kb){{if(id!==run)return;if(k>=H.turns.length){{after.hidden=false;return}}var T=H.turns[k];
+ ask(T.q,T.qt).then(function(){{if(id!==run)return;var w=choices(T.ch,function(i,kb2){{kb=kb2;if(kb)area.focus({{preventScroll:true}});if(window.gtag)gtag("event","hero_play",{{page:"life",turn:k+2,choice:i}});say(T.ch[i],id).then(function(){{turn(k+1,id,kb)}})}});if(kb){{var b=w.querySelector("button");if(b)b.focus({{preventScroll:true}})}}}})}}
 function start(){{run++;tm.forEach(clearTimeout);tm=[];area.innerHTML="";sr.textContent="";hint.hidden=false;after.hidden=true;
- H.ch.forEach(function(c,i){{var b=document.createElement("button");b.type="button";b.className="ch";b.lang="ja";b.innerHTML=c.say+tr(c.ts);b.addEventListener("click",function(e){{pick(i,e.detail===0)}});area.appendChild(b)}})}}
+ choices(H.ch,function(i,kb){{pick(i,kb)}})}}
 function pick(i,kb){{var id=run,c=H.ch[i];if(window.gtag)gtag("event","hero_play",{{page:"life",choice:i}});
- area.innerHTML="";hint.hidden=true;if(kb)area.focus({{preventScroll:true}});el("m me",'<p lang="ja">'+c.say+tr(c.ts)+'</p>');
- var d=el("m",'<b aria-hidden="true"></b><p>・・・</p>');
- wait(700).then(function(){{if(id!==run)return;var p=d.querySelector("p");p.lang="ja";p.innerHTML=c.re+tr(c.tr);var x=p.cloneNode(true);x.querySelectorAll("rt,.tr").forEach(function(n){{n.remove()}});sr.textContent=H.who+": "+x.textContent;return wait(450)}})
-  .then(function(){{if(id!==run)return;after.hidden=false}})}}
-document.getElementById("redo").addEventListener("click",function(){{start();var b=area.querySelector("button");if(b)b.focus({{preventScroll:true}})}});
+ hint.hidden=true;if(kb)area.focus({{preventScroll:true}});
+ say(c,id).then(function(){{if(id!==run)return;if(i===2){{var w=choices([H.no],function(j,kb2){{kb=kb2;if(kb)area.focus({{preventScroll:true}});say(H.no,id).then(function(){{turn(0,id,kb)}})}});if(kb)w.querySelector("button").focus({{preventScroll:true}})}}else turn(0,id,kb)}})}}
 start();
 }})();
 </script>
