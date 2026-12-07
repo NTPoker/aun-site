@@ -48,47 +48,47 @@ LEARN = {
                kata="型", words="単語", used="使えた", mio="ミオ", kenta="ケンタ", tl="en",
                mine="I was going to go to the gym, but I ended up going straight home.",
                g=["was going to ___", "ended up ___ing", "go to the gym", "go straight home"],
-               more=["I ended up eating at home.", "I ended up not calling."]),
+               more=["I ended up eating at home.", "I ended up not calling.", "I ended up walking home."]),
     "en": dict(h=["Stuck speaking Japanese?|Use your own language.", "That sentence becomes|pattern and word cards.", "Try the same pattern|in new sentences.", "Next time you talk,|say things you never practiced."],
                kata="Patterns", words="Words", used="Used it", mio="Mio", kenta="Kenta", tl="en",
                mine="I was going to go to the gym, but I ended up going straight home.",
                g=["was going to ___", "ended up ___ing", "go to the gym", "go straight home"],
-               more=["I ended up eating at home.", "I ended up not calling."]),
+               more=["I ended up eating at home.", "I ended up not calling.", "I ended up walking home."]),
     "zh": dict(h=["日语说不出来，|就用母语说。", "那句话变成|句型卡和单词卡。", "用同一个句型，|说说别的句子。", "没练过的句子，|下次对话也能说。"],
                kata="句型", words="单词", used="用上了", mio="Mio", kenta="Kenta", tl="zh-Hans",
                mine="我本来想去健身房，结果直接回家了。",
                g=["本来打算___", "结果___", "去健身房", "直接回家"],
-               more=["结果我在家吃了饭。", "结果我没打电话。"]),
+               more=["结果我在家吃了饭。", "结果我没打电话。", "结果我走回家了。"]),
     "zh-TW": dict(h=["日文說不出來，|就用母語說。", "那句話變成|句型卡和單字卡。", "用同一個句型，|說說別的句子。", "沒練過的句子，|下次對話也能說。"],
                kata="句型", words="單字", used="用上了", mio="Mio", kenta="Kenta", tl="zh-Hant",
                mine="我本來要去健身房，結果直接回家了。",
                g=["本來打算___", "結果___", "去健身房", "直接回家"],
-               more=["結果我在家吃了飯。", "結果我沒打電話。"]),
+               more=["結果我在家吃了飯。", "結果我沒打電話。", "結果我走路回家了。"]),
     "ko": dict(h=["일본어로 말하다 막히면|모국어로 말해요.", "그 문장이|패턴 카드와 단어 카드로.", "같은 패턴으로|다른 문장도 말해 봐요.", "연습하지 않은 문장도|다음 대화에서 말할 수 있어요."],
                kata="패턴", words="단어", used="썼어요", mio="미오", kenta="켄타", tl="ko",
                mine="헬스장 가려고 했는데, 결국 바로 집에 갔어.",
                g=["___(으)려고 했다", "결국 ___", "헬스장에 가다", "바로 집에 가다"],
-               more=["결국 집에서 먹었어.", "결국 전화 안 했어."]),
+               more=["결국 집에서 먹었어.", "결국 전화 안 했어.", "결국 걸어서 집에 갔어."]),
     "vi": dict(h=["Bí khi nói tiếng Nhật?|Cứ nói bằng tiếng mẹ đẻ.", "Câu đó thành|thẻ mẫu câu và thẻ từ vựng.", "Dùng cùng mẫu câu|để nói câu khác.", "Lần sau trò chuyện,|nói được cả câu chưa từng luyện."],
                kata="Mẫu câu", words="Từ vựng", used="Đã dùng", mio="Mio", kenta="Kenta", tl="vi",
                mine="Mình định đi tập gym, mà cuối cùng lại về thẳng nhà.",
                g=["định ___", "cuối cùng ___", "đi tập gym", "về thẳng nhà"],
-               more=["Cuối cùng mình ăn ở nhà.", "Cuối cùng mình không gọi."]),
+               more=["Cuối cùng mình ăn ở nhà.", "Cuối cùng mình không gọi.", "Cuối cùng mình đi bộ về nhà."]),
     "id": dict(h=["Sulit bicara bahasa Jepang?|Pakai bahasamu sendiri.", "Kalimat itu jadi|kartu pola dan kartu kata.", "Coba pola yang sama|di kalimat lain.", "Kalimat yang belum dilatih|bisa dipakai saat ngobrol lagi."],
                kata="Pola", words="Kata", used="Sudah dipakai", mio="Mio", kenta="Kenta", tl="id",
                mine="Tadinya mau ke gym, tapi akhirnya langsung pulang.",
                g=["tadinya mau ___", "akhirnya ___", "pergi ke gym", "langsung pulang"],
-               more=["Akhirnya aku makan di rumah.", "Akhirnya aku nggak jadi nelpon."]),
+               more=["Akhirnya aku makan di rumah.", "Akhirnya aku nggak jadi nelpon.", "Akhirnya aku jalan kaki pulang."]),
     "th": dict(h=["พูดญี่ปุ่นไม่ออก|ใช้ภาษาตัวเองได้", "ประโยคนั้นกลายเป็น|การ์ดรูปประโยคและคำศัพท์", "ใช้รูปประโยคเดิม|พูดประโยคอื่น", "ประโยคที่ไม่เคยฝึก|ก็พูดได้ในบทสนทนาครั้งต่อไป"],
                kata="รูปประโยค", words="คำศัพท์", used="ใช้ได้แล้ว", mio="มิโอะ", kenta="เคนตะ", tl="th",
                mine="ตอนแรกตั้งใจจะไปยิม แต่สุดท้ายก็ตรงกลับบ้านเลย",
                g=["ตอนแรกตั้งใจจะ ___", "สุดท้ายก็ ___", "ไปยิม", "ตรงกลับบ้าน"],
-               more=["สุดท้ายก็กินข้าวที่บ้าน", "สุดท้ายก็ไม่ได้โทร"]),
+               more=["สุดท้ายก็กินข้าวที่บ้าน", "สุดท้ายก็ไม่ได้โทร", "สุดท้ายก็เดินกลับบ้าน"]),
 }
 LJ = {"ask": "今日[きょう]は何[なに]してたの？", "stall": "今日[きょう]は……",
       "made": "<w>ジムに行[い]く</w><k>つもりだった</k>けど、<k>結局[けっきょく]</k><w>まっすぐ帰[かえ]った</w>。",
       "k": ["___つもりだった", "結局[けっきょく]___"], "w": ["ジムに行[い]く", "まっすぐ帰[かえ]る"],
-      "more": ["<k>結局[けっきょく]</k>、家[いえ]で食[た]べた。", "<k>結局[けっきょく]</k>、電話[でんわ]しなかった。"],
+      "more": ["<k>結局[けっきょく]</k>、家[いえ]で食[た]べた。", "<k>結局[けっきょく]</k>、電話[でんわ]しなかった。", "<k>結局[けっきょく]</k>、歩[ある]いて帰[かえ]った。"],
       "ask2": "昨日[きのう]って、出[で]かける予定[よてい]じゃなかった？", "said2": "<k>結局[けっきょく]</k>、家[いえ]で寝[ね]てた。"}
 
 # the two places, one line each (no heading, no ✓ list: 12/07 NT「AIっぽさはやめて」)
@@ -394,6 +394,10 @@ for _l, _x in EXTRA.items():
     T[_l]["faq"] = [_f[0], _f[1], _x["acc"], (_f[2][0], _x["priv"])]
 
 
+NAV = {"en": ("Previous", "Next"), "ja": ("前へ", "次へ"), "zh": ("上一个", "下一个"), "zh-TW": ("上一個", "下一個"),
+       "ko": ("이전", "다음"), "vi": ("Trước", "Tiếp"), "id": ("Sebelumnya", "Berikutnya"), "th": ("ก่อนหน้า", "ถัดไป")}
+
+
 def page(lang: str) -> str:
     t = T[lang]
     path, hreflang, locale, suf, hl, test = PAGES[lang]
@@ -421,23 +425,33 @@ def page(lang: str) -> str:
         return x.replace("___", '<u><span class="sr">___</span></u>')
     tl = L["tl"]
     H = lambda x: "<br>".join(f'<span class="nw">{e(y)}</span>' for y in x.split("|"))
-    b1 = (f'<div class="pan p-stuck"><p class="them"><i class="av av-mio" role="img" aria-label="{e(L["mio"])}"></i><span lang="ja">{J(LJ["ask"])}</span></p>'
-          f'<p class="me stall" lang="ja">{J(LJ["stall"])}</p>'
-          f'<p class="mine" lang="{tl}">{e(L["mine"])}</p>'
-          f'<p class="made" lang="ja">{J(LJ["made"])}</p></div>')
-    b2 = (f'<div class="pan p-split"><p class="lab">{e(L["kata"])}</p><ul class="kk">'
-          + "".join(f'<li><b lang="ja">{J(k)}</b><span lang="{tl}">{e(g)}</span></li>' for k, g in zip(LJ["k"], L["g"][:2]))
-          + f'</ul><p class="lab">{e(L["words"])}</p><ul class="ww">'
-          + "".join(f'<li><b lang="ja">{J(w)}</b><span lang="{tl}">{e(g)}</span></li>' for w, g in zip(LJ["w"], L["g"][2:]))
-          + '</ul></div>')
-    b3 = (f'<div class="pan p-more"><p class="big" lang="ja">{J(LJ["k"][1])}</p><ul>'
-          + "".join(f'<li><span lang="{tl}">{e(m)}</span><b lang="ja">{J(j)}</b></li>' for m, j in zip(L["more"], LJ["more"]))
-          + '</ul></div>')
-    b4 = (f'<div class="pan p-used"><span class="pic"></span>'
-          f'<p class="them"><small>{e(L["kenta"])}</small><span lang="ja">{J(LJ["ask2"])}</span></p>'
-          f'<p class="me" lang="ja">{J(LJ["said2"])}</p>'
-          f'<p class="used"><span class="ok"></span>{e(L["used"])} <span lang="ja">{J(LJ["k"][1])}</span></p></div>')
-    loop = "\n".join(f'<li class="beat"><h2>{H(h)}</h2>{b}</li>' for h, b in zip(L["h"], (b1, b2, b3, b4)))
+    # 12/07 NT「単調で面白くないです」: not four boxes in a row — one stage that plays the four scenes like the video
+    # (stories-style: it starts when seen, moves on by itself, a tap goes on; with reduced motion nothing moves)
+    av = f'<i class="av" role="img" aria-label="{e(L["mio"])}"></i>'
+    sc1 = (f'<div class="sc sc1"><img class="ph-bg" src="/img/life/home_mio_evening.webp" alt="" loading="lazy">'
+           f'<div class="sc-in"><p class="them a a1">{av}<span lang="ja">{J(LJ["ask"])}</span></p>'
+           f'<p class="me stall a a2" lang="ja">{J(LJ["stall"])}</p>'
+           f'<p class="me mine a a3" lang="{tl}">{e(L["mine"])}</p>'
+           f'<p class="made a a4" lang="ja">{J(LJ["made"])}</p></div></div>')
+    sc2 = (f'<div class="sc sc2"><div class="sc-in"><p class="made sm a a1" lang="ja">{J(LJ["made"])}</p>'
+           f'<p class="lab a a2">{e(L["kata"])}</p><ul class="kk">'
+           + "".join(f'<li class="a a{3+i}"><b lang="ja">{J(k)}</b><span lang="{tl}">{e(g)}</span></li>' for i, (k, g) in enumerate(zip(LJ["k"], L["g"][:2])))
+           + f'</ul><p class="lab a a5">{e(L["words"])}</p><ul class="ww">'
+           + "".join(f'<li class="a a{6+i}"><b lang="ja">{J(w)}</b><span lang="{tl}">{e(g)}</span></li>' for i, (w, g) in enumerate(zip(LJ["w"], L["g"][2:])))
+           + '</ul></div></div>')
+    sc3 = (f'<div class="sc sc3"><div class="sc-in"><p class="big a a1" lang="ja">{J(LJ["k"][1])}</p><ul class="turn">'
+           + "".join(f'<li class="t{i}"><span lang="{tl}">{e(m)}</span><b lang="ja">{J(j)}</b></li>' for i, (m, j) in enumerate(zip(L["more"], LJ["more"])))
+           + '</ul></div></div>')
+    sc4 = (f'<div class="sc sc4"><span class="pic"><img class="ken" src="/img/life/home_kenta.webp" alt="" loading="lazy" decoding="async"></span><div class="sc-in">'
+           f'<p class="them a a1"><small>{e(L["kenta"])}</small><span lang="ja">{J(LJ["ask2"])}</span></p>'
+           f'<p class="me a a2" lang="ja">{J(LJ["said2"])}</p>'
+           f'<p class="used a a3"><span class="ok"></span>{e(L["used"])} <span lang="ja">{J(LJ["k"][1])}</span></p></div></div>')
+    heads = "".join(f'<li><button type="button" data-i="{i}"><span class="n">{i+1}</span><span class="h">{H(h)}</span></button></li>' for i, h in enumerate(L["h"]))
+    bars = "".join('<i><b></b></i>' for _ in range(4))
+    loop = (f'<ol class="heads">{heads}</ol>'
+            f'<div class="stage" id="stage"><div class="bars" aria-hidden="true">{bars}</div>{sc1}{sc2}{sc3}{sc4}'
+            f'<button type="button" class="tap prev" aria-label="{e(NAV[lang][0])}"></button><button type="button" class="tap next" aria-label="{e(NAV[lang][1])}"></button></div>'
+            '<p class="sr" aria-live="polite" id="learn-live"></p>')
     TL = {"en": "en", "zh": "zh-Hans", "zh-TW": "zh-Hant", "ko": "ko", "vi": "vi", "id": "id", "th": "th"}.get(lang, "ja")
     TR = lambda k: (f'<span class="tr" lang="{TL}">{html.escape(tr[k])}</span>' if k in tr else "")
     hero = {"tl": TL, "who": t["aya"], "ch": [
@@ -525,11 +539,9 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </div>
 </section>
 
-<section class="learn">
+<section class="learn" id="learn">
 <div class="learn-in">
-<ol>
 {loop}
-</ol>
 </div>
 </section>
 
@@ -566,6 +578,31 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </main>
 <footer id="site-foot" class="s-foot"></footer>
 
+<script>
+// 学び方の舞台：4つの場面を順に。見えたら始まり、ひとりでに進む。押すと進む・戻る。動きを減らす設定なら止めたまま
+(function(){{
+var sec=document.getElementById("learn"),st=document.getElementById("stage");if(!sec||!st)return;
+var sc=st.querySelectorAll(".sc"),hb=sec.querySelectorAll(".heads button"),bars=st.querySelectorAll(".bars i"),live=document.getElementById("learn-live");
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches,T=[7000,7000,7600,6400],cur=0,tm=0,auto=!still,vis=0,hold=0;
+sec.classList.add("js");if(still)sec.classList.add("still");
+function paint(i,run){{cur=(i+4)%4;
+ sc.forEach(function(x,k){{x.classList.toggle("on",k===cur)}});
+ hb.forEach(function(x,k){{x.classList.toggle("on",k===cur);x.setAttribute("aria-current",k===cur?"step":"false")}});
+ bars.forEach(function(x,k){{x.className="";void x.offsetWidth;x.className=k<cur||(k===cur&&!run)?"done":(k===cur?"run":"");x.style.setProperty("--d",T[k]+"ms")}});
+ var n=sc[cur];n.classList.remove("go");void n.offsetWidth;n.classList.add("go")}}
+function play(){{clearTimeout(tm);if(!auto||!vis||hold||document.hidden){{bars[cur].className=bars[cur].className==="run"?"":bars[cur].className;return}}
+ paint(cur,1);tm=setTimeout(function(){{if(cur<3){{cur++;play()}}else{{auto=0;bars[3].className="done"}}}},T[cur])}}
+function go(i){{auto=0;clearTimeout(tm);paint(i,0);live.textContent=[].map.call(hb[cur].querySelectorAll(".nw"),function(x){{return x.textContent}}).join(" ");if(window.gtag)gtag("event","learn_step",{{step:cur+1}})}}
+hb.forEach(function(b,k){{b.addEventListener("click",function(){{go(k)}})}});
+st.querySelector(".next").addEventListener("click",function(){{go(cur<3?cur+1:0)}});
+st.querySelector(".prev").addEventListener("click",function(){{go(cur>0?cur-1:0)}});
+sec.addEventListener("focusin",function(){{hold=1;clearTimeout(tm)}});
+sec.addEventListener("focusout",function(){{hold=0;play()}});
+document.addEventListener("visibilitychange",play);
+paint(0,0);bars[0].className="";
+if("IntersectionObserver" in window&&!still){{new IntersectionObserver(function(es){{es.forEach(function(x){{vis=x.isIntersecting;play()}})}},{{threshold:.45}}).observe(st)}}
+}})();
+</script>
 <script>
 // 冒頭：アヤの「どこから来たの？」に3つの答えから返す。答えごとに返事が違う。返事のあとに「アプリでは、自分の言葉で話す。」とバッジ
 (function(){{
