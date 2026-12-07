@@ -117,6 +117,42 @@ HOOK = {
 SAID2 = {'ja': 'I ended up sleeping at home.', 'en': 'I ended up sleeping at home.', 'zh': '结果就在家睡觉了。', 'zh-TW': '結果就在家睡覺了。', 'ko': '결국 집에서 잤어.', 'vi': 'Cuối cùng mình ngủ ở nhà.', 'id': 'Akhirnya aku tidur di rumah.', 'th': 'สุดท้ายก็นอนอยู่บ้าน'}
 WEEK_T = ["21:40", "21:52", "08:15", "20:30"]
 CHIP = ["家[いえ]で食[た]べた", "電話[でんわ]しなかった", "歩[ある]いて帰[かえ]った"]
+# 12/07 NT「結局何をしてるか…初見で分かるか」: the four stages named on the scene, a few words each
+RAIL = {"ja": ["詰まる", "カードになる", "練習", "次の会話で"], "en": ["Stuck", "Cards", "Practice", "Next talk"],
+        "zh": ["卡住", "变成卡片", "练习", "下次对话"], "zh-TW": ["卡住", "變成卡片", "練習", "下次對話"],
+        "ko": ["막힘", "카드로", "연습", "다음 대화"], "vi": ["Bí", "Thành thẻ", "Luyện", "Lần sau"],
+        "id": ["Buntu", "Jadi kartu", "Latihan", "Ngobrol lagi"], "th": ["ติด", "เป็นการ์ด", "ฝึก", "คุยครั้งต่อไป"]}
+
+# 12/07 NT「スクロールが終わった後、強みとか…実際に覚えてるよとか、細かい部分も」: four details, each its own picture, few words
+FEAT = {
+ "ja": dict(mem="話したことを、覚えている。", day=("昨日", "今日"), me_t="", mio_t="",
+            own="詰まったら、母国語のままでいい。", own_s="声でも、文字でも。", mix=[("えっと… ", 1), ("I went to the ", 0), ("コンビニ", 1), (".", 0)], re_t="",
+            hl=["ふりがな", "ゆっくり再生", "タップで訳", "レベルを選べる"], q_t="How was yesterday?", bar="居酒屋では、初対面の人と", bar_t=""),
+ "en": dict(mem="They remember what you told them.", day=("Yesterday", "Today"), me_t="I’m going to the gym tomorrow!", mio_t="So, did you make it to the gym?",
+            own="Stuck? Say it in your own language.", own_s="By voice or by typing.", mix=[("えっと… ", 1), ("I went to the ", 0), ("コンビニ", 1), (".", 0)], re_t="Oh, you went to the konbini. What did you get?",
+            hl=["Furigana", "Play it slowly", "Tap to translate", "Pick your level"], q_t="How was yesterday?", bar="Strangers at the izakaya", bar_t="Welcome. Haven’t seen you here before."),
+ "zh": dict(mem="你说过的话，他们都记得。", day=("昨天", "今天"), me_t="我明天要去健身房！", mio_t="健身房，最后去成了吗？",
+            own="卡住了，就用母语说。", own_s="说话或打字都可以。", mix=[("えっと… ", 1), ("我去了", 0), ("コンビニ", 1), ("。", 0)], re_t="你去便利店了啊。买了什么？",
+            hl=["假名注音", "放慢播放", "点一下看翻译", "选择程度"], q_t="昨天怎么样？", bar="在居酒屋和初次见面的人聊", bar_t="欢迎光临。没见过你呢。"),
+ "zh-TW": dict(mem="你說過的話，他們都記得。", day=("昨天", "今天"), me_t="我明天要去健身房！", mio_t="健身房，最後去成了嗎？",
+            own="卡住了，就用母語說。", own_s="說話或打字都可以。", mix=[("えっと… ", 1), ("我去了", 0), ("コンビニ", 1), ("。", 0)], re_t="你去便利商店了喔。買了什麼？",
+            hl=["假名注音", "放慢播放", "點一下看翻譯", "選擇程度"], q_t="昨天怎麼樣？", bar="在居酒屋和初次見面的人聊", bar_t="歡迎光臨。沒見過你耶。"),
+ "ko": dict(mem="한 이야기를 기억해요.", day=("어제", "오늘"), me_t="내일 헬스장 갈 거야!", mio_t="헬스장, 결국 갔어?",
+            own="막히면 모국어로 말해도 돼요.", own_s="말로도, 글로도.", mix=[("えっと… ", 1), ("コンビニ", 1), ("에 갔어.", 0)], re_t="편의점 갔구나. 뭐 샀어?",
+            hl=["후리가나", "천천히 듣기", "탭하면 번역", "수준 선택"], q_t="어제는 어땠어?", bar="이자카야에서 처음 만난 사람과", bar_t="어서 와요. 처음 보는 얼굴이네."),
+ "vi": dict(mem="Họ nhớ những gì bạn đã kể.", day=("Hôm qua", "Hôm nay"), me_t="Mai mình đi tập gym!", mio_t="Rốt cuộc có đi gym được không?",
+            own="Bí thì cứ nói bằng tiếng mẹ đẻ.", own_s="Nói hay gõ đều được.", mix=[("えっと… ", 1), ("mình đi ", 0), ("コンビニ", 1), (".", 0)], re_t="Cậu đi konbini à. Mua gì thế?",
+            hl=["Furigana", "Nghe chậm", "Chạm để dịch", "Chọn trình độ"], q_t="Hôm qua thế nào?", bar="Nói chuyện với người mới gặp ở izakaya", bar_t="Chào mừng. Lần đầu thấy cậu đấy."),
+ "id": dict(mem="Mereka ingat ceritamu.", day=("Kemarin", "Hari ini"), me_t="Besok aku mau ke gym!", mio_t="Jadi, akhirnya sempat ke gym?",
+            own="Buntu? Pakai bahasamu saja.", own_s="Bisa bicara, bisa mengetik.", mix=[("えっと… ", 1), ("aku ke ", 0), ("コンビニ", 1), (".", 0)], re_t="Oh, ke konbini. Beli apa?",
+            hl=["Furigana", "Putar pelan", "Ketuk untuk terjemahan", "Pilih level"], q_t="Kemarin gimana?", bar="Ngobrol dengan orang baru di izakaya", bar_t="Selamat datang. Wajah baru, nih."),
+ "th": dict(mem="เขาจำสิ่งที่คุณเล่าได้", day=("เมื่อวาน", "วันนี้"), me_t="พรุ่งนี้จะไปยิมนะ!", mio_t="สรุปได้ไปยิมไหม?",
+            own="พูดไม่ออก ก็พูดภาษาตัวเองได้เลย", own_s="จะพูดหรือพิมพ์ก็ได้", mix=[("えっと… ", 1), ("ไป", 0), ("コンビニ", 1), ("มา", 0)], re_t="ไปคอนบินิมาเหรอ ซื้ออะไรมา?",
+            hl=["ฟุริงานะ", "ฟังช้าๆ", "แตะเพื่อดูคำแปล", "เลือกระดับ"], q_t="เมื่อวานเป็นยังไงบ้าง?", bar="คุยกับคนที่เพิ่งเจอที่อิซากายะ", bar_t="ยินดีต้อนรับ หน้าใหม่นี่นา"),
+}
+FJ = {"me": "明日[あした]、<m>ジム</m>に行[い]く！", "mio": "<m>ジム</m>、結局[けっきょく]行[い]けた？",
+      "re": "コンビニ行[い]ったんだ。何[なに]買[か]ったの？", "q": "昨日[きのう]は、どうだった？", "bar": "いらっしゃい。初[はじ]めて見[み]る顔[かお]だね。"}
+
 SCENE = {
     "ja": ("同居人のミオは、きのう話したことを覚えている。", "夜は、近所の居酒屋へ。"),
     "en": ("Mio, your housemate, remembers what you told her yesterday.", "In the evening, stop by the izakaya down the street."),
@@ -464,6 +500,7 @@ def page(lang: str) -> str:
           f'<div class="xscene" id="scene" data-step="0" aria-hidden="true">'
           f'<img class="bg xhome" src="/img/life/home_mio_evening.webp" alt="" data-r="0,4">'
           f'<div class="xhook" data-r="0,0"><p class="xh1">{H(HOOK[lang][0])}</p><p class="xh2">{e(HOOK[lang][1])}</p></div>'
+          f'<ol class="xrail">' + "".join(f'<li><i>{n + 1}</i><span>{e(x)}</span></li>' for n, x in enumerate(RAIL[lang])) + '</ol>'
           f'<span class="bg xbar" {R(7, 8)}></span>'
           f'<p class="xgiant" lang="ja" {R(4, 8)}>結局</p>'
           f'<img class="xken" src="/img/life/home_kenta.webp" alt="" loading="lazy" decoding="async" {R(7, 8)}>'
@@ -471,14 +508,58 @@ def page(lang: str) -> str:
           f'<p class="xb xthem" {R(0, 1)}><i class="xav"></i><span lang="ja">{J(LJ["ask"])}</span></p>'
           f'<p class="xb xme xstall" lang="ja" {R(0, 1)}>{J(LJ["stall"])}</p>'
           f'<p class="xb xme xmine" lang="{tl}" {R(1, 1)}>{e(L["mine"])}</p></div>'
-          f'<p class="xsent" lang="ja" {R(2, 2)}>{J(LJ["made"]).replace("けど、", "けど、<br>", 1)}</p>'
-          f'<div class="xkata" {R(3, 3)}>' + "".join(f'<p lang="ja">{J(k)}</p>' for k in LJ["k"]) + '</div>'
-          + "".join(f'<p class="xend" {R(4 + i, 4 + i)}><b lang="ja">{EN(j)}</b><span lang="{tl}">{e(m)}</span></p>' for i, (j, m) in enumerate(zip(LJ["more"], L["more"])))
+          # 12/07 NT「初見で何をしているか分かるか…視覚的に流れを」: each step keeps the last one small above it (your words ↓ the Japanese ↓ the cards)
+          f'<div class="xsent" {R(2, 2)}><p class="xfrom" lang="{tl}">{e(L["mine"])}</p><i class="xarr"></i>'
+          f'<p class="xja" lang="ja">{J(LJ["made"]).replace("けど、", "けど、<br>", 1)}</p></div>'
+          f'<div class="xkata" {R(3, 3)}><p class="xfrom xfj" lang="ja">{J(LJ["made"])}</p><i class="xarr"></i><div class="xcards">'
+          + "".join(f'<p class="xc" lang="ja">{J(k)}</p>' for k in LJ["k"]) + '</div></div>'
+          # practice: the card stays pinned on top, the prompt in your language, then the Japanese you say (mic)
+          + f'<p class="xpin" lang="ja" {R(4, 6)}>{J(LJ["k"][1])}</p>'
+          + "".join(f'<p class="xend" {R(4 + i, 4 + i)}><span lang="{tl}">{e(m)}</span><b lang="ja"><i class="xmic"></i>{EN(j).replace('<i class="v">', '<i class="xbl"></i><i class="v">')}</b>'
+                    f'<i class="xdots">' + "".join(f'<i{" class=on" if d <= i else ""}></i>' for d in range(3)) + '</i></p>'
+                    for i, (j, m) in enumerate(zip(LJ["more"], L["more"])))
           + f'<div class="xtalk xt2"><p class="xb xthem" {R(7, 8)}><span lang="ja"><small>{e(L["kenta"])}</small>{J(LJ["ask2"])}</span></p>'
           f'<p class="xb xme xsaid" {R(8, 8)}><span lang="ja">{J(LJ["said2"])}</span><small lang="{tl}">{e(SAID2[lang])}</small>'
-          f'<span class="xhanko">{e(L["used"])}</span></p></div>'
+          f'<span class="xhanko"><b lang="ja">{J(LJ["k"][1])}</b>{e(L["used"])}</span></p></div>'
           '</div>')
     loop = st
+    F = FEAT[lang]
+    def JM(x): return J(x).replace("&lt;m&gt;", '<mark>').replace("&lt;/m&gt;", "</mark>")
+    def TT(x): return f'<small lang="{tl}">{e(x)}</small>' if x else ""
+    MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>'
+    KEY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>'
+    mix = "".join(f'<b lang="ja">{e(x)}</b>' if j else f'<span lang="{tl}">{e(x)}</span>' for x, j in F["mix"])
+    feats = f"""<section class="feat f-mem"><div class="f-in">
+<h2 class="f-h">{e(F["mem"])}</h2>
+<div class="mem" aria-hidden="false">
+<p class="mday">{e(F["day"][0])} 21:40</p>
+<p class="fb fme" lang="ja">{JM(FJ["me"])}{TT(F["me_t"])}</p>
+<svg class="mthread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M70 0 C 70 50, 30 50, 30 100"/></svg>
+<p class="mday">{e(F["day"][1])} 08:15</p>
+<p class="fb fthem"><i class="fav"></i><span lang="ja">{JM(FJ["mio"])}{TT(F["mio_t"])}</span></p>
+</div></div></section>
+<section class="feat f-own"><div class="f-in">
+<h2 class="f-h">{e(F["own"])}</h2>
+<p class="own-s">{MIC}{KEY}<span>{e(F["own_s"])}</span></p>
+<p class="mix">{mix}</p>
+<p class="fb fthem"><i class="fav"></i><span lang="ja">{J(FJ["re"])}{TT(F["re_t"])}</span></p>
+</div></section>
+<section class="feat f-help"><div class="f-in">
+<h2 class="f-h">{e(HELP[lang][0])}</h2>
+<div class="hdia">
+<div class="hcard"><span class="hlab hl4">{e(F["hl"][3])}</span>
+<span class="hlab hl1">{e(F["hl"][0])}<i>↓</i></span>
+<p class="hq" lang="ja">{jp(FJ["q"], True)}</p>
+<p class="hrow"><span class="hplay"><span>▶</span>0.7×</span><span class="hlab"><i>←</i>{e(F["hl"][1])}</span></p>
+<span class="hlab hl3">{e(F["hl"][2])}<i>↓</i></span>
+<p class="htr" lang="{tl if lang != "ja" else "en"}">{e(F["q_t"])}</p></div>
+</div></div></section>
+<section class="feat f-bar"><div class="f-in">
+<h2 class="f-h">{e(F["bar"])}</h2>
+<figure class="barcard"><img src="/img/life/bg_izakaya.jpg" alt="" class="bg" width="562" height="1000" loading="lazy"><img src="/img/life/bar_taisho.webp" alt="" class="who" loading="lazy">
+<figcaption class="fb fthem"><span lang="ja">{J(FJ["bar"])}{TT(F["bar_t"])}</span></figcaption></figure>
+<a class="more" href="{"/ja/" if lang == "ja" else "/"}what-is-aun.html">{e(ABOUT_L[lang])}</a>
+</div></section>"""
     TL = {"en": "en", "zh": "zh-Hans", "zh-TW": "zh-Hant", "ko": "ko", "vi": "vi", "id": "id", "th": "th"}.get(lang, "ja")
     TR = lambda k: (f'<span class="tr" lang="{TL}">{html.escape(tr[k])}</span>' if k in tr else "")
     hero = {"tl": TL, "who": t["aya"], "ch": [
@@ -572,20 +653,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </div>
 </section>
 
-<section class="places">
-<div class="places-in">
-<figure class="pl"><img src="/img/life/home_mio_evening.webp" alt="" width="800" height="1200" loading="lazy"><figcaption>{e(SCENE[lang][0])}</figcaption></figure>
-<figure class="pl"><span class="pl-bar"><img src="/img/life/bg_izakaya.jpg" alt="" class="bg" width="562" height="1000" loading="lazy"><img src="/img/life/bar_taisho.webp" alt="" class="who" loading="lazy"></span><figcaption>{e(SCENE[lang][1])}</figcaption></figure>
-</div>
-<a class="more" href="{"/ja/" if lang == "ja" else "/"}what-is-aun.html">{e(ABOUT_L[lang])}</a>
-</section>
-
-<section class="help">
-<div class="help-in">
-<h2>{e(helpH)}</h2>
-<ul>{"".join(f"<li>{e(x)}</li>" for x in helps)}</ul>
-</div>
-</section>
+{feats}
 
 <section class="faq" id="faq">
 <div class="faq-in">
@@ -606,14 +674,20 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <footer id="site-foot" class="s-foot"></footer>
 
 <script>
+// できること：区画が見えたら順に出す
+(function(){{if(!("IntersectionObserver" in window))return;document.documentElement.classList.add("fx");
+var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add("in");io.unobserve(x.target)}}}})}},{{threshold:.25}});
+document.querySelectorAll(".feat").forEach(function(x){{io.observe(x)}})}})();
 // 学び方：スクロールで1つの画面が10段で変わる（0段目は何のアプリかの一枚）。data-r="a,b" の物は a〜b 段の間だけ見える
 (function(){{
 var sec=document.getElementById("learn"),sc=document.getElementById("scene");if(!sec||!sc)return;
 sec.classList.add("js");var els=sc.querySelectorAll("[data-r]"),N=10,cur=-1,fr=sec.querySelector(".learn-in");
 function set(i){{if(i===cur)return;cur=i;sc.setAttribute("data-step",i);
+ var g=i<1?-1:i<3?0:i<5?1:i<8?2:3;sc.querySelectorAll(".xrail li").forEach(function(x,n){{x.className=n<g?"done":n===g?"now":""}});
  els.forEach(function(x){{var r=x.getAttribute("data-r").split(","),on=i>=+r[0]&&i<=+r[1];x.classList.toggle("on",on)}});
  if(i===9&&window.gtag&&!sec.dataset.done){{sec.dataset.done=1;gtag("event","learn_end")}}}}
-function tick(){{var r=sec.getBoundingClientRect(),h=sec.offsetHeight-fr.offsetHeight,p=Math.min(1,Math.max(0,-r.top/h));set(Math.min(N-1,Math.floor(p*N)))}}
+function hh(){{var t=document.getElementById("site-top");sc.style.setProperty("--hh",(t?t.getBoundingClientRect().bottom:0)+"px")}}
+function tick(){{hh();var r=sec.getBoundingClientRect(),h=sec.offsetHeight-fr.offsetHeight,p=Math.min(1,Math.max(0,-r.top/h));set(Math.min(N-1,Math.floor(p*N)))}}
 addEventListener("scroll",tick,{{passive:true}});addEventListener("resize",tick);tick();
 }})();
 </script>
