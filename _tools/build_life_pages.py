@@ -103,6 +103,17 @@ WEEK = {
     "id": dict(head="Senin masih buntu,|Kamis sudah bisa.", days=[("Sen", "Di rumah"), ("Sen", "Setelah ngobrol"), ("Sel", "Di kereta"), ("Kam", "Di izakaya")]),
     "th": dict(head="วันจันทร์ยังพูดไม่ออก|วันพฤหัสฯ พูดได้แล้ว", days=[("จ.", "ที่บ้าน"), ("จ.", "หลังคุยเสร็จ"), ("อ.", "บนรถไฟ"), ("พฤ.", "ที่ร้านอิซากายะ")]),
 }
+# 12/07 NT「なんのサービスかってのはちょっと分かりやすくはしつつ、興味引く感じで」: the scene opens on one title card
+HOOK = {
+    "ja": ("詰まった一言が、|次のレッスンになる。", "東京のシェアハウスで、住人と日本語で話すアプリ"),
+    "en": ("Stuck in Japanese?|That’s your next lesson.", "A Japanese conversation app set in a Tokyo share house."),
+    "zh": ("日语卡住的那句话，|就是你的下一课。", "在东京的合租房里，用日语和室友聊天的 App"),
+    "zh-TW": ("日文卡住的那句話，|就是你的下一課。", "在東京的分租公寓裡，用日文和室友聊天的 App"),
+    "ko": ("일본어로 막힌 그 한마디가|다음 레슨이 돼요.", "도쿄 셰어하우스에서 하우스메이트와 일본어로 대화하는 앱"),
+    "vi": ("Câu tiếng Nhật bạn bí|sẽ thành bài học tiếp theo.", "Ứng dụng trò chuyện tiếng Nhật với bạn cùng nhà ở Tokyo"),
+    "id": ("Kalimat Jepang yang bikin buntu|jadi pelajaran berikutnya.", "Aplikasi ngobrol bahasa Jepang dengan teman serumah di Tokyo"),
+    "th": ("ประโยคญี่ปุ่นที่พูดไม่ออก|จะกลายเป็นบทเรียนถัดไป", "แอปคุยภาษาญี่ปุ่นกับเพื่อนร่วมบ้านในโตเกียว"),
+}
 SAID2 = {'ja': 'I ended up sleeping at home.', 'en': 'I ended up sleeping at home.', 'zh': '结果就在家睡觉了。', 'zh-TW': '結果就在家睡覺了。', 'ko': '결국 집에서 잤어.', 'vi': 'Cuối cùng mình ngủ ở nhà.', 'id': 'Akhirnya aku tidur di rumah.', 'th': 'สุดท้ายก็นอนอยู่บ้าน'}
 WEEK_T = ["21:40", "21:52", "08:15", "20:30"]
 CHIP = ["家[いえ]で食[た]べた", "電話[でんわ]しなかった", "歩[ある]いて帰[かえ]った"]
@@ -442,16 +453,17 @@ def page(lang: str) -> str:
     # 12/07 NT「全然ダメ…全部同じパターン…背景にガーン…読ませる感を消して」: no rows, no captions — one full-screen scene
     # that changes as you scroll (home → the sentence → 結局 fills the screen → the izakaya, Kenta, 使えた). Only the lines themselves.
     W = WEEK[lang]
-    R = lambda a, b: f'data-r="{a},{b}"'
+    R = lambda a, b: f'data-r="{a + 1},{b + 1}"'   # step 0 is the title card
     def EN(x):   # 結局、 stays, the rest comes in
         h, t = x.split("、", 1)
         return J(h + "、") + f'<i class="v">{J(t)}</i>'
     lines = [(L["mio"], LJ["ask"], "ja"), ("", LJ["stall"], "ja"), ("", L["mine"], tl), ("", LJ["made"], "ja"),
              ("", LJ["k"][0] + " / " + LJ["k"][1], "ja")] + [("", j, "ja") for j in LJ["more"]] + [(L["kenta"], LJ["ask2"], "ja"), ("", LJ["said2"], "ja"), ("", L["used"], tl)]
     lst = "".join(f'<li lang="{lg}">{(e(n) + ": ") if n else ""}{e(x) if lg != "ja" else J(x)}</li>' for n, x, lg in lines)
-    st = (f'<h2 class="sr">{e(W["head"].replace("|", " "))}</h2><ol class="xlist">{lst}</ol>'
+    st = (f'<h2 class="sr">{e(HOOK[lang][0].replace("|", " "))} {e(HOOK[lang][1])}</h2><ol class="xlist">{lst}</ol>'
           f'<div class="xscene" id="scene" data-step="0" aria-hidden="true">'
-          f'<img class="bg xhome" src="/img/life/home_mio_evening.webp" alt="" {R(0, 3)}>'
+          f'<img class="bg xhome" src="/img/life/home_mio_evening.webp" alt="" data-r="0,4">'
+          f'<div class="xhook" data-r="0,0"><p class="xh1">{H(HOOK[lang][0])}</p><p class="xh2">{e(HOOK[lang][1])}</p></div>'
           f'<span class="bg xbar" {R(7, 8)}></span>'
           f'<p class="xgiant" lang="ja" {R(4, 8)}>結局</p>'
           f'<img class="xken" src="/img/life/home_kenta.webp" alt="" loading="lazy" decoding="async" {R(7, 8)}>'
@@ -594,13 +606,13 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <footer id="site-foot" class="s-foot"></footer>
 
 <script>
-// 学び方：スクロールで1つの画面が9段で変わる。data-r="a,b" の物は a〜b 段の間だけ見える
+// 学び方：スクロールで1つの画面が10段で変わる（0段目は何のアプリかの一枚）。data-r="a,b" の物は a〜b 段の間だけ見える
 (function(){{
 var sec=document.getElementById("learn"),sc=document.getElementById("scene");if(!sec||!sc)return;
-sec.classList.add("js");var els=sc.querySelectorAll("[data-r]"),N=9,cur=-1,fr=sec.querySelector(".learn-in");
+sec.classList.add("js");var els=sc.querySelectorAll("[data-r]"),N=10,cur=-1,fr=sec.querySelector(".learn-in");
 function set(i){{if(i===cur)return;cur=i;sc.setAttribute("data-step",i);
  els.forEach(function(x){{var r=x.getAttribute("data-r").split(","),on=i>=+r[0]&&i<=+r[1];x.classList.toggle("on",on)}});
- if(i===8&&window.gtag&&!sec.dataset.done){{sec.dataset.done=1;gtag("event","learn_end")}}}}
+ if(i===9&&window.gtag&&!sec.dataset.done){{sec.dataset.done=1;gtag("event","learn_end")}}}}
 function tick(){{var r=sec.getBoundingClientRect(),h=sec.offsetHeight-fr.offsetHeight,p=Math.min(1,Math.max(0,-r.top/h));set(Math.min(N-1,Math.floor(p*N)))}}
 addEventListener("scroll",tick,{{passive:true}});addEventListener("resize",tick);tick();
 }})();

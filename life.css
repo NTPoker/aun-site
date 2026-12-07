@@ -304,7 +304,7 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
 .places-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pl{min-width:0}.pl>img{max-width:100%}
 /* 12/07 NT「全然ダメ…背景にガーン…読ませる感を消して」: one full-screen scene that changes as you scroll (11 steps, build_life_pages.py) */
 .learn{position:relative;background:#0E161D;color:#fff}
-.learn.js{height:calc(100svh + 9 * 70svh)}
+.learn.js{height:calc(100svh + 10 * 64svh)}
 .learn.js .learn-in{position:sticky;top:0;height:100svh;overflow:hidden}
 .xscene{position:absolute;inset:0;isolation:isolate}
 .xscene p{margin:0}
@@ -314,13 +314,13 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
 .learn:not(.js)  .xscene .xhome,.learn:not(.js) .xtalk:not(.xt2),.learn:not(.js) .xsent,.learn:not(.js) .xkata,.learn:not(.js) .xend{display:none}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
 .xhome{transform:scale(1.06)}.xhome.on{transform:scale(1)}
-.xscene[data-step="2"] .xhome,.xscene[data-step="3"] .xhome{filter:blur(6px) brightness(.35);transform:scale(1.1)}
+.xscene[data-step="3"] .xhome,.xscene[data-step="4"] .xhome{filter:blur(6px) brightness(.35);transform:scale(1.1)}
 .xhome{transition:opacity .6s,transform 1.2s ease,filter .8s,visibility .6s!important}
 .xbar{background:#2a1d14 url(/img/life/bg_izakaya.jpg) 50% 40%/cover;filter:brightness(.55)}
 .xscene::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,16,0) 40%,rgba(8,12,16,.7))}
 .xgiant{position:absolute;z-index:-2;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:min(58vw,62svh);line-height:1;color:var(--red);letter-spacing:-.04em;white-space:nowrap}
 .xgiant.on{transform:translate(-50%,-50%) scale(1)}
-.xscene[data-step="7"] .xgiant,.xscene[data-step="8"] .xgiant{transform:translate(-50%,-58%) scale(1.08)}
+.xscene[data-step="8"] .xgiant,.xscene[data-step="9"] .xgiant{transform:translate(-50%,-58%) scale(1.08)}
 .xken{position:absolute;z-index:-1;left:50%;bottom:-32svh;height:118svh;width:auto;transform:translate(-50%,8%)}
 .xken.on{transform:translate(-50%,0)}
 .xtalk{position:absolute;left:0;right:0;bottom:0;padding:0 max(5vw,18px) max(6svh,28px);display:flex;flex-direction:column;gap:10px;max-width:560px}
@@ -352,7 +352,7 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
  .xtalk{padding-bottom:max(5svh,22px)}
  .xken{height:92svh;bottom:-22svh}
  .xgiant{font-size:min(70vw,48svh)}
-  .xscene[data-step="7"] .xgiant,.xscene[data-step="8"] .xgiant{transform:translate(-50%,-95%) scale(.95)}
+  .xscene[data-step="8"] .xgiant,.xscene[data-step="9"] .xgiant{transform:translate(-50%,-95%) scale(.95)}
 }
 @media (prefers-reduced-motion:reduce){.xscene [data-r],.xhome,.xend .v{transition:opacity .2s,visibility .2s!important}.xb,.xhome,.xend .v,.xhanko{transform:none!important}.xgiant,.xsent,.xkata,.xend{transform:translate(-50%,-50%)!important}.xken{transform:translate(-50%,0)!important}}
 .xhome{object-position:50% 22%}
@@ -375,3 +375,16 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
 .xend .v{font-style:normal}
 .xhanko{top:auto;bottom:-38px;right:4px}
 .xt2{padding-bottom:max(9svh,56px)}
+/* the title card over the photo */
+.xhook{position:absolute;left:0;right:0;top:50%;transform:translateY(-44%);padding:0 max(6vw,22px);text-align:center;z-index:1}
+.xhook.on{transform:translateY(-50%)}
+.xscene[data-step="0"]::before{content:"";position:absolute;inset:0;z-index:0;background:rgba(8,12,16,.5);pointer-events:none}
+.xh1{font-size:clamp(32px,6vw,76px);font-weight:900;line-height:1.2;letter-spacing:-.015em;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.xh2{margin-top:18px!important;font-size:clamp(15px,1.7vw,20px);font-weight:700;color:rgba(255,255,255,.88)}
+/* 12/07 NT: the big 結局 behind made the lines hard to read — it sits back (dark, quiet) while the endings change, full red only at the izakaya */
+.xscene .xgiant.on{opacity:.3}
+.xscene[data-step="8"] .xgiant.on,.xscene[data-step="9"] .xgiant.on{opacity:1}
+.xend b{text-shadow:0 2px 0 rgba(8,12,16,.6),0 8px 40px rgba(8,12,16,.9)}
+.xend span{font-size:clamp(16px,2vw,21px);color:#fff;text-shadow:0 2px 12px rgba(8,12,16,.9)}
+@media (prefers-reduced-motion:reduce){.xhook{transform:translateY(-50%)!important}}
+@media (max-width:700px){.xh1{font-size:clamp(26px,7.6vw,34px)}}
