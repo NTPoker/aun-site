@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://aunjapanese.com"
 IOS = "https://apps.apple.com/app/id6831656467"
 PLAY = "https://play.google.com/store/apps/details?id=com.aunjapanese.app"
-V = "20261209b"  # 12/09 NT: the app's type and parts (life.css end). Before: 12/07 NT「公開してください」: the scroll scene, the four details, the three-turn hero (LP19)
+V = "20261209c"  # 12/09 NT: the app's type and parts (life.css end). Before: 12/07 NT「公開してください」: the scroll scene, the four details, the three-turn hero (LP19)
 
 # 12/03 (LP17) the help while you talk (store listing v4, app/mobile/docs/store/src/listing_v4.py)
 HELP = {
@@ -191,9 +191,9 @@ OTHER_TOPS = {}   # still the test: only for the language redirect on /, no href
 
 T = {
 "ja": dict(
-    title="阿吽 AUN｜覚えた日本語を、話せる日本語に。AI と話す日本語の会話アプリ",
+    title="阿吽 AUN｜覚えた日本語を、話せるように。AI と話す日本語の会話アプリ",
     desc="東京のシェアハウスと居酒屋で、AI の住人と毎日日本語で話すアプリ。言えない所は母語で言えて、ふりかえってその場で言い直せる。東京の日本人がつくっています。",
-    h1a="覚えた日本語を、", h1b="話せる日本語に。", sub="AI と話すほど、話せるようになる。",
+    h1a="覚えた日本語を、", h1b="話せるように。", sub="AI と話すほど、話せるようになる。",
     loopK="なぜ、話すほど話せる？", loopH="言えなかった所を、|その場で言い直すから。",
     loop=[("talk", "声でも、文字でも話せる", "声でも、文字でも。"),
           ("own", "詰まっても、母語で大丈夫", "自然な日本語にして返します。"),
@@ -204,7 +204,7 @@ T = {
     real=["教科書じゃない、東京の言い方", "言ったことに、本気で返す", "本当にありそうな、東京の暮らし"],
     hint="アヤに返してみよう", afterA="アプリでは、", afterB="自分の言葉で話す。", redo="もう一度",
     shotAlt={"talk": "アヤとの会話の画面", "own": "母語で言った文が日本語になる画面", "review": "会話のふりかえりの画面", "home": "家で同居人のケンタが話しかける画面", "izakaya": "居酒屋で隣のアヤが話しかける画面"},
-    aya="アヤ", endH="東京の部屋、用意してあります。",
+    aya="アヤ", endH="続きは、アプリでアヤと。",
     faqH="よくある質問",
     faq=[("無料で使える？", "無料です。1日に話せる量には上限があります。"),
          ("どのレベルから使える？", "初めてでも使えます。漢字にはふりがな、言えない時は母語で。始める時にレベルを選べます。"),
@@ -225,7 +225,7 @@ T = {
     real=["How Tokyo really talks", "Real replies to what you say", "Everyday Tokyo life and work"],
     hint="Answer Aya", afterA="In the app, ", afterB="you answer in your own words.", redo="Again",
     shotAlt={"talk": "A conversation with Aya", "own": "A line said in English turned into Japanese", "review": "Looking back at a conversation", "home": "Housemate Kenta talking to you at home", "izakaya": "Aya talking to you at the izakaya"},
-    aya="Aya", endH="Your room in Tokyo is ready.",
+    aya="Aya", endH="Keep talking with Aya in the app.",
     faqH="FAQ",
     faq=[("Is it free?", "Yes. There's a daily limit on how much you can talk."),
          ("What level do I need?", "Beginners welcome. Furigana over kanji, your own language when you're stuck, and you choose your level when you start."),
@@ -233,9 +233,9 @@ T = {
     appleAlt="Download on the App Store", playAlt="Get it on Google Play",
 ),
 "zh": dict(
-    title="阿吽 AUN｜把学过的日语，变成能说的日语",
+    title="阿吽 AUN｜把学过的日语，练到能说出口",
     desc="在东京的合租房和附近的居酒屋，每天和 AI 室友用日语聊天的应用。说不出来时可以用母语，回顾后当场再说一遍。由在东京的日本人制作。",
-    h1a="把学过的日语，", h1b="变成能说的日语。", sub="和 AI 越说，越会说。",
+    h1a="把学过的日语，", h1b="练到能说出口。", sub="和 AI 越说，越会说。",
     loopK="为什么越说越会说？", loopH="说不出的地方，当场改、马上再说。",
     loop=[("talk", "可以说，也可以打字", "可以说，也可以打字。"),
           ("own", "卡住了？用母语也没关系", "把你想说的话转成自然的日语。"),
@@ -246,7 +246,7 @@ T = {
     real=["东京日常的自然说法", "对你说的话认真回应", "以东京的日常生活和工作为背景"],
     hint="回答 Aya", afterA="在应用里，", afterB="用你自己的话说。", redo="再来一次",
     shotAlt={"talk": "和 Aya 聊天的画面", "own": "用母语说的话变成日语的画面", "review": "回顾对话的画面", "home": "室友 Kenta 在家和你说话的画面", "izakaya": "在居酒屋 Aya 和你搭话的画面"},
-    aya="Aya", endH="东京的房间，已经为你准备好了。",
+    aya="Aya", endH="在 App 里，接着和 Aya 聊。",
     faqH="常见问题",
     faq=[("免费吗？", "免费。每天能聊的量有上限。"),
          ("需要什么水平？", "零基础也可以。汉字带假名注音，说不出来时可以用母语，开始时可以选择难度。"),
@@ -254,9 +254,9 @@ T = {
     appleAlt="在 App Store 下载", playAlt="在 Google Play 获取",
 ),
 "zh-TW": dict(
-    title="阿吽 AUN｜把學過的日文，變成能說的日文",
+    title="阿吽 AUN｜把學過的日文，練到能說出口",
     desc="在東京的分租公寓和附近的居酒屋，每天和 AI 室友用日文聊天的 App。說不出來時可以用母語，回顧後當場再說一次。由在東京的日本人製作。",
-    h1a="把學過的日文，", h1b="變成能說的日文。", sub="和 AI 越說，越會說。",
+    h1a="把學過的日文，", h1b="練到能說出口。", sub="和 AI 越說，越會說。",
     loopK="為什麼越說越會說？", loopH="說不出的地方，當場改、馬上再說。",
     loop=[("talk", "可以用說的，也可以打字", "可以用說的，也可以打字。"),
           ("own", "卡住了？用母語也沒關係", "把你想說的話轉成自然的日文。"),
@@ -267,7 +267,7 @@ T = {
     real=["東京日常的自然說法", "對你說的話認真回應", "以東京的日常生活和工作為背景"],
     hint="回答 Aya", afterA="在 App 裡，", afterB="用你自己的話說。", redo="再一次",
     shotAlt={"talk": "和 Aya 聊天的畫面", "own": "用母語說的話變成日文的畫面", "review": "回顧對話的畫面", "home": "室友 Kenta 在家和你說話的畫面", "izakaya": "在居酒屋 Aya 和你搭話的畫面"},
-    aya="Aya", endH="東京的房間，已經為你準備好了。",
+    aya="Aya", endH="到 App 裡，繼續跟 Aya 聊。",
     faqH="常見問題",
     faq=[("免費嗎？", "免費。每天能聊的量有上限。"),
          ("需要什麼程度？", "零基礎也可以。漢字附假名注音，說不出來時可以用母語，開始時可以選擇難度。"),
@@ -289,7 +289,7 @@ T = {
     real=["교과서가 아닌 도쿄의 말투", "한 말에 진심으로 대답해요", "있을 법한 도쿄의 일상"],
     hint="아야에게 대답해 보세요", afterA="앱에서는 ", afterB="내 말로 이야기해요.", redo="다시",
     shotAlt={"talk": "아야와의 대화 화면", "own": "모국어로 한 말이 일본어가 되는 화면", "review": "대화를 돌아보는 화면", "home": "집에서 하우스메이트 켄타가 말을 거는 화면", "izakaya": "이자카야에서 옆자리 아야가 말을 거는 화면"},
-    aya="아야", endH="도쿄의 방이 준비되어 있어요.",
+    aya="아야", endH="아야와의 대화, 앱에서 이어가세요.",
     faqH="자주 묻는 질문",
     faq=[("무료인가요?", "무료예요. 하루에 이야기할 수 있는 양에는 제한이 있어요."),
          ("어느 수준부터 쓸 수 있나요?", "처음이어도 괜찮아요. 한자에는 후리가나가 있고, 막히면 모국어로 말할 수 있어요. 시작할 때 수준을 고를 수 있어요."),
@@ -310,7 +310,7 @@ T = {
     real=["Cách nói của Tokyo, không phải sách giáo khoa", "Đáp lại thật lòng điều bạn nói", "Cuộc sống Tokyo như thật"],
     hint="Trả lời Aya", afterA="Trong ứng dụng, ", afterB="bạn nói bằng lời của chính mình.", redo="Lại",
     shotAlt={"talk": "Màn hình nói chuyện với Aya", "own": "Câu nói bằng tiếng mẹ đẻ được đổi sang tiếng Nhật", "review": "Màn hình xem lại cuộc trò chuyện", "home": "Bạn cùng nhà Kenta nói chuyện với bạn ở nhà", "izakaya": "Aya bắt chuyện với bạn ở izakaya"},
-    aya="Aya", endH="Phòng của bạn ở Tokyo đã sẵn sàng.",
+    aya="Aya", endH="Trò chuyện tiếp với Aya trong ứng dụng.",
     faqH="Câu hỏi thường gặp",
     faq=[("Có miễn phí không?", "Miễn phí. Mỗi ngày có giới hạn lượng nói chuyện."),
          ("Cần trình độ nào?", "Người mới bắt đầu cũng dùng được. Chữ Hán có furigana, bí thì nói bằng tiếng mẹ đẻ. Bạn chọn trình độ khi bắt đầu."),
@@ -331,7 +331,7 @@ T = {
     real=["Cara bicara Tokyo, bukan buku pelajaran", "Menjawab sungguh-sungguh apa yang kamu katakan", "Kehidupan Tokyo yang terasa nyata"],
     hint="Jawab Aya", afterA="Di aplikasi, ", afterB="kamu bicara dengan kata-katamu sendiri.", redo="Ulangi",
     shotAlt={"talk": "Layar percakapan dengan Aya", "own": "Kalimat dalam bahasamu diubah jadi bahasa Jepang", "review": "Layar melihat kembali percakapan", "home": "Teman serumah Kenta mengajakmu bicara di rumah", "izakaya": "Aya mengajakmu bicara di izakaya"},
-    aya="Aya", endH="Kamarmu di Tokyo sudah siap.",
+    aya="Aya", endH="Lanjut ngobrol dengan Aya di aplikasi.",
     faqH="Pertanyaan umum",
     faq=[("Apakah gratis?", "Gratis. Ada batas berapa banyak kamu bisa ngobrol per hari."),
          ("Perlu level berapa?", "Pemula pun bisa. Kanji ada furigana, dan kalau buntu kamu bisa pakai bahasamu sendiri. Kamu memilih level saat mulai."),
@@ -352,7 +352,7 @@ T = {
     real=["สำนวนแบบคนโตเกียว ไม่ใช่ตำรา", "ตอบสิ่งที่คุณพูดอย่างจริงจัง", "ชีวิตในโตเกียวที่เหมือนจริง"],
     hint="ตอบอายะ", afterA="ในแอป ", afterB="คุณพูดด้วยคำของตัวเอง", redo="อีกครั้ง",
     shotAlt={"talk": "หน้าจอคุยกับอายะ", "own": "ประโยคภาษาของคุณถูกเปลี่ยนเป็นภาษาญี่ปุ่น", "review": "หน้าจอย้อนดูบทสนทนา", "home": "เคนตะเพื่อนร่วมบ้านทักคุณที่บ้าน", "izakaya": "อายะทักคุณที่อิซากายะ"},
-    aya="อายะ", endH="ห้องของคุณในโตเกียวพร้อมแล้ว",
+    aya="อายะ", endH="คุยกับอายะต่อในแอปได้เลย",
     faqH="คำถามที่พบบ่อย",
     faq=[("ใช้ฟรีไหม?", "ฟรี มีขีดจำกัดปริมาณการคุยต่อวัน"),
          ("ต้องมีระดับไหน?", "มือใหม่ก็ใช้ได้ คันจิมีฟุริงานะ ถ้าติดก็พูดเป็นภาษาของตัวเองได้ และเลือกระดับได้ตอนเริ่ม"),
