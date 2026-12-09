@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://aunjapanese.com"
 IOS = "https://apps.apple.com/app/id6831656467"
 PLAY = "https://play.google.com/store/apps/details?id=com.aunjapanese.app"
-V = "20261209c"  # 12/09 NT: the app's type and parts (life.css end). Before: 12/07 NT「公開してください」: the scroll scene, the four details, the three-turn hero (LP19)
+V = "20261209d"  # 12/09 NT: the app's type and parts (life.css end). Before: 12/07 NT「公開してください」: the scroll scene, the four details, the three-turn hero (LP19)
 
 # 12/03 (LP17) the help while you talk (store listing v4, app/mobile/docs/store/src/listing_v4.py)
 HELP = {
@@ -641,7 +641,7 @@ def page(lang: str) -> str:
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
 gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']}});
 gtag('consent','default',{{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});
-if(/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)&&!/[?&]track=1/.test(location.search))window['ga-disable-G-T49S0CQFE1']=true;
+if(/^(localhost|127\\.0\\.0\\.1)$|\\.ts\\.net$/.test(location.hostname)&&!/[?&]track=1/.test(location.search))window['ga-disable-G-T49S0CQFE1']=true;
 gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49S0CQFE1"></script>
@@ -693,6 +693,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <div class="learn-in">
 {loop}
 </div>
+{"".join(f'<i class="xsnap" style="--o:{o}"></i>' for o in [0] + [i + .5 for i in range(10)] + [10])}
 </section>
 
 {feats}
@@ -746,7 +747,10 @@ function set(i){{if(i===cur)return;cur=i;sc.setAttribute("data-step",i);
  els.forEach(function(x){{var r=x.getAttribute("data-r").split(","),on=i>=+r[0]&&i<=+r[1];x.classList.toggle("on",on)}});
  if(window.aunEv)for(var j=1;j<=i;j++)aunEv("learn_step",{{step:j,seen:j===i?1:0}},"l"+j);if(i===9&&window.aunEv)aunEv("learn_end",{{}},"le")}}
 function hh(){{var t=document.getElementById("site-top");sc.style.setProperty("--hh",(t?t.getBoundingClientRect().bottom:0)+"px")}}
-function tick(){{hh();var r=sec.getBoundingClientRect(),h=sec.offsetHeight-fr.offsetHeight,p=Math.min(1,Math.max(0,-r.top/h));set(Math.min(N-1,Math.floor(p*N)))}}
+function tick(){{hh();var r=sec.getBoundingClientRect(),h=sec.offsetHeight-fr.offsetHeight,p=Math.min(1,Math.max(0,-r.top/h));document.documentElement.classList.toggle("xsnapon",tch&&-r.top>2&&-r.top<h-2);set(Math.min(N-1,Math.floor(p*N)))}}
+// 段ごとに止まるのは指で動かしている時だけ（Codex：マウスをつないだタブレットでホイールが始まりに戻される）
+var tch=matchMedia("(hover:none) and (pointer:coarse)").matches;function nt(){{if(tch){{tch=false;tick()}}}}
+addEventListener("touchstart",function(){{tch=true}},{{passive:true}});addEventListener("wheel",nt,{{passive:true}});addEventListener("keydown",function(e){{if(/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key))nt()}});
 addEventListener("scroll",tick,{{passive:true}});addEventListener("resize",tick);tick();
 }})();
 </script>

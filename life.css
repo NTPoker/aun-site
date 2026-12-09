@@ -312,7 +312,8 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
 .xscene [data-r].on{opacity:1;visibility:visible}
 .learn:not(.js)  .xscene [data-r]{opacity:1;visibility:visible}
 .learn:not(.js)  .xscene .xhome,.learn:not(.js) .xtalk:not(.xt2),.learn:not(.js) .xsent,.learn:not(.js) .xkata,.learn:not(.js) .xend{display:none}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+/* 12/09: was a bare .bg — it also sent the hero's izakaya picture behind its dark box (black hero since 12/07) */
+.xscene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
 .xhome{transform:scale(1.06)}.xhome.on{transform:scale(1)}
 .xscene[data-step="3"] .xhome,.xscene[data-step="4"] .xhome{filter:blur(6px) brightness(.35);transform:scale(1.1)}
 .xhome{transition:opacity .6s,transform 1.2s ease,filter .8s,visibility .6s!important}
@@ -634,3 +635,11 @@ html:lang(ja) body.life{word-break:auto-phrase}
 .hlab,.hplay{color:var(--mark)}.hl4{border-color:var(--mark)}
 html:lang(zh) body.life,html:lang(zh) .life .s-top,html:lang(zh) .life .s-foot,.life :lang(zh){font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif}
 html:lang(zh-Hant) body.life,html:lang(zh-Hant) .life .s-top,html:lang(zh-Hant) .life .s-foot,.life :lang(zh-Hant),.life :lang(zh-TW){font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif}
+
+/* 12/09 NT「スクロールの速さとかちょっとブロックわかんなくて…制御した方がいい」: inside the scroll scene every flick moves one step and
+   rests in its middle. Anchors: the scene's start (0), each step's centre (.5 … 9.5), its end (10), in steps of 64svh; the 84px is
+   site.css's scroll-padding-top. Snapping is on only strictly inside (html.xsnapon, set by tick), so the start/end anchors let you out. */
+/* touch only: a mouse wheel entering at the start anchor snapped straight back to it (tested); desktop keeps free scrolling */
+@media (hover:none) and (pointer:coarse){html.xsnapon{scroll-snap-type:y mandatory}}
+.xsnap{position:absolute;left:0;top:calc(var(--o) * 64svh + 84px);width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+.learn:not(.js) .xsnap{display:none}
