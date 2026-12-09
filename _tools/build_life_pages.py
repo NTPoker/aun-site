@@ -565,7 +565,7 @@ def page(lang: str) -> str:
     MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>'
     KEY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>'
     mix = "".join(f'<b lang="ja">{e(x)}</b>' if j else f'<span lang="{tl}">{e(x)}</span>' for x, j in F["mix"])
-    feats = f"""<section class="feat f-mem"><div class="f-in">
+    feats = f"""<section class="feat f-mem" data-sec="mem"><div class="f-in">
 <h2 class="f-h">{e(F["mem"])}</h2>
 <div class="mem" aria-hidden="false">
 <p class="mday">{e(F["day"][0])} 21:40</p>
@@ -574,13 +574,13 @@ def page(lang: str) -> str:
 <p class="mday">{e(F["day"][1])} 08:15</p>
 <p class="fb fthem"><i class="fav"></i><span lang="ja">{JM(FJ["mio"])}{TT(F["mio_t"])}</span></p>
 </div></div></section>
-<section class="feat f-own"><div class="f-in">
+<section class="feat f-own" data-sec="own"><div class="f-in">
 <h2 class="f-h">{e(F["own"])}</h2>
 <p class="own-s">{MIC}{KEY}<span>{e(F["own_s"])}</span></p>
 <p class="mix">{mix}</p>
 <p class="fb fthem"><i class="fav"></i><span lang="ja">{J(FJ["re"])}{TT(F["re_t"])}</span></p>
 </div></section>
-<section class="feat f-help"><div class="f-in">
+<section class="feat f-help" data-sec="help"><div class="f-in">
 <h2 class="f-h">{e(HELP[lang][0])}</h2>
 <div class="hdia">
 <div class="hcard"><span class="hlab hl4">{e(F["hl"][3])}</span>
@@ -590,7 +590,7 @@ def page(lang: str) -> str:
 <span class="hlab hl3">{e(F["hl"][2])}<i>↓</i></span>
 <p class="htr" lang="{tl if lang != "ja" else "en"}">{e(F["q_t"])}</p></div>
 </div></div></section>
-<section class="feat f-bar"><div class="f-in">
+<section class="feat f-bar" data-sec="bar"><div class="f-in">
 <h2 class="f-h">{e(F["bar"])}</h2>
 <figure class="barcard"><img src="/img/life/bg_izakaya.jpg" alt="" class="bg" width="562" height="1000" loading="lazy"><img src="/img/life/bar_taisho.webp" alt="" class="who" loading="lazy">
 <figcaption class="fb fthem"><span lang="ja">{J(FJ["bar"])}{TT(F["bar_t"])}</span></figcaption></figure>
@@ -689,7 +689,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </div>
 </section>
 
-<section class="learn" id="learn">
+<section class="learn" id="learn" data-sec="learn">
 <div class="learn-in">
 {loop}
 </div>
@@ -697,7 +697,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 
 {feats}
 
-<section class="faq" id="faq">
+<section class="faq" id="faq" data-sec="faq">
 <div class="faq-in">
 <h2>{e(t["faqH"])}</h2>
 {faq}
@@ -705,7 +705,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </div>
 </section>
 
-<section class="end">
+<section class="end" data-sec="end">
 <div class="end-in">
 <img class="end-icon" src="/badges/app-icon-512.png" alt="" width="96" height="96">
 <h2>{e(t["endH"])}</h2>
@@ -715,6 +715,23 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </main>
 <footer id="site-foot" class="s-foot"></footer>
 
+<script>
+// 計測（GA4）：どこまで見たか・何を押したか。区画・段は1回だけ送る。localhost では送らない（head の ga-disable）
+(function(){{
+var sent={{}};
+window.aunEv=function(n,p,once){{if(once){{if(sent[once])return;sent[once]=1}}if(!window.gtag)return;var o={{page:"life",lang:"{lang}"}};for(var k in p)o[k]=p[k];gtag("event",n,o)}};
+// 区画の頭が画面の真ん中まで来たら（高さに関係なく効く）。速く飛ばした区画も、下の区画が来たら上から順に送る（どこまで来たか）
+var secs=[].slice.call(document.querySelectorAll("[data-sec]"));
+if("IntersectionObserver" in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(!x.isIntersecting)return;var n=secs.indexOf(x.target);for(var j=0;j<=n;j++){{var s=secs[j].getAttribute("data-sec");aunEv("section_view",{{section:s}},"s"+s);io.unobserve(secs[j])}}}})}},{{rootMargin:"0px 0px -50% 0px"}});
+secs.forEach(function(x){{io.observe(x)}})}}
+document.addEventListener("click",function(e){{var a=e.target.closest("a,summary,button");if(!a)return;
+ var b=a.closest(".badges");if(b&&a.tagName==="A"){{aunEv("store_click",{{dest:a.classList.contains("st-ios")?"ios":"android",pos:b.getAttribute("data-pos")}});return}}
+ if(a.tagName==="SUMMARY"){{var d=a.parentNode;if(!d.open)aunEv("faq_open",{{q:[].indexOf.call(d.parentNode.querySelectorAll("details"),d)+1}});return}}
+ if(a.classList.contains("test-row")){{aunEv("test_click",{{}});return}}
+ if(a.classList.contains("more")){{aunEv("about_click",{{}});return}}
+ if(a.tagName==="A"&&a.closest("#site-top,#site-foot"))aunEv("nav_click",{{to:(a.getAttribute("href")||"").slice(0,80)}})}});
+}})();
+</script>
 <script>
 // できること：区画が見えたら順に出す
 (function(){{if(!("IntersectionObserver" in window))return;document.documentElement.classList.add("fx");
@@ -727,7 +744,7 @@ sec.classList.add("js");var els=sc.querySelectorAll("[data-r]"),N=10,cur=-1,fr=s
 function set(i){{if(i===cur)return;cur=i;sc.setAttribute("data-step",i);
  var g=i<1?-1:i<3?0:i<5?1:i<8?2:3;sc.querySelectorAll(".xrail li").forEach(function(x,n){{x.className=n<g?"done":n===g?"now":""}});
  els.forEach(function(x){{var r=x.getAttribute("data-r").split(","),on=i>=+r[0]&&i<=+r[1];x.classList.toggle("on",on)}});
- if(i===9&&window.gtag&&!sec.dataset.done){{sec.dataset.done=1;gtag("event","learn_end")}}}}
+ if(window.aunEv)for(var j=1;j<=i;j++)aunEv("learn_step",{{step:j}},"l"+j);if(i===9&&window.aunEv)aunEv("learn_end",{{}},"le")}}
 function hh(){{var t=document.getElementById("site-top");sc.style.setProperty("--hh",(t?t.getBoundingClientRect().bottom:0)+"px")}}
 function tick(){{hh();var r=sec.getBoundingClientRect(),h=sec.offsetHeight-fr.offsetHeight,p=Math.min(1,Math.max(0,-r.top/h));set(Math.min(N-1,Math.floor(p*N)))}}
 addEventListener("scroll",tick,{{passive:true}});addEventListener("resize",tick);tick();
@@ -748,19 +765,15 @@ function choices(list,fn){{var w=document.createElement("div");w.className="chs"
 function say(c,id){{el("m me",'<p lang="ja">'+c.say+tr(c.ts)+'</p>');var d=el("m",'<b aria-hidden="true"></b><p>・・・</p>');
  return wait(700).then(function(){{if(id!==run)return;var p=d.querySelector("p");p.lang="ja";p.innerHTML=c.re+tr(c.tr);var x=p.cloneNode(true);x.querySelectorAll("rt,.tr").forEach(function(n){{n.remove()}});sr.textContent=H.who+": "+x.textContent;return wait(650)}})}}
 function ask(q,qt){{var d=el("m",'<b aria-hidden="true"></b><p>・・・</p>');return wait(600).then(function(){{var p=d.querySelector("p");p.lang="ja";p.innerHTML=q+tr(qt);var x=p.cloneNode(true);x.querySelectorAll("rt,.tr").forEach(function(n){{n.remove()}});sr.textContent=H.who+": "+x.textContent}})}}
-function turn(k,id,kb){{if(id!==run)return;if(k>=H.turns.length){{after.hidden=false;return}}var T=H.turns[k];
- ask(T.q,T.qt).then(function(){{if(id!==run)return;var w=choices(T.ch,function(i,kb2){{kb=kb2;if(kb)area.focus({{preventScroll:true}});if(window.gtag)gtag("event","hero_play",{{page:"life",turn:k+2,choice:i}});say(T.ch[i],id).then(function(){{turn(k+1,id,kb)}})}});if(kb){{var b=w.querySelector("button");if(b)b.focus({{preventScroll:true}})}}}})}}
+function turn(k,id,kb){{if(id!==run)return;if(k>=H.turns.length){{after.hidden=false;if(window.aunEv)aunEv("hero_done",{{}},"hd");return}}var T=H.turns[k];
+ ask(T.q,T.qt).then(function(){{if(id!==run)return;var w=choices(T.ch,function(i,kb2){{kb=kb2;if(kb)area.focus({{preventScroll:true}});if(window.aunEv)aunEv("hero_play",{{turn:k+2,choice:i}});say(T.ch[i],id).then(function(){{turn(k+1,id,kb)}})}});if(kb){{var b=w.querySelector("button");if(b)b.focus({{preventScroll:true}})}}}})}}
 function start(){{run++;tm.forEach(clearTimeout);tm=[];area.innerHTML="";sr.textContent="";hint.hidden=false;after.hidden=true;
  choices(H.ch,function(i,kb){{pick(i,kb)}})}}
-function pick(i,kb){{var id=run,c=H.ch[i];if(window.gtag)gtag("event","hero_play",{{page:"life",choice:i}});
+function pick(i,kb){{var id=run,c=H.ch[i];if(window.aunEv)aunEv("hero_play",{{turn:1,choice:i}});
  hint.hidden=true;if(kb)area.focus({{preventScroll:true}});
  say(c,id).then(function(){{if(id!==run)return;if(i===2){{var w=choices([H.no],function(j,kb2){{kb=kb2;if(kb)area.focus({{preventScroll:true}});say(H.no,id).then(function(){{turn(0,id,kb)}})}});if(kb)w.querySelector("button").focus({{preventScroll:true}})}}else turn(0,id,kb)}})}}
 start();
 }})();
-</script>
-<script>
-// ストアのバッジ：どこで押されたか（GA4）
-document.addEventListener("click",function(e){{var a=e.target.closest(".badges a");if(!a||!window.gtag)return;var b=a.closest(".badges");gtag("event","store_click",{{page:"life",lang:"{lang}",dest:a.classList.contains("st-ios")?"ios":"android",pos:b?b.getAttribute("data-pos"):"other"}})}});
 </script>
 </body>
 </html>
