@@ -556,3 +556,81 @@ ruby rt{font-size:.5em;font-weight:500;color:var(--ink2)}
 .xh1{text-shadow:0 2px 2px rgba(0,0,0,.5),0 6px 40px rgba(0,0,0,.6)}
 .xh2{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .chs{display:flex;flex-direction:column;gap:8px}
+/* 12/09 NT「実装の世界観と UI が若干違う…フォントとかも寄せて」: the app's type and parts (app/expo src/ui/palette.json light, Text.tsx):
+   M PLUS Rounded 1c; a pattern's words in blue on their pale fill; furigana blue; the learner's own lines orange with a foot, as in the
+   app's messages; buttons with a foot; what got used in green. The brand red stays on the logo only. */
+:root{--ink:#1A2632;--ink2:#5E6B79;--line:#E1E8EE;--edge:#D2DBE3;--bg:#F6FAFD;--sky:#EAF4FB;--sky2:#EEF4F8;
+ --act:#E8641C;--actE:#B84A10;--blue:#1E93D6;--blueE:#1873A8;--mark:#0F6FA3;--markBg:#E4F3FC;--ok:#2A9D47;--okBg:#E3F5E7;--okInk:#1F7A37;
+ --markD:#7CCBF4;--markBgD:rgba(26,74,102,.9);--night:#132430;--night2:#223947;
+ --round:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Hiragino Sans';
+ --sans:var(--round),'Apple SD Gothic Neo','Malgun Gothic','PingFang SC','Microsoft YaHei',system-ui,sans-serif}
+/* Chinese pages keep their own face for their own text (the Japanese face draws shared kanji the Japanese way); Japanese stays rounded */
+html:lang(zh-Hans) body.life,.life [lang="zh-Hans"]{font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif}
+html:lang(zh-Hant) body.life,.life [lang="zh-Hant"]{font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif}
+.life [lang="ja"]{font-family:var(--round),sans-serif}
+.life .s-top,.life .s-foot{font-family:var(--sans)}
+.life h1,.life h2{letter-spacing:0}
+.life .hero h1{font-weight:800}
+ruby rt{color:var(--blue);font-weight:700}
+/* hero: answer Aya — buttons with a foot, Aya's lines white, yours orange */
+.ch{border:1.5px solid var(--edge);border-radius:16px;padding:12px 16px;box-shadow:0 3px 0 var(--edge);transition:transform .1s,box-shadow .1s,background .15s,border-color .15s}
+.ch:hover{background:var(--markBg);border-color:#A9D3EE}
+.ch:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.m p{border:1.5px solid var(--line);border-radius:6px 20px 20px 20px;font-weight:700}
+.m.me p{background:var(--act);border-color:var(--act);color:#fff;border-radius:20px 6px 20px 20px;box-shadow:0 3px 0 var(--actE)}
+.m.me .tr,.m.me rt{color:rgba(255,255,255,.88)}
+.ah em{color:var(--act)}
+/* the scroll scene */
+.xgiant{font-family:var(--round);font-weight:800;color:var(--markD)}
+.xscene .k{color:var(--markD);font-weight:800;background:var(--markBgD);border-radius:.18em;padding:0 .08em}
+.xb.xthem span .k,.xpin .k{color:var(--mark);background:var(--markBg)}
+.xb.xme .k{color:#fff;background:rgba(255,255,255,.24)}
+.xsent .k,.xend .k,.xfj .k{color:var(--markD)}
+.xb.xme{background:var(--act);box-shadow:0 4px 0 var(--actE),0 10px 30px rgba(0,0,0,.35)}
+.xb.xme small{color:rgba(255,255,255,.88)}
+.xb.xthem span{border-radius:20px 20px 20px 6px}
+.xkata .xc{color:var(--ink);font-weight:800;border:2px solid var(--edge);box-shadow:0 6px 0 var(--edge),0 18px 40px rgba(0,0,0,.35)}
+.xkata .xc .k{color:inherit;background:none;padding:0}
+.xpin{color:var(--ink);font-weight:800;border:1.5px solid var(--edge);box-shadow:0 4px 0 var(--edge),0 10px 24px rgba(0,0,0,.3)}
+.xpin rt{color:var(--blue)}
+.xrail li.now i{background:var(--blue);border-color:var(--blue)}
+.xmic{background-color:var(--act)}
+@keyframes xmic{0%{box-shadow:0 0 0 0 rgba(232,100,28,.6)}100%{box-shadow:0 0 0 .4em rgba(232,100,28,0)}}
+.xhanko{border:0;padding:6px 14px 6px 8px;background:var(--okBg);color:var(--okInk);font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.28);transform:scale(1.6)}
+.xsaid.on .xhanko{transform:none}
+.xhanko::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.xhanko b{background:none;color:var(--okInk);padding:0}
+.xhanko b .k,.xhanko b rt{color:var(--okInk);background:none}
+/* the four details */
+.feat mark{color:var(--mark);background:var(--markBg);box-shadow:none;border-radius:.18em;padding:0 .08em}
+.fme{background:var(--act);box-shadow:0 4px 0 var(--actE)}
+.fme mark{color:#fff;background:rgba(255,255,255,.24)}
+.fthem span{border:1.5px solid var(--line)}
+.f-mem{background:var(--sky)}
+.mthread path{stroke:var(--blue)}
+.f-own,.learn{background:var(--night)}
+.mix{background:var(--night2);box-shadow:none;border-radius:32px 32px 10px 32px}
+.mix b{font-weight:800}.mix span{color:#9AAAB8}
+.own-s svg{background:var(--night2)}
+.hcard{border:1.5px solid var(--line);box-shadow:0 4px 0 var(--edge),0 18px 40px rgba(19,32,43,.06)}
+.hq{font-weight:800}
+.hq rt{color:var(--blue)}
+.hlab{color:var(--blue)}
+.hl4{border-color:var(--blue)}
+.hplay{background:var(--markBg);color:var(--mark)}
+.hplay span{background:var(--blue);box-shadow:0 2px 0 var(--blueE)}
+.htr{background:var(--sky2)}
+.hn,.hlist i,.hlv em{background:var(--blue)}
+.f-bar .more,.test-row{border-bottom-color:var(--blue)}
+.f-bar .more::after,.test-row::after{color:var(--blue)}
+.life .s-menu-list a:hover,.life .s-menu-list a[aria-current="page"]{color:var(--blue)}
+.end-icon{border-radius:22px}
+.life [lang="ja"]{word-break:auto-phrase}
+.xgiant{color:#4CB6EE}
+html:lang(ja) body.life{word-break:auto-phrase}
+/* Codex 12/09 (lp_track_look): the used-it chip's pattern in green, the stalled 「今日は……」 stays grey, small blue text darker, Chinese header/footer */
+.xb.xme .xhanko b .k{color:var(--okInk);background:none;padding:0}
+.xb.xme.xstall{background:rgba(255,255,255,.9);color:var(--ink2);box-shadow:none}
+.hlab,.hplay{color:var(--mark)}.hl4{border-color:var(--mark)}
+html:lang(zh) body.life,html:lang(zh) .life .s-top,html:lang(zh) .life .s-foot,.life :lang(zh){font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif}
+html:lang(zh-Hant) body.life,html:lang(zh-Hant) .life .s-top,html:lang(zh-Hant) .life .s-foot,.life :lang(zh-Hant),.life :lang(zh-TW){font-family:'PingFang TC','Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif}
