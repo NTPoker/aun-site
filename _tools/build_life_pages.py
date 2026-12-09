@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://aunjapanese.com"
 IOS = "https://apps.apple.com/app/id6831656467"
 PLAY = "https://play.google.com/store/apps/details?id=com.aunjapanese.app"
-V = "20261209a"  # 12/09 NT: the app's type and parts (life.css end). Before: 12/07 NT「公開してください」: the scroll scene, the four details, the three-turn hero (LP19)
+V = "20261209b"  # 12/09 NT: the app's type and parts (life.css end). Before: 12/07 NT「公開してください」: the scroll scene, the four details, the three-turn hero (LP19)
 
 # 12/03 (LP17) the help while you talk (store listing v4, app/mobile/docs/store/src/listing_v4.py)
 HELP = {
@@ -132,28 +132,28 @@ RAIL = {"ja": ["詰まる", "カードになる", "練習", "次の会話で"], 
 FEAT = {
  "ja": dict(mem="話したことを、覚えている。", day=("昨日", "今日"), me_t="", mio_t="",
             own="詰まったら、母国語のままでいい。", own_s="声でも、文字でも。", mix=[("えっと… ", 1), ("I went to the ", 0), ("コンビニ", 1), (".", 0)], re_t="",
-            hl=["ふりがな", "ゆっくり再生", "タップで訳", "レベルを選べる"], q_t="How was yesterday?", bar="居酒屋では、初対面の人と", bar_t=""),
+            hl=["ふりがな", "ゆっくり再生", "訳", "レベルを選べる"], q_t="How was yesterday?", bar="居酒屋では、初対面の人と", bar_t=""),
  "en": dict(mem="They remember what you told them.", day=("Yesterday", "Today"), me_t="I’m going to the gym tomorrow!", mio_t="So, did you make it to the gym?",
             own="Stuck? Say it in your own language.", own_s="By voice or by typing.", mix=[("えっと… ", 1), ("I went to the ", 0), ("コンビニ", 1), (".", 0)], re_t="Oh, you went to the konbini. What did you get?",
-            hl=["Furigana", "Play it slowly", "Tap to translate", "Pick your level"], q_t="How was yesterday?", bar="Strangers at the izakaya", bar_t="Welcome. Haven’t seen you here before."),
+            hl=["Furigana", "Play it slowly", "Translation", "Pick your level"], q_t="How was yesterday?", bar="Meet new people at the izakaya", bar_t="Welcome. Haven’t seen you here before."),
  "zh": dict(mem="你说过的话，他们都记得。", day=("昨天", "今天"), me_t="我明天要去健身房！", mio_t="健身房，最后去成了吗？",
             own="卡住了，就用母语说。", own_s="说话或打字都可以。", mix=[("えっと… ", 1), ("我去了", 0), ("コンビニ", 1), ("。", 0)], re_t="你去便利店了啊。买了什么？",
-            hl=["假名注音", "放慢播放", "点一下看翻译", "选择程度"], q_t="昨天怎么样？", bar="在居酒屋和初次见面的人聊", bar_t="欢迎光临。没见过你呢。"),
+            hl=["假名注音", "放慢播放", "翻译", "选择程度"], q_t="昨天怎么样？", bar="在居酒屋和初次见面的人聊", bar_t="欢迎光临。没见过你呢。"),
  "zh-TW": dict(mem="你說過的話，他們都記得。", day=("昨天", "今天"), me_t="我明天要去健身房！", mio_t="健身房，最後去成了嗎？",
             own="卡住了，就用母語說。", own_s="說話或打字都可以。", mix=[("えっと… ", 1), ("我去了", 0), ("コンビニ", 1), ("。", 0)], re_t="你去便利商店了喔。買了什麼？",
-            hl=["假名注音", "放慢播放", "點一下看翻譯", "選擇程度"], q_t="昨天怎麼樣？", bar="在居酒屋和初次見面的人聊", bar_t="歡迎光臨。沒見過你耶。"),
+            hl=["假名注音", "放慢播放", "翻譯", "選擇程度"], q_t="昨天怎麼樣？", bar="在居酒屋和初次見面的人聊", bar_t="歡迎光臨。沒見過你耶。"),
  "ko": dict(mem="한 이야기를 기억해요.", day=("어제", "오늘"), me_t="내일 헬스장 갈 거야!", mio_t="헬스장, 결국 갔어?",
             own="막히면 모국어로 말해도 돼요.", own_s="말로도, 글로도.", mix=[("えっと… ", 1), ("コンビニ", 1), ("에 갔어.", 0)], re_t="편의점 갔구나. 뭐 샀어?",
-            hl=["후리가나", "천천히 듣기", "탭하면 번역", "수준 선택"], q_t="어제는 어땠어?", bar="이자카야에서 처음 만난 사람과", bar_t="어서 와요. 처음 보는 얼굴이네."),
+            hl=["후리가나", "천천히 듣기", "번역", "수준 선택"], q_t="어제는 어땠어?", bar="이자카야에서 처음 만난 사람과", bar_t="어서 와요. 처음 보는 얼굴이네."),
  "vi": dict(mem="Họ nhớ những gì bạn đã kể.", day=("Hôm qua", "Hôm nay"), me_t="Mai mình đi tập gym!", mio_t="Rốt cuộc có đi gym được không?",
             own="Bí thì cứ nói bằng tiếng mẹ đẻ.", own_s="Nói hay gõ đều được.", mix=[("えっと… ", 1), ("mình đi ", 0), ("コンビニ", 1), (".", 0)], re_t="Cậu đi konbini à. Mua gì thế?",
-            hl=["Furigana", "Nghe chậm", "Chạm để dịch", "Chọn trình độ"], q_t="Hôm qua thế nào?", bar="Nói chuyện với người mới gặp ở izakaya", bar_t="Chào mừng. Lần đầu thấy cậu đấy."),
+            hl=["Furigana", "Nghe chậm", "Bản dịch", "Chọn trình độ"], q_t="Hôm qua thế nào?", bar="Nói chuyện với người mới gặp ở izakaya", bar_t="Chào mừng. Lần đầu thấy cậu đấy."),
  "id": dict(mem="Mereka ingat ceritamu.", day=("Kemarin", "Hari ini"), me_t="Besok aku mau ke gym!", mio_t="Jadi, akhirnya sempat ke gym?",
             own="Buntu? Pakai bahasamu saja.", own_s="Bisa bicara, bisa mengetik.", mix=[("えっと… ", 1), ("aku ke ", 0), ("コンビニ", 1), (".", 0)], re_t="Oh, ke konbini. Beli apa?",
-            hl=["Furigana", "Putar pelan", "Ketuk untuk terjemahan", "Pilih level"], q_t="Kemarin gimana?", bar="Ngobrol dengan orang baru di izakaya", bar_t="Selamat datang. Wajah baru, nih."),
+            hl=["Furigana", "Putar pelan", "Terjemahan", "Pilih level"], q_t="Kemarin gimana?", bar="Ngobrol dengan orang baru di izakaya", bar_t="Selamat datang. Wajah baru, nih."),
  "th": dict(mem="เขาจำสิ่งที่คุณเล่าได้", day=("เมื่อวาน", "วันนี้"), me_t="พรุ่งนี้จะไปยิมนะ!", mio_t="สรุปได้ไปยิมไหม?",
             own="พูดไม่ออก ก็พูดภาษาตัวเองได้เลย", own_s="จะพูดหรือพิมพ์ก็ได้", mix=[("えっと… ", 1), ("ไป", 0), ("コンビニ", 1), ("มา", 0)], re_t="ไปคอนบินิมาเหรอ ซื้ออะไรมา?",
-            hl=["ฟุริงานะ", "ฟังช้าๆ", "แตะเพื่อดูคำแปล", "เลือกระดับ"], q_t="เมื่อวานเป็นยังไงบ้าง?", bar="คุยกับคนที่เพิ่งเจอที่อิซากายะ", bar_t="ยินดีต้อนรับ หน้าใหม่นี่นา"),
+            hl=["ฟุริงานะ", "ฟังช้าๆ", "คำแปล", "เลือกระดับ"], q_t="เมื่อวานเป็นยังไงบ้าง?", bar="คุยกับคนที่เพิ่งเจอที่อิซากายะ", bar_t="ยินดีต้อนรับ หน้าใหม่นี่นา"),
 }
 FJ = {"me": "明日[あした]、<m>ジム</m>に行[い]く！", "mio": "<m>ジム</m>、結局[けっきょく]行[い]けた？",
       "re": "コンビニ行[い]ったんだ。何[なに]買[か]ったの？", "q": "昨日[きのう]は、どうだった？", "bar": "いらっしゃい。初[はじ]めて見[み]る顔[かお]だね。"}
@@ -382,8 +382,8 @@ HJ2 = {"no": "ううん、{c}！", "oh": "あ、そっちか！", "q2": "普段[
        "c3": ["アニメが好[す]きで。", "日本[にほん]に住[す]みたくて。", "旅行[りょこう]で使[つか]いたくて。"],
        "r3": ["わかる！ 私[わたし]もアニメ好[す]き。", "いいね！ 東京[とうきょう]、楽[たの]しいよ。", "じゃあ、またここで飲[の]もう！"]}
 HTR2 = {
- "en": {"no": "No, the US!", "oh": "Oh, got it!", "q2": "What do you usually do?", "c2": ["I’m a student.", "I work at a company.", "Um… all sorts of things."],
-        "r2": ["A student! Lucky you.", "Work, huh? Good job today!", "All sorts? Now I’m curious!"], "q3": "Why are you learning Japanese?",
+ "en": {"no": "No, the US!", "oh": "Oh, got it!", "q2": "What do you do?", "c2": ["I’m a student.", "I work at a company.", "Um… all sorts of things."],
+        "r2": ["A student! I’m jealous.", "Work, huh? Good job today!", "All sorts? Now I’m curious!"], "q3": "Why are you learning Japanese?",
         "c3": ["I love anime.", "I want to live in Japan.", "I want to use it when I travel."], "r3": ["Same! I love anime too.", "Nice! Tokyo’s fun.", "Then let’s drink here again!"]},
  "zh": {"no": "不是，是上海！", "oh": "啊，原来是那里！", "q2": "你平时做什么？", "c2": ["我是学生。", "我在公司上班。", "嗯……各种各样。"],
         "r2": ["是学生啊！真好。", "上班辛苦啦！", "各种各样啊。好好奇！"], "q3": "你为什么学日语？",
@@ -439,7 +439,7 @@ EXTRA = {
     pts=["How Tokyo really talks", "Strangers at the izakaya", "Housemates who remember you"],
     trustH="Before you start", trust=[("Made by a Tokyo company", "1900 Co., Ltd. (Ginza, Tokyo)", "/about.html"), ("The people are AI", "You are never connected to real people", None),
         ("What you say", "Sent to OpenAI to write replies. Not used to train their models", "/privacy.html"), ("You can delete your data", "Signed in: Settings → Account. Not signed in: deleted after 30 days", None)],
-    testRow="How clear is your Japanese now? Check with the 10-minute speaking test",
+    testRow="How well does your Japanese get across? Find out in a 10-minute speaking test",
     acc=("Do I need an account?", "No. Without signing in, your records are deleted after 30 days. Sign in with Apple or Google to keep them."),
     priv="Your voice and text go to OpenAI (United States) to write replies and turn your voice into text. The app tells you before you begin. It isn't used to train their models. See the <a href=\"/privacy.html\">Privacy Policy</a>."),
 "zh": dict(sub="和东京的 AI 角色说日语的会话应用。", chips=["免费", "无需注册即可开始", "iPhone・Android"],
@@ -552,7 +552,7 @@ def page(lang: str) -> str:
           # practice: the card stays pinned on top, the prompt in your language, then the Japanese you say (mic)
           + f'<p class="xpin" lang="ja" {R(4, 6)}>{J(LJ["k"][1])}</p>'
           + "".join(f'<p class="xend" {R(4 + i, 4 + i)}><span lang="{tl}">{e(m)}</span><b lang="ja"><i class="xmic"></i>{EN(j).replace('<i class="v">', '<i class="xbl"></i><i class="v">')}</b>'
-                    f'<i class="xdots">' + "".join(f'<i{" class=on" if d <= i else ""}></i>' for d in range(3)) + '</i></p>'
+                    '</p>'
                     for i, (j, m) in enumerate(zip(LJ["more"], L["more"])))
           + f'<div class="xtalk xt2"><p class="xb xthem" {R(7, 8)}><span lang="ja"><small>{e(L["kenta"])}</small>{J(LJ["ask2"])}</span></p>'
           f'<p class="xb xme xsaid" {R(8, 8)}><span lang="ja">{J(LJ["said2"])}</span><small lang="{tl}">{e(SAID2[lang])}</small>'
@@ -568,10 +568,10 @@ def page(lang: str) -> str:
     feats = f"""<section class="feat f-mem" data-sec="mem"><div class="f-in">
 <h2 class="f-h">{e(F["mem"])}</h2>
 <div class="mem" aria-hidden="false">
-<p class="mday">{e(F["day"][0])} 21:40</p>
+<p class="mday">{e(F["day"][0])}</p>
 <p class="fb fme" lang="ja">{JM(FJ["me"])}{TT(F["me_t"])}</p>
 <svg class="mthread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M70 0 C 70 50, 30 50, 30 100"/></svg>
-<p class="mday">{e(F["day"][1])} 08:15</p>
+<p class="mday">{e(F["day"][1])}</p>
 <p class="fb fthem"><i class="fav"></i><span lang="ja">{JM(FJ["mio"])}{TT(F["mio_t"])}</span></p>
 </div></div></section>
 <section class="feat f-own" data-sec="own"><div class="f-in">
@@ -584,10 +584,10 @@ def page(lang: str) -> str:
 <h2 class="f-h">{e(HELP[lang][0])}</h2>
 <div class="hdia">
 <div class="hcard"><span class="hlab hl4">{e(F["hl"][3])}</span>
-<span class="hlab hl1">{e(F["hl"][0])}<i>↓</i></span>
+<span class="hlab hl1">{e(F["hl"][0])}</span>
 <p class="hq" lang="ja">{jp(FJ["q"], True)}</p>
-<p class="hrow"><span class="hplay"><span>▶</span>0.7×</span><span class="hlab"><i>←</i>{e(F["hl"][1])}</span></p>
-<span class="hlab hl3">{e(F["hl"][2])}<i>↓</i></span>
+<p class="hrow"><span class="hplay"><span>▶</span>0.7×</span><span class="hlab">{e(F["hl"][1])}</span></p>
+<span class="hlab hl3">{e(F["hl"][2])}</span>
 <p class="htr" lang="{tl if lang != "ja" else "en"}">{e(F["q_t"])}</p></div>
 </div></div></section>
 <section class="feat f-bar" data-sec="bar"><div class="f-in">
