@@ -536,7 +536,7 @@ def page(lang: str) -> str:
           f'<div class="xscene" id="scene" data-step="0" aria-hidden="true">'
           f'<img class="bg xhome" src="/img/life/home_mio_evening.webp" alt="" data-r="0,4">'
           f'<div class="xhook" data-r="0,0"><p class="xh1">{H(HOOK[lang][0])}</p><p class="xh2">{e(HOOK[lang][1])}</p></div>'
-          f'<ol class="xrail">' + "".join(f'<li><i><svg viewBox="0 0 24 24">{g}</svg></i></li>' for g in RAIL_ICON) + '</ol>'
+          # 12/09 NT「消して」: the four stage icons on top went (both strict reviews: "can't tell what they mean"); RAIL/RAIL_ICON kept unused
           f'<span class="bg xbar" {R(7, 8)}></span>'
           f'<p class="xgiant" lang="ja" {R(4, 8)}>結局</p>'
           f'<img class="xken" src="/img/life/home_kenta.webp" alt="" loading="lazy" decoding="async" {R(7, 8)}>'
@@ -743,7 +743,6 @@ document.querySelectorAll(".feat").forEach(function(x){{io.observe(x)}})}})();
 var sec=document.getElementById("learn"),sc=document.getElementById("scene");if(!sec||!sc)return;
 sec.classList.add("js");var els=sc.querySelectorAll("[data-r]"),N=10,cur=-1,fr=sec.querySelector(".learn-in");
 function set(i){{if(i===cur)return;cur=i;sc.setAttribute("data-step",i);
- var g=i<1?-1:i<3?0:i<5?1:i<8?2:3;sc.querySelectorAll(".xrail li").forEach(function(x,n){{x.className=n<g?"done":n===g?"now":""}});
  els.forEach(function(x){{var r=x.getAttribute("data-r").split(","),on=i>=+r[0]&&i<=+r[1];x.classList.toggle("on",on)}});
  if(window.aunEv)for(var j=1;j<=i;j++)aunEv("learn_step",{{step:j,seen:j===i?1:0}},"l"+j);if(i===9&&window.aunEv)aunEv("learn_end",{{}},"le")}}
 function hh(){{var t=document.getElementById("site-top");sc.style.setProperty("--hh",(t?t.getBoundingClientRect().bottom:0)+"px")}}
