@@ -188,7 +188,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <link rel="stylesheet" href="/life.css?v={V}">
 </head>
 <body class="life">
-<header id="site-top" class="s-top"><a href="{PREFIX[lang]}" class="s-brand">AUN</a></header><script src="/site.js?v=20261202e"></script>
+<header id="site-top" class="s-top"><div class="s-top-in"><a href="{PREFIX[lang]}" class="s-brand"><span>AUN</span></a></div></header><script src="/site.js?v=20261202e"></script>
 <main>
 <article class="la" lang="{lang}">
 <header class="la-head">

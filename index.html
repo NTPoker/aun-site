@@ -124,17 +124,19 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </div>
 </section>
 </main>
-<nav class="site-languages" aria-label="Languages">
-  <a href="/" lang="en" hreflang="en" data-lang="en" aria-current="page">English</a>
-  <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">简体中文</a>
-  <a href="/zh-tw/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-TW">繁體中文</a>
-  <a href="/ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a>
-  <a href="/ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a>
-  <a href="/vi/" lang="vi" hreflang="vi" data-lang="vi">Tiếng Việt</a>
-  <a href="/id/" lang="id" hreflang="id" data-lang="id">Bahasa Indonesia</a>
-  <a href="/th/" lang="th" hreflang="th" data-lang="th">ไทย</a>
-  <a href="/articles.html">Articles</a>
-</nav>
+<div class="site-languages">
+  <nav aria-label="Languages">
+    <a href="/" lang="en" hreflang="en" data-lang="en" aria-current="page">English</a>
+    <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">简体中文</a>
+    <a href="/zh-tw/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-TW">繁體中文</a>
+    <a href="/ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a>
+    <a href="/ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a>
+    <a href="/vi/" lang="vi" hreflang="vi" data-lang="vi">Tiếng Việt</a>
+    <a href="/id/" lang="id" hreflang="id" data-lang="id">Bahasa Indonesia</a>
+    <a href="/th/" lang="th" hreflang="th" data-lang="th">ไทย</a>
+  </nav>
+  <a href="/articles.html" class="site-articles">Articles</a>
+</div>
 <footer id="site-foot" class="s-foot">
   <div class="s-foot-fallback" lang="en">
     <a href="/about.html">About</a>
@@ -160,7 +162,11 @@ document.addEventListener("click",function(e){var a=e.target.closest("a,summary,
  if(a.tagName==="SUMMARY"){var d=a.parentNode;if(!d.open)aunEv("faq_open",{q:[].indexOf.call(d.parentNode.querySelectorAll("details"),d)+1});return}
  if(a.classList.contains("test-row")){aunEv("test_click",{});return}
  if(a.classList.contains("more")){aunEv("about_click",{});return}
- if(a.tagName==="A"&&a.closest(".site-languages")&&a.hasAttribute("data-lang")){try{localStorage.setItem("aun-lang",a.getAttribute("data-lang"))}catch(_){}aunEv("lang_change",{to:a.getAttribute("data-lang")});return}
+ if(a.tagName==="A"&&a.closest(".site-languages")){var L=a.getAttribute("data-lang");if(!L){aunEv("nav_click",{to:(a.getAttribute("href")||"").slice(0,80)});return}
+  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(a.hasAttribute("aria-current")){e.preventDefault();return}
+  aunEv("lang_change",{to:L});
+  if(window.AUN_SITE&&AUN_SITE.set){e.preventDefault();AUN_SITE.set(L,true)}else{try{localStorage.setItem("aun-lang",L)}catch(_){}}return}
  if(a.tagName==="A"&&a.closest("#site-top,#site-foot"))aunEv("nav_click",{to:(a.getAttribute("href")||"").slice(0,80)})});
 })();
 </script>
