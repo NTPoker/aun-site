@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://aunjapanese.com"
-V = "20261202g"
+V = "20261229a"
 ALTS = {"ja": "/ja/test/", "en": "/test/", "zh": "/zh/test/", "zh-TW": "/zh-tw/test/", "ko": "/ko/test/", "vi": "/vi/test/", "id": "/id/test/"}
 HREFLANG = {"zh": "zh-Hans", "zh-TW": "zh-Hant"}
 SKILLS = {"ja": ["伝わる内容", "まとまり", "流暢さ", "文法", "語彙", "発音"],
@@ -65,6 +65,7 @@ def page(lang: str) -> str:
     t = T[lang]
     e = lambda s: html.escape(s, quote=True)
     url = SITE + t["path"]
+    home = t["path"].removesuffix("test/")
     alts = "\n".join(f'<link rel="alternate" hreflang="{HREFLANG.get(k, k)}" href="{SITE}{p}" data-lang="{k}">' for k, p in ALTS.items())
     bars = "".join(f'<li><span>{e(n)}</span><i style="--v:{v / 5:.2f}"></i><b>{v}</b></li>' for n, v in zip(SKILLS[lang], SCORES))
     sits = "".join(f'<li class="m-{m}"><b>{MARK[m]}</b>{e(n)}</li>' for n, m in t["sits"])
@@ -120,7 +121,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <link rel="stylesheet" href="/life.css?v={V}">
 </head>
 <body class="life">
-<header id="site-top" class="s-top"></header><script src="/site.js?v=20261202e"></script>
+<header id="site-top" class="s-top"><div class="s-top-in"><a href="{home}" class="s-brand"><span>AUN</span></a></div></header><script src="/site.js?v=20261202e"></script>
 <main class="tp">
 <section class="hero">
 <div class="hero-in">

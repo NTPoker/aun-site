@@ -44,7 +44,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/site.css?v=20261121a">
-<link rel="stylesheet" href="/life.css?v=20261209d">
+<link rel="stylesheet" href="/life.css?v=20261229a">
 </head>
 <body class="life">
 <header id="site-top" class="s-top"></header><script src="/site.js?v=20261202e"></script>
@@ -124,7 +124,28 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </div>
 </section>
 </main>
-<footer id="site-foot" class="s-foot"></footer>
+<div class="site-languages">
+  <nav aria-label="Languages">
+    <a href="/?lang=en" lang="en" hreflang="en" data-lang="en">English</a>
+    <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">简体中文</a>
+    <a href="/zh-tw/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-TW">繁體中文</a>
+    <a href="/ja/" lang="ja" hreflang="ja" data-lang="ja" aria-current="page">日本語</a>
+    <a href="/ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a>
+    <a href="/vi/" lang="vi" hreflang="vi" data-lang="vi">Tiếng Việt</a>
+    <a href="/id/" lang="id" hreflang="id" data-lang="id">Bahasa Indonesia</a>
+    <a href="/th/" lang="th" hreflang="th" data-lang="th">ไทย</a>
+  </nav>
+  <a href="/ja/articles.html" class="site-articles">記事</a>
+</div>
+<footer id="site-foot" class="s-foot">
+  <div class="s-foot-fallback" lang="en">
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/tokushoho.html">Legal</a>
+  </div>
+</footer>
 
 <script>
 // 計測（GA4）：どこまで見たか・何を押したか。区画・段は1回だけ送る。localhost では送らない（head の ga-disable）
@@ -141,6 +162,11 @@ document.addEventListener("click",function(e){var a=e.target.closest("a,summary,
  if(a.tagName==="SUMMARY"){var d=a.parentNode;if(!d.open)aunEv("faq_open",{q:[].indexOf.call(d.parentNode.querySelectorAll("details"),d)+1});return}
  if(a.classList.contains("test-row")){aunEv("test_click",{});return}
  if(a.classList.contains("more")){aunEv("about_click",{});return}
+ if(a.tagName==="A"&&a.closest(".site-languages")){var L=a.getAttribute("data-lang");if(!L){aunEv("nav_click",{to:(a.getAttribute("href")||"").slice(0,80)});return}
+  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(a.hasAttribute("aria-current")){e.preventDefault();return}
+  aunEv("lang_change",{to:L});
+  if(window.AUN_SITE&&AUN_SITE.set){e.preventDefault();AUN_SITE.set(L,true)}else{try{localStorage.setItem("aun-lang",L)}catch(_){}}return}
  if(a.tagName==="A"&&a.closest("#site-top,#site-foot"))aunEv("nav_click",{to:(a.getAttribute("href")||"").slice(0,80)})});
 })();
 </script>

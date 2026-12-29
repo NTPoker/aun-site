@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://aunjapanese.com"
 IOS = "https://apps.apple.com/app/id6831656467"
 PLAY = "https://play.google.com/store/apps/details?id=com.aunjapanese.app"
-V = "20261209d"  # 12/09 NT: the app's type and parts (life.css end). Before: 12/07 NT「公開してください」: the scroll scene, the four details, the three-turn hero (LP19)
+V = "20261229a"
 
 # 12/03 (LP17) the help while you talk (store listing v4, app/mobile/docs/store/src/listing_v4.py)
 HELP = {
@@ -184,6 +184,10 @@ PAGES = {   # language -> path, hreflang, locale, badge/shot suffix, html lang, 
     "id": ("/id/", "id", "id_ID", "id", "id", "/id/test/"),
     "th": ("/th/", "th", "th_TH", "th", "th", "/test/"),
 }
+# Same labels as NAMES and T[lang].arts in site.js.
+NAMES = {"en": "English", "zh": "简体中文", "zh-TW": "繁體中文", "ja": "日本語",
+         "ko": "한국어", "vi": "Tiếng Việt", "id": "Bahasa Indonesia", "th": "ไทย"}
+ARTS = {"en": "Articles", "ja": "記事"}
 BADGE = {"th": "en"}
 ABOUT_L = {"ja": "阿吽（AUN）とは", "en": "What is AUN?", "zh": "什么是阿吽（AUN）", "zh-TW": "什麼是阿吽（AUN）", "ko": "아운(AUN)이란?",
            "vi": "AUN là gì?", "id": "Apa itu AUN?", "th": "AUN คืออะไร"}   # the article (Japanese and English only; others go to English)   # no Thai store badges in /badges yet
@@ -504,6 +508,15 @@ def page(lang: str) -> str:
     alts += "\n" + "\n".join(f'<link rel="alternate" href="{SITE}{p}" data-lang="{k}">' for k, p in OTHER_TOPS.items())
     alts += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}/">'
 
+    links = []
+    for key, (home, tag, *_) in PAGES.items():
+        current = ' aria-current="page"' if key == lang else ""
+        # / sends a visitor on to the saved or browser language (site.js). ?lang=en is the explicit choice, so a new tab or blocked storage still lands on English; its canonical stays /.
+        href = home if key == lang or key != "en" else "/?lang=en"
+        links.append(f'    <a href="{href}" lang="{tag}" hreflang="{tag}" data-lang="{key}"{current}>{NAMES[key]}</a>')
+    language_links = "\n".join(links)
+    articles_link = f'\n  <a href="{path}articles.html" class="site-articles">{ARTS[lang]}</a>' if lang in ARTS else ""
+
     def badges(pos: str) -> str:
         ref = f"utm_source%3Daun_site%26utm_medium%3Dlp%26utm_campaign%3D{pos}_{suf}"
         return (f'<div class="badges" data-pos="{pos}"><a class="st-ios" href="{IOS}" target="_blank" rel="noopener"><img class="apple" src="/badges/appstore-{BADGE.get(lang, suf)}.svg" alt="{e(t["appleAlt"])}"></a>'
@@ -714,7 +727,20 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 </div>
 </section>
 </main>
-<footer id="site-foot" class="s-foot"></footer>
+<div class="site-languages">
+  <nav aria-label="Languages">
+{language_links}
+  </nav>{articles_link}
+</div>
+<footer id="site-foot" class="s-foot">
+  <div class="s-foot-fallback" lang="en">
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/tokushoho.html">Legal</a>
+  </div>
+</footer>
 
 <script>
 // 計測（GA4）：どこまで見たか・何を押したか。区画・段は1回だけ送る。localhost では送らない（head の ga-disable）
@@ -731,6 +757,11 @@ document.addEventListener("click",function(e){{var a=e.target.closest("a,summary
  if(a.tagName==="SUMMARY"){{var d=a.parentNode;if(!d.open)aunEv("faq_open",{{q:[].indexOf.call(d.parentNode.querySelectorAll("details"),d)+1}});return}}
  if(a.classList.contains("test-row")){{aunEv("test_click",{{}});return}}
  if(a.classList.contains("more")){{aunEv("about_click",{{}});return}}
+ if(a.tagName==="A"&&a.closest(".site-languages")){{var L=a.getAttribute("data-lang");if(!L){{aunEv("nav_click",{{to:(a.getAttribute("href")||"").slice(0,80)}});return}}
+  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(a.hasAttribute("aria-current")){{e.preventDefault();return}}
+  aunEv("lang_change",{{to:L}});
+  if(window.AUN_SITE&&AUN_SITE.set){{e.preventDefault();AUN_SITE.set(L,true)}}else{{try{{localStorage.setItem("aun-lang",L)}}catch(_){{}}}}return}}
  if(a.tagName==="A"&&a.closest("#site-top,#site-foot"))aunEv("nav_click",{{to:(a.getAttribute("href")||"").slice(0,80)}})}});
 }})();
 </script>
