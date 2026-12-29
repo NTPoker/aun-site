@@ -24,7 +24,7 @@ T = json.loads(subprocess.run(
     cwd=ROOT, check=True, capture_output=True, text=True).stdout)
 SRC = (ROOT / "_tools/index.src.html").read_text(encoding="utf-8")
 LP = (ROOT / "ja/index.html").read_text(encoding="utf-8")
-V = lambda name: re.search(re.escape(name) + r"\?v=([0-9a-z]+)", LP).group(1)
+V = lambda name: re.search(re.escape(name) + r"\?v=([0-9a-z]+)", SRC).group(1)
 CSS_V = "20261113a"
 ART_V = "20261113a"
 

@@ -74,6 +74,7 @@ for lang, m in META.items():
     page = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: head_block(lang), src, flags=re.S)
     attrs = f'lang="{lang}" data-fixed-lang="{lang}"' + (' data-lang-home' if m["path"] == "/" else "")
     page = page.replace('<html lang="ja">', f"<html {attrs}>", 1)
+    page = page.replace("{{home}}", m["path"].removesuffix("test/"))
     page = absolute_paths(page)
     page = fill_text(page, T[lang])
     page = page.replace("<!doctype html>", "<!doctype html>\n<!-- 生成ファイル（_tools/build_lang_pages.py）。直すのは _tools/index.src.html と i18n.js -->", 1)

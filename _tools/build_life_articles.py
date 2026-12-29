@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://aunjapanese.com"
 IOS = "https://apps.apple.com/app/id6831656467"
 PLAY = "https://play.google.com/store/apps/details?id=com.aunjapanese.app"
-V = "20261202d"
+V = "20261229a"
 ISO = "2026-12-02"
 PREFIX = {"en": "/", "ja": "/ja/"}
 
@@ -188,7 +188,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <link rel="stylesheet" href="/life.css?v={V}">
 </head>
 <body class="life">
-<header id="site-top" class="s-top"></header><script src="/site.js?v=20261202e"></script>
+<header id="site-top" class="s-top"><a href="{PREFIX[lang]}" class="s-brand">AUN</a></header><script src="/site.js?v=20261202e"></script>
 <main>
 <article class="la" lang="{lang}">
 <header class="la-head">
