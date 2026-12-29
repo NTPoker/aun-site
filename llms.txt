@@ -39,7 +39,7 @@ Key facts:
 
 ## About the AUN Japanese speaking test
 
-The speaking test is a separate, older part of AUN. These pages describe it.
+You can also take the AUN speaking test from Settings in the app. These pages explain how it works.
 
 - [The test (English)](https://aunjapanese.com/test/)
 - [テスト（日本語）](https://aunjapanese.com/ja/test/)

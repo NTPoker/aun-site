@@ -195,8 +195,8 @@ OTHER_TOPS = {}   # still the test: only for the language redirect on /, no href
 
 T = {
 "ja": dict(
-    title="阿吽 AUN｜覚えた日本語を、話せるように。AI と話す日本語の会話アプリ",
-    desc="東京のシェアハウスと居酒屋で、AI の住人と毎日日本語で話すアプリ。言えない所は母語で言えて、ふりかえってその場で言い直せる。東京の日本人がつくっています。",
+    title="阿吽（あうん・AUN）｜AIと毎日話す日本語会話アプリ",
+    desc="東京のシェアハウスや居酒屋で、AIの住人や常連と毎日日本語で話そう。言葉に詰まったら母語で伝えて、自然な日本語で言い直せます。iPhone・Android対応。無料で、1日の会話量に上限があります。",
     h1a="覚えた日本語を、", h1b="話せるように。", sub="AI と話すほど、話せるようになる。",
     loopK="なぜ、話すほど話せる？", loopH="言えなかった所を、|その場で言い直すから。",
     loop=[("talk", "声でも、文字でも話せる", "声でも、文字でも。"),
@@ -280,7 +280,7 @@ T = {
 ),
 
 "ko": dict(
-    title="AUN 아운｜배운 일본어, 이제 말로 꺼내 보세요",
+    title="AUN 아운｜AI와 매일 연습하는 일본어 회화 앱",
     desc="도쿄의 셰어하우스와 이자카야에서 AI 캐릭터와 매일 일본어로 이야기하는 앱. 막히면 모국어로 말해도 괜찮고, 대화가 끝나면 돌아보며 바로 다시 말해 볼 수 있어요. 도쿄의 일본인이 만들었어요.",
     h1a="배운 일본어,", h1b="이제 말로 꺼내 보세요.", sub="AI와 말할수록, 더 잘 말하게 돼요.",
     loopK="왜 말할수록 늘까요?", loopH="못 한 말을 그 자리에서 다시 말하니까요.",
@@ -644,6 +644,19 @@ def page(lang: str) -> str:
     helpH, helps = HELP[lang]
     trust = "\n".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{HICONS[i]}</svg><b>{e(x)}</b></li>' for i, x in enumerate(helps))
     home_attr = ' data-lang-home' if path == "/" else ""
+    ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "AUN (阿吽)",
+          "operatingSystem": "iOS, Android", "applicationCategory": "EducationalApplication", "url": SITE + path,
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+          "publisher": {"@type": "Organization", "name": "1900 Co., Ltd.", "url": SITE + "/"}}
+    # Keep the existing social previews for languages outside this revision.
+    og_title = t["h1a"] + (" " if lang in ("en", "vi", "id", "th") else "") + t["h1b"]
+    og_desc = t["sub"]
+    twitter = ""
+    if lang in ("ja", "ko"):
+        og_title, og_desc = t["title"], t["desc"]
+        ld.update(headline=og_title, description=og_desc)
+        twitter = (f'\n<meta name="twitter:title" content="{e(og_title)}">'
+                   f'\n<meta name="twitter:description" content="{e(og_desc)}">')
     return f"""<!doctype html>
 <!-- 生成ファイル（_tools/build_life_pages.py）。直すのはそちら。アプリのトップ（kaiwa decisions 12/02） -->
 <html lang="{hl}" data-fixed-lang="{lang}" data-kind="life"{home_attr}>
@@ -666,16 +679,16 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 {alts}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="阿吽 AUN">
-<meta property="og:title" content="{e(t["h1a"] + (" " if lang in ("en", "vi", "id", "th") else "") + t["h1b"])}">
-<meta property="og:description" content="{e(t["sub"])}">
+<meta property="og:title" content="{e(og_title)}">
+<meta property="og:description" content="{e(og_desc)}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:locale" content="{locale}">
 <meta property="og:image" content="{SITE}/og/life-{suf}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">{twitter}
 <meta name="theme-color" content="#F6FAFD">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"MobileApplication","name":"AUN (阿吽)","operatingSystem":"iOS, Android","applicationCategory":"EducationalApplication","url":"{SITE}{path}","offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}},"publisher":{{"@type":"Organization","name":"1900 Co., Ltd.","url":"{SITE}/"}}}}</script>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -684,7 +697,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <link rel="stylesheet" href="/life.css?v={V}">
 </head>
 <body class="life">
-<header id="site-top" class="s-top"></header><script src="/site.js?v=20261202e"></script>
+<header id="site-top" class="s-top"></header><script src="/site.js?v=20261229c"></script>
 
 <main>
 <section class="hero">

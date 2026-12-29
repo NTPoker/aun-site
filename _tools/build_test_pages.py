@@ -121,7 +121,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <link rel="stylesheet" href="/life.css?v={V}">
 </head>
 <body class="life">
-<header id="site-top" class="s-top"><div class="s-top-in"><a href="{home}" class="s-brand"><span>AUN</span></a></div></header><script src="/site.js?v=20261202e"></script>
+<header id="site-top" class="s-top"><div class="s-top-in"><a href="{home}" class="s-brand"><span>AUN</span></a></div></header><script src="/site.js?v=20261229c"></script>
 <main class="tp">
 <section class="hero">
 <div class="hero-in">
@@ -189,6 +189,16 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <footer id="site-foot" class="s-foot"></footer>
 <script>
 document.addEventListener("click",function(e){{var a=e.target.closest("a.cta");if(a&&window.gtag)gtag("event","test_cta",{{lang:"{lang}",pos:a.getAttribute("data-pos")}})}});
+</script>
+<script type="module">
+import {{ src }} from "/src.js";
+const tag = src();
+if (!tag.startsWith("ref:") && tag !== "direct" && tag !== "other") {{
+  document.addEventListener("click", e => {{
+    const a = e.target.closest('a[href="/test.html"]');
+    if (a) a.href = "/test.html?src=" + encodeURIComponent(tag);
+  }});
+}}
 </script>
 </body>
 </html>
