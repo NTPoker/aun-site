@@ -55,6 +55,7 @@
     return "en";
   };
   const page = location.pathname.split("/").pop() || "index.html";
+  const hideTestPromo = kind === "life" || kind === "article" || kind === "company";
   const MARK = '<img class="s-mark" src="/mark.svg" alt="" width="46" height="40">';
   const GLOBE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19"/></svg>';
   let lang = pick();
@@ -68,7 +69,7 @@
   function drawTop(el) {
     const d = T[lang];
     // the story page has no button up here: its own first screen starts the story (NT 11/22「上部ゴチャっている」「無料で〜って必要？」)
-    const cta = kind === "story" || kind === "life" || kind === "article" || page === "test.html" ? "" : '<a class="s-cta" href="/test.html">' + d.cta + "</a>";
+    const cta = kind === "story" || hideTestPromo || page === "test.html" ? "" : '<a class="s-cta" href="/test.html">' + d.cta + "</a>";
     el.innerHTML = '<div class="s-top-in"><a href="' + home() + '" class="s-brand" aria-label="AUN 阿吽">' + MARK + '<span>AUN</span><em class="s-kanji" aria-hidden="true">阿吽</em></a>' +
       '<div class="s-right">' + cta +
       '<div class="s-lang"><button type="button" class="s-lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language">' + GLOBE + '<span>' + NAMES[lang] + '</span></button>' +
@@ -94,7 +95,7 @@
   function drawFoot(el) {
     const d = T[lang], a = (href, k) => '<a href="' + href + '">' + d[k] + "</a>";
     el.innerHTML = '<div class="s-foot-in">' +
-      '<div class="s-foot-brand"><a href="' + home() + '" class="s-brand" aria-label="AUN 阿吽">' + MARK + '<span>AUN</span></a><p>' + d.op + '</p>' + (kind === "life" || kind === "article" ? "" : '<p class="s-free">' + (kind === "story" && d.storyFree ? d.storyFree : d.free) + '</p>') + '<p><a href="mailto:hello@aunjapanese.com">hello@aunjapanese.com</a></p><p class="s-social"><a href="https://x.com/aun_japanese" target="_blank" rel="noopener" aria-label="X @aun_japanese"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.3 3.9H6.5L17.8 20z"/></svg><span>@aun_japanese</span></a></p></div>' +
+      '<div class="s-foot-brand"><a href="' + home() + '" class="s-brand" aria-label="AUN 阿吽">' + MARK + '<span>AUN</span></a><p>' + d.op + '</p>' + (hideTestPromo ? "" : '<p class="s-free">' + (kind === "story" && d.storyFree ? d.storyFree : d.free) + '</p>') + '<p><a href="mailto:hello@aunjapanese.com">hello@aunjapanese.com</a></p><p class="s-social"><a href="https://x.com/aun_japanese" target="_blank" rel="noopener" aria-label="X @aun_japanese"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L8.3 3.9H6.5L17.8 20z"/></svg><span>@aun_japanese</span></a></p></div>' +
       '<nav class="s-foot-cols" aria-label="Footer">' +
       '<div><h2>' + d.svc + '</h2>' + a(ABOUT(lang), "aun") + (TESTS[lang] ? a(testOf(lang) + keep(), "test") : a("/test.html", "cta")) + a((lang === "ja" ? "/ja" : "") + "/how-it-works.html", "how") + a((lang === "ja" ? "/ja" : "") + "/articles.html", "arts") + a((kind === "story" || kind === "life" ? home() : testOf(lang)) + "#faq", "faq") + "</div>" +
       '<div><h2>' + d.co + '</h2>' + a("/about.html", "about") + a("/contact.html", "contact") + "</div>" +

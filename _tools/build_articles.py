@@ -14,7 +14,7 @@ from build_life_articles import ABOUT, ISO as ABOUT_ISO
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://aunjapanese.com"
-DATE = "2026-11-12"   # published and last updated, unless the article sets iso=
+DATE = "2026-11-12"   # first publication, unless the article sets iso=
 MONTHS = "January February March April May June July August September October November December".split()
 
 
@@ -28,7 +28,7 @@ SRC = (ROOT / "_tools/index.src.html").read_text(encoding="utf-8")
 LP = (ROOT / "ja/index.html").read_text(encoding="utf-8")
 V = lambda name: re.search(re.escape(name) + r"\?v=([0-9a-z]+)", SRC).group(1)
 CSS_V = "20261113a"
-ART_V = "20261229b"
+ART_V = "20261229c"
 
 
 def fill(s: str, d: dict) -> str:
@@ -75,15 +75,15 @@ def fig(pic: str, cap: str) -> str:
 # ---------------------------------------------------------------------------------------------------------------------
 HOW = {
 "ja": dict(
-    title="日本語スピーキングテストの受け方と結果の見方",
-    desc="阿吽のスピーキングテストは、スマホを使って約10分で受けられます。どんな質問に答えるのか、AIの振り返りや日本人が録音を聞いて判定した結果をどう読むのかを紹介します。",
+    title="日本人が聞く日本語スピーキングテストの受け方と結果の見方",
+    desc="阿吽の日本語スピーキングテストは、スマホで約10分。質問の例や、すぐに届くAIの振り返り、希望すると日本人が録音を聞いて返す結果の見方を紹介します。",
     kick="阿吽のスピーキングテスト",
     cta="無料でテストを受ける", by="阿吽（AUN）運営・株式会社1900", upd="最終更新日",
     toc="この記事の内容", rel="あわせて読む", more="記事の一覧", rels=("scoring.html", "jlpt-speaking-test.html"),
     body=None),
 "en": dict(
-    title="How the AUN Japanese speaking test works and how to read your result",
-    desc="The AUN speaking test takes about 10 minutes. See how to take it, what questions to expect and how to read the AI review and the result from a Japanese listener.",
+    title="How the Japanese speaking test works and what your results mean",
+    desc="The AUN speaking test takes about 10 minutes on your phone. See sample questions and learn how to understand your results. You get an instant AI review and can request feedback from a native Japanese speaker.",
     kick="The AUN speaking test",
     cta="Take the test free", by="AUN, run by 1900 Co., Ltd.", upd="Last updated",
     toc="In this article", rel="Read next", more="All articles", rels=("scoring.html", "jlpt-speaking-test.html"),
@@ -124,16 +124,16 @@ def levels(lang: str) -> str:
 
 SCORING = {
 "ja": dict(
-    title="阿吽の点の決まり方：6つの力と、0 から 5 の段",
-    desc="阿吽（AUN）の結果がどう決まるかを説明します。6つの力（伝わる内容・まとまり・流暢さ・文法・語彙・発音）の 0〜5 がどんな話し方を指すか、日本人の聞き手がどう聞くか、場面の○△×の決まり方、AI の役割、限界。",
-    kick="点の決まり方", h1="阿吽の点の決まり方<br>6つの力と、0 から 5 の段",
+    title="阿吽のスピーキングテストの採点方法｜6つの力と0〜5の評価",
+    desc="阿吽のスピーキングテストの結果がどう決まるかを説明します。6つの力（伝わる内容・まとまり・流暢さ・文法・語彙・発音）の0〜5の評価がどんな話し方を指すか、日本人の聞き手がどう採点するか、場面ごとの○△×がどう決まるか、AIの役割とテストの限界を紹介します。",
+    kick="点の決まり方", h1="阿吽のスピーキングテストの採点方法<br>6つの力と0〜5の評価",
     cta="無料でテストを受ける", by="阿吽（AUN）運営・株式会社1900", upd="最終更新日",
     toc="この記事の内容", rel="あわせて読む", more="記事の一覧", rels=("how-it-works.html", "japanese-speaking-levels.html"),
     body=None),
 "en": dict(
-    title="How AUN results are decided: six skills, scored 0 to 5",
-    desc="How results on the AUN Japanese speaking test are decided: what each level from 0 to 5 sounds like for the six skills, how the Japanese listener listens, how the ○△× marks for each situation are set, what the AI does, and the limits.",
-    kick="How scoring works", h1="How AUN results are decided:<br>six skills, scored 0 to 5",
+    title="How the AUN speaking test is scored",
+    desc="Learn how a native Japanese speaker scores six skills from 0 to 5 on the AUN speaking test, what the ○△× marks mean in each situation, what AI does and what the test cannot measure.",
+    kick="How scoring works",
     cta="Take the test free", by="AUN, run by 1900 Co., Ltd.", upd="Last updated",
     toc="In this article", rel="Read next", more="All articles", rels=("how-it-works.html", "japanese-speaking-levels.html"),
     body=None),
@@ -218,8 +218,16 @@ def label_cells(body: str) -> str:
     return re.sub(r'<table class="art-cmp[^"]*">.*?</table>', table, body, flags=re.S)
 
 
-for _name, _c in (("how", HOW), ("scoring", SCORING), ("jlpt", JLPT), ("levels", LEVELS_ART), ("cant", CANT)):   # the article text lives in _tools/articles/<name>.<lang>.html
+# Each pair of translations shares a revision date, separate from first publication.
+for _name, _c, _modified in (
+    ("how", HOW, "2026-12-29"),
+    ("scoring", SCORING, "2026-12-29"),
+    ("jlpt", JLPT, "2026-12-29"),
+    ("levels", LEVELS_ART, "2026-12-29"),
+    ("cant", CANT, "2026-12-29"),
+):
     for _lang in ("ja", "en"):
+        _c[_lang]["modified"] = _modified
         _c[_lang]["body"] = (ROOT / f"_tools/articles/{_name}.{_lang}.html").read_text(encoding="utf-8")
 
 
@@ -229,7 +237,7 @@ HUB = "articles.html"
 REG = {"jlpt-speaking-test.html": JLPT, "passed-jlpt-cant-speak.html": CANT, "japanese-speaking-levels.html": LEVELS_ART,
        "how-it-works.html": HOW, "scoring.html": SCORING}
 ARTICLES = tuple(REG)
-iso_of = lambda c: c["ja"].get("iso", DATE)
+HUB_MODIFIED = max(ABOUT_ISO, *(c["ja"]["modified"] for c in REG.values()))
 
 
 def link(href: str, lang: str) -> str:
@@ -248,12 +256,12 @@ def article_end(lang: str) -> str:
     home = PREFIX[lang]
     if lang == "ja":
         heading = "覚えた日本語を、実際に話してみませんか？"
-        intro = "阿吽（AUN）は、東京のシェアハウスや居酒屋で、AIの住人たちと日本語で話すアプリです。言葉に詰まったら、母語で伝えて日本語で言い直せます。"
+        intro = "阿吽（AUN）は、東京のシェアハウスや居酒屋を舞台に、AIのキャラクターと日本語で話すアプリです。言葉に詰まったら、母語で伝えて、日本語で言い直せます。"
         app = "AIと日本語を話すアプリを見る"
-        test = f'今の話す力を確かめたい方は、<a href="{home}test/">スピーキングテストの中身を見る</a>。アプリの設定からも受けられます。'
+        test = f'今の話す力を確かめたい方は、<a href="{home}test/">スピーキングテストの内容をご覧ください</a>。アプリの設定からも受けられます。'
     else:
         heading = "Ready to put your Japanese into practice?"
-        intro = "Talk to AI housemates in a Tokyo share house or meet people at a local izakaya. When you get stuck, say it in your own language and try again in Japanese."
+        intro = "Practise Japanese with AI characters in a Tokyo share house and a neighbourhood izakaya. When you get stuck, say what you mean in your own language, then try again in Japanese."
         app = "Explore the AUN app"
         test = f'Want to check your speaking level? <a href="{home}test/">See how the speaking test works</a>. You can also take it from Settings in the app.'
     return f"""<section class="art-ctaw end">
@@ -279,7 +287,7 @@ def section(c: dict, lang: str, extra: dict, other: str) -> str:
 <header class="art-head">
 <p class="lp-kick">{c["kick"]}</p>
 <h1>{c.get("h1", c["title"])}</h1>
-<p class="art-meta">{c["by"]}　｜　{c["upd"]}：<time datetime="{c.get("iso", DATE)}">{day(c.get("iso", DATE), lang)}</time>　｜　<a href="{other}" hreflang="{"en" if lang == "ja" else "ja"}" lang="{"en" if lang == "ja" else "ja"}">{"English" if lang == "ja" else "日本語"}</a></p>
+<p class="art-meta">{c["by"]}　｜　{c["upd"]}：<time datetime="{c["modified"]}">{day(c["modified"], lang)}</time>　｜　<a href="{other}" hreflang="{"en" if lang == "ja" else "ja"}" lang="{"en" if lang == "ja" else "ja"}">{"English" if lang == "ja" else "日本語"}</a></p>
 </header>
 {body}
 <aside class="art-rel"><p>{c["rel"]}</p>{"".join(f'<a href="{link(r, lang)}">{REG[r][lang]["title"]}</a>' for r in c["rels"])}<a class="more" href="{link(HUB, lang)}">{c["more"]}</a></aside>
@@ -348,11 +356,11 @@ HUB_T = {
 "ja": dict(title="阿吽の記事：日本語の話す力と、その確かめ方", name="記事", kick="記事", h1="日本語の話す力と、<br>その確かめ方",
            desc="日本語の話す力について、阿吽（AUN）が書いた記事の一覧です。JLPT に話す試験はあるか、受かったのに話せない理由、話す力のレベルの目安、阿吽のテストの中身と点の決まり方。",
            lead="日本語の話す力について、よく調べられている問いに答える記事です。ほかの試験や枠組みについての説明は、公式サイトで確かめて、出典にリンクしています。",
-           groups=("話す力を知る", "阿吽（AUN）について"), upd="更新"),
+           groups=("話す力を知る", "阿吽（AUN）について"), upd="更新", last_updated="最終更新日"),
 "en": dict(title="AUN articles: Japanese speaking, and how to check it", name="Articles", kick="Articles", h1="Japanese speaking,<br>and how to check it",
            desc="Articles by AUN about spoken Japanese: whether the JLPT has a speaking test, why you can pass and still not speak, what the speaking levels mean, and how the AUN test and its scoring work.",
            lead="Articles that answer common questions about spoken Japanese. Statements about other tests and frameworks are checked on the official sites and linked to the source.",
-           groups=("Understanding your speaking", "About AUN"), upd="Updated"),
+           groups=("Understanding your speaking", "About AUN"), upd="Updated", last_updated="Last updated"),
 }
 
 
@@ -372,7 +380,7 @@ def page(name: str, extras) -> None:
         assert faq, (name, lang)
         url, iso = urls[lang], c.get("iso", DATE)
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": c["title"], "description": c["desc"], "inLanguage": lang,
-               "datePublished": iso, "dateModified": iso, "mainEntityOfPage": url, "image": f"{SITE}/og/og3-{lang}.png",
+               "datePublished": iso, "dateModified": c["modified"], "mainEntityOfPage": url, "image": f"{SITE}/og/og3-{lang}.png",
                "author": {"@type": "Organization", "name": "AUN (阿吽)", "url": SITE + "/"},
                "publisher": {"@type": "Organization", "name": "1900 Co., Ltd.", "alternateName": "株式会社1900", "url": SITE + "/about.html"}},
               {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang,
@@ -390,12 +398,12 @@ def hub() -> None:
     for lang, t in HUB_T.items():
         about = ABOUT[lang]
         entries = {n: c[lang] for n, c in REG.items()}
-        entries[about["slug"]] = dict(about, iso=ABOUT_ISO)
+        entries[about["slug"]] = dict(about, modified=ABOUT_ISO)
         names = [*ARTICLES[:3], about["slug"], *ARTICLES[3:]]
 
         def card(n):
             entry = entries[n]
-            iso = entry.get("iso", DATE)
+            iso = entry["modified"]
             return (f'<li><a href="{PREFIX[lang]}{n}"><strong>{entry["title"]}</strong><span>{entry["desc"]}</span>'
                     f'<time datetime="{iso}">{t["upd"]}：{day(iso, lang)}</time></a></li>')
 
@@ -404,7 +412,7 @@ def hub() -> None:
 <header class="art-head">
 <p class="lp-kick">{t["kick"]}</p>
 <h1>{t["h1"]}</h1>
-<p class="art-meta"><a href="{PREFIX[other]}{HUB}" hreflang="{other}" lang="{other}">{"English" if lang == "ja" else "日本語"}</a></p>
+<p class="art-meta">{t["last_updated"]}：<time datetime="{HUB_MODIFIED}">{day(HUB_MODIFIED, lang)}</time>　｜　<a href="{PREFIX[other]}{HUB}" hreflang="{other}" lang="{other}">{"English" if lang == "ja" else "日本語"}</a></p>
 </header>
 <p class="art-lead">{t["lead"]}</p>
 <h2>{t["groups"][0]}</h2>
@@ -414,7 +422,7 @@ def hub() -> None:
 {article_end(lang)}
 </article>"""
         ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": t["title"], "description": t["desc"], "inLanguage": lang, "url": urls[lang],
-               "mainEntity": {"@type": "ItemList", "itemListElement": [
+               "dateModified": HUB_MODIFIED, "mainEntity": {"@type": "ItemList", "itemListElement": [
                    {"@type": "ListItem", "position": i + 1, "url": f"{SITE}{PREFIX[lang]}{n}", "name": entries[n]["title"]} for i, n in enumerate(names)]}},
               crumbs(lang, (t["name"], urls[lang]))]
         print(f"wrote {PREFIX[lang].strip('/')}/{HUB}: {write(HUB, lang, t['title'], t['desc'], urls, ld, main, 'website')} bytes")
@@ -426,7 +434,7 @@ def sitemap() -> None:
     sm = re.sub(r"<url><loc>[^<]*/(?:" + "|".join(re.escape(a) for a in ARTICLES + (HUB,)) + r")</loc>.*?</url>\n", "", sm)
     add = ""
     for name in (HUB,) + ARTICLES:
-        iso = max(iso_of(c) for c in REG.values()) if name == HUB else iso_of(REG[name])
+        iso = HUB_MODIFIED if name == HUB else REG[name]["ja"]["modified"]
         urls = {l: f"{SITE}{PREFIX[l]}{name}" for l in PREFIX}
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>' for l, u in urls.items())
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{urls["en"]}"/>'

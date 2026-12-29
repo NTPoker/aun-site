@@ -24,7 +24,7 @@ ABOUT = {
 "en": dict(
     slug="what-is-aun.html",
     title="What is AUN? An AI app for Japanese conversation practice",
-    desc="See how AUN works on iPhone and Android. Practise Japanese with AI housemates in Tokyo, get help in your own language and try saying it again.",
+    desc="See how AUN works on iPhone and Android. Practise Japanese with AI characters, say what you mean in your own language and try again in Japanese.",
     kick="About AUN", h1="What is AUN?", sub="AUN is a free iPhone and Android app for practising spoken Japanese with AI characters in everyday Tokyo settings.",
     by="AUN, run by 1900 Co., Ltd. (Tokyo)", upd="Last updated", toc="In this article",
     facts=[("What you do", "Speak Japanese, by voice or by typing, in everyday scenes in Tokyo."),
@@ -190,7 +190,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <link rel="stylesheet" href="/life.css?v={V}">
 </head>
 <body class="life">
-<header id="site-top" class="s-top"><div class="s-top-in"><a href="{PREFIX[lang]}" class="s-brand"><span>AUN</span></a></div></header><script src="/site.js?v=20261229b"></script>
+<header id="site-top" class="s-top"><div class="s-top-in"><a href="{PREFIX[lang]}" class="s-brand"><span>AUN</span></a></div></header><script src="/site.js?v=20261229c"></script>
 <main>
 <article class="la" lang="{lang}">
 <header class="la-head">

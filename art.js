@@ -13,32 +13,36 @@ if (old && document.getElementById(old[2])) location.replace("#" + old[2]);
 const tag = src();
 const tagged = !tag.startsWith("ref:") && tag !== "direct" && tag !== "other";
 
-function trackExit(a) {
-  if (a.origin !== location.origin || typeof window.gtag !== "function") return;
+function exitEvent(dest) {
   // The English article can have a shared menu in another language.
-  const dest = a.pathname;
-  let event;
-  if (/^\/(?:ja\/|ko\/|zh\/|zh-tw\/|vi\/|id\/|th\/)?$/.test(dest)) event = "article_app_click";
-  else if (/^\/(?:ja\/)?what-is-aun\.html$/.test(dest)) event = "article_about_click";
-  else if (dest === "/test.html" || /^\/(?:ja\/|ko\/|zh\/|zh-tw\/|vi\/|id\/)?test\/$/.test(dest)) event = "article_test_click";
-  else return;
+  if (/^\/(?:ja\/|ko\/|zh\/|zh-tw\/|vi\/|id\/|th\/)?$/.test(dest)) return "article_app_click";
+  if (/^\/(?:ja\/)?what-is-aun\.html$/.test(dest)) return "article_about_click";
+  if (dest === "/test.html" || /^\/(?:ja\/|ko\/|zh\/|zh-tw\/|vi\/|id\/)?test\/$/.test(dest)) return "article_test_click";
+}
 
+function trackExit(a, event) {
+  if (typeof window.gtag !== "function") return;
   const placement = a.closest("#site-top") ? "header" : a.closest("#site-foot") ? "footer" :
     a.closest(".art-ctaw.end") ? "end" : a.closest(".art-ctaw") ? "top" :
     a.closest(".art-list") ? "list" : "article";
   window.gtag("event", event, {
-    article: location.pathname, lang: document.documentElement.lang, placement, dest
+    article: location.pathname, lang: document.documentElement.lang, placement, dest: a.pathname
   });
 }
 
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest("a[href]");
-  if (!a) return;
-  trackExit(a);
-  // The source tag also travels to the articles, so a visitor who reads one first is still counted under their source.
-  const art = /^(\/ja)?\/(how-it-works|scoring|jlpt-speaking-test|japanese-speaking-levels|passed-jlpt-cant-speak|articles)\.html(#.*)?$/.exec(a.getAttribute("href"));
-  if (art && tagged) { a.href = a.getAttribute("href").replace(/(#.*)?$/, "?src=" + encodeURIComponent(tag) + (art[3] || "")); return; }
-  if (!/(^|\/)test\.html($|[?#])/.test(a.getAttribute("href"))) return;
-  if (tagged && !/[?&]src=/.test(a.getAttribute("href"))) a.href = "/test.html?src=" + encodeURIComponent(tag);
+  if (!a || a.origin !== location.origin) return;
+  const event = exitEvent(a.pathname);
+  const art = /^(\/ja)?\/(how-it-works|scoring|jlpt-speaking-test|japanese-speaking-levels|passed-jlpt-cant-speak|articles)\.html([?#]|$)/.test(a.getAttribute("href"));
+  if (tagged && (event || art)) {
+    const url = new URL(a.href);
+    if (!url.searchParams.has("src") && !url.searchParams.has("ref")) {
+      url.searchParams.set("src", tag);
+      a.href = url.href;
+    }
+  }
+  if (event) trackExit(a, event);
+  if (a.pathname !== "/test.html") return;
   track("cta", {}, { placement: a.closest("header") ? "header" : a.closest("footer") ? "footer" : "article" });
 });

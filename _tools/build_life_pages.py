@@ -697,7 +697,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <link rel="stylesheet" href="/life.css?v={V}">
 </head>
 <body class="life">
-<header id="site-top" class="s-top"></header><script src="/site.js?v=20261229b"></script>
+<header id="site-top" class="s-top"></header><script src="/site.js?v=20261229c"></script>
 
 <main>
 <section class="hero">
