@@ -23,8 +23,8 @@ PREFIX = {"en": "/", "ja": "/ja/"}
 ABOUT = {
 "en": dict(
     slug="what-is-aun.html",
-    title="What is AUN? Speak Japanese in a realistic Tokyo, with AI people who answer what you say",
-    desc="AUN is a free iPhone and Android app for speaking Japanese. You live in a share house in Tokyo and talk with AI housemates and the people at the izakaya round the corner. Stuck? Say it in your own language. After each talk, look back and say it again.",
+    title="What is AUN? An AI app for Japanese conversation practice",
+    desc="See how AUN works on iPhone and Android. Practise Japanese with AI housemates in Tokyo, get help in your own language and try saying it again.",
     kick="About AUN", h1="What is AUN?", sub="AUN is a free iPhone and Android app for practising spoken Japanese with AI characters in everyday Tokyo settings.",
     by="AUN, run by 1900 Co., Ltd. (Tokyo)", upd="Last updated", toc="In this article",
     facts=[("What you do", "Speak Japanese, by voice or by typing, in everyday scenes in Tokyo."),
@@ -73,8 +73,8 @@ ABOUT = {
 ),
 "ja": dict(
     slug="what-is-aun.html",
-    title="阿吽（AUN）とは：リアルな東京で、言ったことに本気で返す AI と日本語を話すアプリ",
-    desc="阿吽（AUN）は、日本語を話す練習のための無料の iPhone・Android アプリです。東京のシェアハウスで暮らし、AI の同居人や近くの居酒屋の人と日本語で話します。詰まったら母語で。話したあとはふりかえって、その場で言い直せます。",
+    title="阿吽（あうん・AUN）とは？AIと話す日本語会話アプリの使い方",
+    desc="阿吽（AUN）は、AIと日本語で話せるiPhone・Androidアプリです。居酒屋での会話例や、母語で伝えたことを日本語で言い直す練習の流れを、アプリの画面とともに紹介します。",
     kick="阿吽について", h1="阿吽（AUN）とは", sub="阿吽（AUN）は、東京の暮らしを舞台に、AI のキャラクターと日本語の会話を練習する無料の iPhone・Android アプリです。",
     by="阿吽（AUN）運営・株式会社1900（東京・銀座）", upd="最終更新日", toc="この記事の内容",
     facts=[("すること", "東京の毎日の場面で、日本語を話す。声でも、文字でも。"),
@@ -178,6 +178,8 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/og/life-{lang}.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(t["title"])}">
+<meta name="twitter:description" content="{e(t["desc"])}">
 <meta name="theme-color" content="#FFFFFF">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -188,7 +190,7 @@ gtag('js',new Date());gtag('config','G-T49S0CQFE1');
 <link rel="stylesheet" href="/life.css?v={V}">
 </head>
 <body class="life">
-<header id="site-top" class="s-top"><div class="s-top-in"><a href="{PREFIX[lang]}" class="s-brand"><span>AUN</span></a></div></header><script src="/site.js?v=20261202e"></script>
+<header id="site-top" class="s-top"><div class="s-top-in"><a href="{PREFIX[lang]}" class="s-brand"><span>AUN</span></a></div></header><script src="/site.js?v=20261229b"></script>
 <main>
 <article class="la" lang="{lang}">
 <header class="la-head">
@@ -212,16 +214,17 @@ document.addEventListener("click",function(e){{var a=e.target.closest(".badges a
 """
 
 
-for lang, t in ABOUT.items():
-    out = ROOT / PREFIX[lang].strip("/") / t["slug"]
-    out.write_text(page(lang, t), encoding="utf-8")
-    print("wrote", out.relative_to(ROOT))
+if __name__ == "__main__":
+    for lang, t in ABOUT.items():
+        out = ROOT / PREFIX[lang].strip("/") / t["slug"]
+        out.write_text(page(lang, t), encoding="utf-8")
+        print("wrote", out.relative_to(ROOT))
 
-sm_path = ROOT / "sitemap.xml"
-sm = sm_path.read_text(encoding="utf-8")
-slug = ABOUT["en"]["slug"]
-sm = re.sub(r"<url><loc>[^<]*/" + re.escape(slug) + r"</loc>.*?</url>\n", "", sm)
-alts = f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}/{slug}"/><xhtml:link rel="alternate" hreflang="ja" href="{SITE}/ja/{slug}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{slug}"/>'
-add = "".join(f"<url><loc>{SITE}{p}{slug}</loc><lastmod>{ISO}</lastmod>{alts}</url>\n" for p in PREFIX.values())
-sm_path.write_text(sm.replace("</urlset>", add + "</urlset>"), encoding="utf-8")
-print("updated sitemap.xml")
+    sm_path = ROOT / "sitemap.xml"
+    sm = sm_path.read_text(encoding="utf-8")
+    slug = ABOUT["en"]["slug"]
+    sm = re.sub(r"<url><loc>[^<]*/" + re.escape(slug) + r"</loc>.*?</url>\n", "", sm)
+    alts = f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}/{slug}"/><xhtml:link rel="alternate" hreflang="ja" href="{SITE}/ja/{slug}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{slug}"/>'
+    add = "".join(f"<url><loc>{SITE}{p}{slug}</loc><lastmod>{ISO}</lastmod>{alts}</url>\n" for p in PREFIX.values())
+    sm_path.write_text(sm.replace("</urlset>", add + "</urlset>"), encoding="utf-8")
+    print("updated sitemap.xml")
